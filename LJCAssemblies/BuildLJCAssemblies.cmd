@@ -52,6 +52,15 @@ call LJCDataAccessS5\UpdateDataAccessS5.cmd BuildAll >> Build.txt
 msbuild LJCDataAccessS5\LJCDataAccessS5.sln
 
 set /a counter+=1
+set marker=----------------- %counter% - LJCControls5 ---------
+echo.
+echo                                         %marker%
+echo %marker% >> Build.txt
+echo LJCControlsS5 >> Build.txt
+call LJCControlsS5\UpdateControlsS5.cmd BuildAll >> Build.txt
+msbuild LJCControlsS5\LJCControlsS5.sln
+
+set /a counter+=1
 set marker=----------------- %counter% - LJCDBMessage5 ---------------
 echo.
 echo                                         %marker%

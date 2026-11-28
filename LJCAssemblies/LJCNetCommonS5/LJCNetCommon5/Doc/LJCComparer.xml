@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCObjectCompare.xml -->
+<members>
+  <!-- Class -->
+  <LJCObjectCompare>
+    <summary>
+
+    </summary>
+  </LJCObjectCompare>
+  
+  <!-- Methods -->
+  <Compare>
+    <summary>
+      
+    </summary>
+  </Compare>
+</members>

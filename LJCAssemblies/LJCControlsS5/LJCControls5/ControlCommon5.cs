@@ -5,13 +5,13 @@
 namespace LJCControls5
 {
   // Provides common WinForm control methods.
-  /// <include file='Doc/ControlCommon5.xml'
-  ///  path='members/ControlCommon5/*'/>
+  /// <include file='Doc/ControlCommon.xml'
+  ///  path='members/ControlCommon/*'/>
   public class ControlCommon
   {
-    // Use a supplied text and control font.
-    /// <include file='Doc/ControlCommon5.xml'
-    ///  path='members/AverageCharWidth/*'/>
+    // Calculates using a supplied text and control font.
+    /// <include file='Doc/ControlCommon.xml'
+    ///  path='members/AverageCharWidth1/*'/>
     public static int AverageCharWidth(Control control, string text)
     {
       int retValue;
@@ -21,21 +21,21 @@ namespace LJCControls5
       return retValue;
     }
 
-    // Use text consisting of possible characters (A-Z) or (a-z).
+    // Calculates using text consisting of possible letters (A-Z) or (a-z).
     /// <include file='Doc/ControlCommon.xml'
-    ///  path='members/AverageCharWidth1/*'/>
+    ///  path='members/AverageCharWidth2/*'/>
     public static int AverageCharWidth(Control control, int textLength
-      , int upperCount = 0)
+      , int estimatedCapsCount = 0)
     {
       int retValue;
 
-      retValue = TextUnitWidth(control, textLength, upperCount) / 26;
+      retValue = TextUnitWidth(control, textLength, estimatedCapsCount) / 26;
       return retValue;
     }
 
     // The text length in page units.
-    /// <include file='Doc/ControlCommon5.xml'
-    ///  path='members/TextUnitWidth/*'/>
+    /// <include file='Doc/ControlCommon.xml'
+    ///  path='members/TextUnitWidth1/*'/>
     public static int TextUnitWidth(Control control, string text)
     {
       int retValue;
@@ -46,11 +46,11 @@ namespace LJCControls5
       return retValue;
     }
 
-    // Use text consisting of possible characters (A-Z) or (a-z).
-    /// <include file='Doc/ControlCommon5.xml'
-    ///  path='members/TextUnitWidth1/*'/>
+    // Calculates using text consisting of possible letters (A-Z) or (a-z).
+    /// <include file='Doc/ControlCommon.xml'
+    ///  path='members/TextUnitWidth2/*'/>
     public static int TextUnitWidth(Control control, int textLength
-      , int capsCount = 0)
+      , int estimatedCapsCount = 0)
     {
       int retValue;
 
@@ -59,8 +59,8 @@ namespace LJCControls5
       var lowerAverage = AverageCharWidth(control
               , "abcdefghijklmnopqrstuvwxyz");
 
-      retValue = upperAverage * capsCount;
-      retValue += lowerAverage * (textLength - capsCount);
+      retValue = upperAverage * estimatedCapsCount;
+      retValue += lowerAverage * (textLength - estimatedCapsCount);
       return retValue;
     }
   }

@@ -1,17 +1,19 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// ColorSettings.cs
-using System.Collections.Generic;
-using System.Drawing;
+// ColorSettings5.cs
 
 namespace LJCControls5
 {
-  /// <summary>The Collection of ColorSetting items.</summary>
+  // The Collection of ColorSetting items.
+  /// <include file='Doc/ColorSettingss.xml'
+  ///  path='members/ColorSettings/*'/>
   public class ColorSettings : List<ColorSetting>
   {
+    #region Collection Data Methods
+
     // Creates and adds the object from the provided values.
     /// <include file='Doc/ColorSettings.xml'
-    ///  path='items/Add/*'/>
+    ///  path='members/Add/*'/>
     public ColorSetting Add(int lineIndex, int beginIndex, int textLength
       , Color color)
     {
@@ -21,5 +23,6 @@ namespace LJCControls5
       Add(retValue);
       return retValue;
     }
+    #endregion
   }
 }

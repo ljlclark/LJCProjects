@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
 
 namespace LJCCodeLineCounter
 {
@@ -41,10 +42,20 @@ namespace LJCCodeLineCounter
           int levelThree = 0; int levelFour = 0; int levelFive = 0;
           for (int fileIndex = 0; fileIndex < filePaths.Length; fileIndex++)
           {
-            if (CodeCommon.IsValidFile(filePaths[fileIndex]))
+            var filePath = filePaths[fileIndex];
+            //if (CodeCommon.IsValidFile(filePaths[fileIndex]))
+            if (CodeCommon.IsValidFile(filePath))
             {
+              // *** Begin ***
+              var fileName = Path.GetFileName(filePath);
+              if (fileName.StartsWith("global", true, null))
+              {
+                continue;
+              }
+              // *** End ***
               fileCount++;
-              folderTotalLineCount += ProcessFile(filePaths[fileIndex], out int lineCountLevel);
+              //folderTotalLineCount += ProcessFile(filePaths[fileIndex], out int lineCountLevel);
+              folderTotalLineCount += ProcessFile(filePath, out int lineCountLevel);
 
               switch (lineCountLevel)
               {
@@ -90,6 +101,13 @@ namespace LJCCodeLineCounter
           for (int folderIndex = 0; folderIndex < folderPaths.Length; folderIndex++)
           {
             folderName = folderPaths[folderIndex].Substring(folderPaths[folderIndex].LastIndexOf("\\") + 1);
+            // *** Begin ***
+            if (folderName.StartsWith("test", true, null)
+              || folderName.StartsWith("save", true, null))
+            {
+              continue;
+            }
+            // *** End ***
             string newFolderPathName = Path.Combine(folderPathName, folderName);
             ProcessFolder(folderPaths[folderIndex], newFolderPathName, pattern
               , ref totalLineCount);

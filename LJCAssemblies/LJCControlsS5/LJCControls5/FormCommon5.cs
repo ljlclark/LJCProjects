@@ -11,14 +11,24 @@ namespace LJCControls5
 {
   // Provides common WinForms methods.
   /// <include file='Doc/FormCommon.xml'
-  ///  path='items/FormCommon/*'/>
+  ///  path='members/FormCommon/*'/>
   public class FormCommon
   {
-    #region General Functions
+    #region Class Data
+
+    /// <summary>The Delete Confirmation message.</summary>
+    public const string DeleteConfirm = "Are you sure you want to delete the selected item?";
+
+    /// <summary>The Delete Error message.</summary>
+    public const string DeleteError = "Unable to delete the selected item.\r\n"
+        + "There may be attached items or referencing items.";
+    #endregion
+
+    #region General Methods
 
     // Verify create of missing tables.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/CreateTablesPrompt/*'/>
+    ///  path='members/CreateTablesPrompt/*'/>
     public static bool CreateTablesPrompt(string exceptionMessage, string[] fileSpecs)
     {
       bool retValue = false;
@@ -53,9 +63,9 @@ namespace LJCControls5
       return retValue;
     }
 
-    // Defaults a numeric value to negative one.
+    // Defaults a numeric value to negative one if null.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/DefaultMinusOne/*'/>
+    ///  path='members/DefaultMinusOne/*'/>
     public static string? DefaultMinusOne(object? value = null)
     {
       var retValue = "-1";
@@ -67,9 +77,9 @@ namespace LJCControls5
       return retValue;
     }
 
-    // Defaults a numeric value to Zero.
+    // Defaults a numeric value to Zero if value is null.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/DefaultZero/*'/>
+    ///  path='members/DefaultZero/*'/>
     public static string? DefaultZero(object? value = null)
     {
       var retValue = "0";
@@ -83,7 +93,7 @@ namespace LJCControls5
 
     // Sets the grid columns to not sortable.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/NotSortable/*'/>
+    ///  path='members/NotSortable/*'/>
     public static void NotSortable(DataGridView grid)
     {
       var notSortable = DataGridViewColumnSortMode.NotSortable;
@@ -95,7 +105,7 @@ namespace LJCControls5
 
     // Restores the menu font size.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/RestoreMenuFontSize/*'/>
+    ///  path='members/RestoreMenuFontSize/*'/>
     public static void RestoreMenuFontSize(ContextMenuStrip menu
       , ControlValues controlValues)
     {
@@ -109,7 +119,7 @@ namespace LJCControls5
 
     // Restores the splitter distance.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/RestoreSplitDistance/*'/>
+    ///  path='members/RestoreSplitDistance/*'/>
     public static void RestoreSplitDistance(SplitContainer splitContainer
       , ControlValues controlValues)
     {
@@ -126,7 +136,7 @@ namespace LJCControls5
 
     // Restores the tabs font size.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/RestoreTabsFontSize/*'/>
+    ///  path='members/RestoreTabsFontSize/*'/>
     public static void RestoreTabsFontSize(TabControl tabs
       , ControlValues controlValues)
     {
@@ -140,7 +150,7 @@ namespace LJCControls5
 
     // Saves the menu font size.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SaveMenuFontSize/*'/>
+    ///  path='members/SaveMenuFontSize/*'/>
     public static void SaveMenuFontSize(ContextMenuStrip menu
       , ControlValues controlValues)
     {
@@ -150,7 +160,7 @@ namespace LJCControls5
 
     // Saves the tab font size.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SaveTabFontSize/*'/>
+    ///  path='members/SaveTabFontSize/*'/>
     public static void SaveTabFontSize(TabControl tabs
       , ControlValues controlValues)
     {
@@ -160,7 +170,7 @@ namespace LJCControls5
 
     // Sets the BackColor for the labels.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SetLabelsBackColor/*'/>
+    ///  path='members/SetLabelsBackColor/*'/>
     public static void SetLabelsBackColor(Control.ControlCollection controls
       , Color backColor)
     {
@@ -182,7 +192,7 @@ namespace LJCControls5
 
     // Sets the enable state for the menu items.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SetMenuState/*'/>
+    ///  path='members/SetMenuState/*'/>
     public static void SetMenuState(ContextMenuStrip contextMenuStrip, bool enableNew
       , bool enableEdit)
     {
@@ -208,7 +218,7 @@ namespace LJCControls5
 
     // Sets the enable state for the tool items.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SetToolState/*'/>
+    ///  path='members/SetToolState/*'/>
     public static void SetToolState(ToolStrip toolStrip, bool enableNew, bool enableEdit)
     {
       foreach (ToolStripItem toolItem in toolStrip.Items)
@@ -232,7 +242,7 @@ namespace LJCControls5
 
     // Standard Add error message.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/AddError/*'/>
+    ///  path='members/AddError/*'/>
     public static bool AddError(Form form, int affectedCount)
     {
       bool retValue = false;
@@ -251,7 +261,7 @@ namespace LJCControls5
 
     // Standard Duplicate error message.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/DataError/*'/>
+    ///  path='members/DataError/*'/>
     public static void DataError(Form form)
     {
       var title = "Data Entry Error";
@@ -262,7 +272,7 @@ namespace LJCControls5
 
     // Displays the error text if it is not null.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/ShowError/*'/>
+    ///  path='members/ShowError/*'/>
     public static bool ShowError(string errorText, string? caption = null)
     {
       bool retValue = false;
@@ -278,7 +288,7 @@ namespace LJCControls5
 
     // Displays the error text if it is not null.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/ShowHasError/*'/>
+    ///  path='members/ShowHasError/*'/>
     public static bool ShowHasError(string errorText, int affectedCount = 1
       , string? caption = null)
     {
@@ -299,7 +309,7 @@ namespace LJCControls5
 
     // Standard Update error message.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/UpdateError/*'/>
+    ///  path='members/UpdateError/*'/>
     public static bool UpdateError(Form form, int affectedCount)
     {
       bool retValue = false;
@@ -321,7 +331,7 @@ namespace LJCControls5
 
     // Checks the string for allowed numeric values.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/IsNumber/*'/>
+    ///  path='members/IsNumber/*'/>
     public static bool IsNumber(string text)
     {
       bool retValue = true;
@@ -341,7 +351,7 @@ namespace LJCControls5
 
     // Checks the key character for a numeric or allowed control value.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/HandleNumber/*'/>
+    ///  path='members/HandleNumber/*'/>
     public static bool HandleNumber(string text, char keyChar)
     {
       // Use in KeyDown
@@ -378,7 +388,7 @@ namespace LJCControls5
 
     // Checks the key character for a space.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/HandleSpace/*'/>
+    ///  path='members/HandleSpace/*'/>
     public static bool HandleSpace(char keyChar)
     {
       bool retHandled = false;
@@ -392,7 +402,7 @@ namespace LJCControls5
 
     // Strips blanks from the string.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/StripBlanks/*'/>
+    ///  path='members/StripBlanks/*'/>
     public static string StripBlanks(string text)
     {
       return text.Replace(" ".ToString(), "");
@@ -400,7 +410,7 @@ namespace LJCControls5
 
     // Strips non-digits from a string.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/StripNonDigits/*'/>
+    ///  path='members/StripNonDigits/*'/>
     public static string StripNonDigits(string text)
     {
       string retValue = "";
@@ -417,7 +427,7 @@ namespace LJCControls5
 
     // Does not allow spaces.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/TextNoSpaceKeyPress/*'/>
+    ///  path='members/TextNoSpaceKeyPress/*'/>
     public static void TextNoSpaceKeyPress(object? sender, KeyPressEventArgs e)
     {
       if (!e.Handled)
@@ -428,7 +438,7 @@ namespace LJCControls5
 
     // Strips blanks from the text value.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/TextNoSpaceChanged/*'/>
+    ///  path='members/TextNoSpaceChanged/*'/>
     public static void TextNoSpaceChanged(object? sender, EventArgs e)
     {
       if (sender is TextBox textBox
@@ -459,7 +469,7 @@ namespace LJCControls5
     // is null.
     // </remarks>
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/ShellFile/*'/>
+    ///  path='members/ShellFile/*'/>
     public static void ShellFile(string? programName = null, string? fileSpec = null
       , string? initialDirectory = null)
     {
@@ -485,7 +495,7 @@ namespace LJCControls5
     // <param name="programName">The program name.</param>
     // <param name="arguments">The program arguments.</param>
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/ShellProgram/*'/>
+    ///  path='members/ShellProgram/*'/>
     public static void ShellProgram(string? programName
       , string? arguments = null)
     {
@@ -531,7 +541,7 @@ namespace LJCControls5
 
     // Displays the Save dialog to select a file.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SaveFile/*'/>
+    ///  path='members/SaveFile/*'/>
     public static string? SaveFile(string filter, string? initialDirectory = null
       , string? defaultFileSpec = null)
     {
@@ -557,7 +567,7 @@ namespace LJCControls5
 
     // Displays the Open dialog to select a file.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SelectFile/*'/>
+    ///  path='members/SelectFile/*'/>
     public static string? SelectFile(string filter, string? initialDirectory = null
       , string? defaultFileSpec = null)
     {
@@ -586,7 +596,7 @@ namespace LJCControls5
 
     // Crops an image.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/CropImage/*'/>
+    ///  path='members/CropImage/*'/>
     public static Image CropImage(Image image, Point cropPoint, Size cropSize)
     {
       Bitmap retValue;
@@ -605,7 +615,7 @@ namespace LJCControls5
 
     // Draws a gradient in the specified rectangle.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/CreateGradient/*'/>
+    ///  path='members/CreateGradient/*'/>
     public static void CreateGradient(Graphics graphics, Rectangle clientRectangle
       , Color beginColor, Color endColor)
     {
@@ -627,7 +637,7 @@ namespace LJCControls5
 
     // Resizes an image.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/ResizeImage/*'/>
+    ///  path='members/ResizeImage/*'/>
     public static Image ResizeImage(Image image, Size controlSize
       , bool keepAspectRatio = true)
     {
@@ -668,7 +678,7 @@ namespace LJCControls5
 
     // Transforms the crop rectangle values of the sample image relative to the
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/TransformCrop/*'/>
+    ///  path='members/TransformCrop/*'/>
     public static Rectangle TransformCrop(Rectangle selection, Image selectionImage, Image originalImage)
     {
       var retValue = new Rectangle();
@@ -702,7 +712,7 @@ namespace LJCControls5
 
     // Converts the Control point to Screen point.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/GetScreenPoint/*'/>
+    ///  path='members/GetScreenPoint/*'/>
     public static Point GetScreenPoint(Control control, int x, int y)
     {
       var retPoint = new Point(-1, -1);
@@ -718,7 +728,7 @@ namespace LJCControls5
 
     // Gets the Control screen rectangle.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/GetScreenRectangle/*'/>
+    ///  path='members/GetScreenRectangle/*'/>
     public static Rectangle GetScreenRectangle(Control control)
     {
       var topLeft = GetScreenPoint(control, control.Left, control.Top);
@@ -731,7 +741,7 @@ namespace LJCControls5
 
     // Get the control target menu screen position.
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/GetMenuScreenPoint/*'/>
+    ///  path='members/GetMenuScreenPoint/*'/>
     public static Point GetMenuScreenPoint(Control control
       , Point mousePosition)
     {
@@ -751,7 +761,7 @@ namespace LJCControls5
 
     // Sets the string to "-null" if empty or blanks. and to "" if "-null".
     /// <include file='Doc/FormCommon.xml'
-    ///  path='items/SetString/*'/>
+    ///  path='members/SetString/*'/>
     public static string SetString(string? text)
     {
       string retValue = "";
@@ -774,20 +784,6 @@ namespace LJCControls5
       }
       return retValue;
     }
-    #endregion
-
-    #region Class Data
-
-    // The Delete Confirmation message.
-    /// <include file='Doc/FormCommon.xml'
-    ///  path='items/DeleteConfirm/*'/>
-    public const string DeleteConfirm = "Are you sure you want to delete the selected item?";
-
-    // The Delete Error message.
-    /// <include file='Doc/FormCommon.xml'
-    ///  path='items/DeleteError/*'/>
-    public const string DeleteError = "Unable to delete the selected item.\r\n"
-        + "There may be attached items or referencing items.";
     #endregion
   }
 }

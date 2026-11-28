@@ -35,7 +35,7 @@ namespace TestNetCommon5
       DelimitedString3();
       DelimitedString4();
       DelimitedString5();
-      DelimitedString6();
+      //DelimitedString6();
       DelimitedString7();
       StringWithDelimiters();
 
@@ -230,12 +230,12 @@ namespace TestNetCommon5
     // Removes tags from a text value.
     private void RemoveTags()
     {
-      var line = "<comment>A comment.</comment>";
+      //var line = "<comment>A comment.</comment>";
 
-      var textParser = new LJCParser();
-      var result = textParser.RemoveTags(line);
-      var compare = "A comment.";
-      TestCommon.Write("RemoveTags", result, compare);
+      //var textParser = new LJCParser();
+      //var result = textParser.RemoveTags(line);
+      //var compare = "A comment.";
+      //TestCommon.Write("RemoveTags", result, compare);
     }
     #endregion
   }

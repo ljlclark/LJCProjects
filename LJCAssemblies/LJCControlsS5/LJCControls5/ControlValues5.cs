@@ -11,6 +11,11 @@ namespace LJCControls5
   [XmlRoot("ControlValues")]
   public class ControlValues : List<ControlValue>
   {
+    #region Class Data
+
+    private int mPrevCount;
+    #endregion
+
     #region Constructors
 
     // Initializes an object instance.
@@ -21,10 +26,9 @@ namespace LJCControls5
     }
     #endregion
 
-    #region Methods
+    #region Collection Data Methods
 
-    // Creates the ControlValue object from the supplied values and adds the
-    // element to the collection list.
+    // Creates and adds the object from the provided values.
     /// <include file='Doc/ControlValues5.xml'
     ///  path='items/Add/*'/>
     public void Add(string controlName, int left = 0, int top = 0
@@ -40,6 +44,9 @@ namespace LJCControls5
       };
       Add(controlValue);
     }
+    #endregion
+
+    #region Search Methods
 
     // Retrieve the collection element by name.
     /// <include file='Doc/ControlValues5.xml'
@@ -65,11 +72,6 @@ namespace LJCControls5
       }
       return retValue;
     }
-    #endregion
-
-    #region Class Data
-
-    private int mPrevCount;
     #endregion
   }
 }

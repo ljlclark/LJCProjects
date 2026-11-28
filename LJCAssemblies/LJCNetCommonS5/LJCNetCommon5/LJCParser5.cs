@@ -264,6 +264,8 @@ namespace LJCNetCommon5
 
       // Eliminate attributes.
       if (name != null
+        // *** Add ***
+        && name != ""
         && !findValue.Contains('/'))
       {
         //name = StringWithDelimiters(retValue, retValue[0].ToString(), " ");
@@ -299,9 +301,13 @@ namespace LJCNetCommon5
         BeginIndex = -1;
         EndIndex = -1;
         //var value = retValue.Substring(0, beginIndex);
-        //value += retValue.Substring(endIndex + 1);
         var value = retValue[..beginIndex];
-        value += retValue[(endIndex + 1)..];
+        // *** Add ***
+        if (endIndex + 1 < text.Length)
+        {
+          //value += retValue.Substring(endIndex + 1);
+          value += retValue[(endIndex + 1)..];
+        }
         retValue = value;
       }
       return retValue;

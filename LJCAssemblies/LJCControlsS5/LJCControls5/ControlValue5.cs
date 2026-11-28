@@ -2,26 +2,56 @@
 // Licensed under the MIT License.
 // ControlValue5.cs
 
+using LJCNetCommon5;
+
 namespace LJCControls5
 {
   // Represents a controls position and size.
   /// <include file='Doc/ControlValue.xml'
-  ///  path='items/ControlValue/*'/>
+  ///  path='members/ControlValue/*'/>
   public class ControlValue : IComparable<ControlValue>
   {
-    // 
+    #region Properties
+
+    // Gets or sets the controlName value.
     /// <include file='Doc/ControlValue.xml'
-    ///  path='items/ToString/*'/>
+    ///  path='members/ControlName/*'/>
+    public string ControlName { get; set; } = null!;
+
+    // Gets or sets the Height value.
+    /// <include file='Doc/ControlValue.xml'
+    ///  path='members/Height/*'/>
+    public int Height { get; set; }
+
+    // Gets or sets the Left value.
+    /// <include file='Doc/ControlValue.xml'
+    ///  path='members/Left/*'/>
+    public int Left { get; set; }
+
+    // Gets or sets the Top value.
+    /// <include file='Doc/ControlValue.xml'
+    ///  path='members/Top/*'/>
+    public int Top { get; set; }
+
+    // Gets or sets the Width value.
+    /// <include file='Doc/ControlValue.xml'
+    ///  path='members/Width/*'/>
+    public int Width { get; set; }
+    #endregion
+
+    #region Data Class Methods
+
+    // The object identifier string.
+    /// <include file='Doc/ControlValue.xml'
+    ///  path='members/ToString/*'/>
     public override string ToString()
     {
       return $"{ControlName}";
     }
 
-    #region Methods
-
-    // Provides the default Sort functionality.
+    // Provides the default IComparable Sort functionality.
     /// <include file='Doc/ControlValue.xml'
-    ///  path='items/CompareTo/*'/>
+    ///  path='members/CompareTo/*'/>
     public int CompareTo(ControlValue? other)
     {
       int retValue;
@@ -29,7 +59,7 @@ namespace LJCControls5
       if (null == other)
       {
         // This object is larger than the "other" object.
-        retValue = 1;
+        retValue = LJCNetString.CompareGreater;
       }
       else
       {
@@ -38,34 +68,6 @@ namespace LJCControls5
       }
       return retValue;
     }
-    #endregion
-
-    #region Properties
-
-    // Gets or sets the controlName value.
-    /// <include file='Doc/ControlValue.xml'
-    ///  path='items/ControlName/*'/>
-    public string ControlName { get; set; } = null!;
-
-    // Gets or sets the Left value.
-    /// <include file='Doc/ControlValue.xml'
-    ///  path='items/Left/*'/>
-    public int Left { get; set; }
-
-    // Gets or sets the Top value.
-    /// <include file='Doc/ControlValue.xml'
-    ///  path='items/Top/*'/>
-    public int Top { get; set; }
-
-    // Gets or sets the Width value.
-    /// <include file='Doc/ControlValue.xml'
-    ///  path='items/Width/*'/>
-    public int Width { get; set; }
-
-    // Gets or sets the Height value.
-    /// <include file='Doc/ControlValue.xml'
-    ///  path='items/Height/*'/>
-    public int Height { get; set; }
     #endregion
   }
 }

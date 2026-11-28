@@ -31,6 +31,11 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCNetString.xml'
     ///  path='members/CompareNotNullOrEqual/*'/>
     public const int CompareNotNullOrEqual = -2;
+
+    // The "compare" object and "compareto" object are not both null.
+    /// <include file='Doc/LJCNetString.xml'
+    ///  path='members/CompareNotNullOrEqual/*'/>
+    public const int CompareNotNullFinal = -2;
     #endregion
 
     #region Checking String Values
@@ -79,6 +84,19 @@ namespace LJCNetCommon5
         && null == stringB)
       {
         retValue = true;
+      }
+      return retValue;
+    }
+
+    /// <include file='Doc/LJCNetString.xml'
+    ///  path='members/IsFinalNullCompare/*'/>
+    public static bool IsFinalNullCompare(int compareValue)
+    {
+      bool retValue = true;
+
+      if (CompareNotNullFinal == compareValue)
+      {
+        retValue = false;
       }
       return retValue;
     }
