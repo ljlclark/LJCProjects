@@ -12,9 +12,28 @@ namespace LJCNetCommon5
   {
     #region Properties
 
+    // The property key names.
     /// <include file='Doc/LJCComparer.xml'
     ///  path='members/LJCPropertyNames/*'/>
     public List<string>? LJCPropertyNames { get; set; }
+    #endregion
+
+    #region Constructor Methods
+
+    // Initializes an object instance.
+    /// <include file='Doc/LJCComparer.xml'
+    ///  path='members/Constructor/*'/>
+    public LJCComparer()
+    {
+    }
+
+    // Initializes an object instance with the supplied values.
+    /// <include file='Doc/LJCComparer.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCComparer(LJCDataValues keys) : this()
+    {
+      LJCPropertyNames = keys.LJCPropertyNames();
+    }
     #endregion
 
     #region Methods

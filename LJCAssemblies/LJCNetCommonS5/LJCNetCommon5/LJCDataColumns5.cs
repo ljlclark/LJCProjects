@@ -606,19 +606,7 @@ namespace LJCNetCommon5
           reflect.SetValue(keyColumn.PropertyName, keyColumn.Value);
         }
 
-        // Create comparer.
-        //DataColumnKey comparer = null;
-        LJCComparer comparer = null;
-        var propertyNames = LJCKeyPropertyNames(LJCKeys);
-        if (propertyNames != null)
-        {
-          //comparer = new DataColumnKey()
-          comparer = new LJCComparer()
-          {
-            LJCPropertyNames = propertyNames,
-          };
-        }
-
+        var comparer = new LJCComparer(LJCKeys);
         int index = BinarySearch(dataColumn, comparer);
         if (index > -1)
         {
@@ -682,15 +670,11 @@ namespace LJCNetCommon5
       if (_IsPendingSort)
       {
         var sortNames = LJCKeyPropertyNames(_Keys);
-        if (sortNames != null)
+        var uniqueComparer = new LJCComparer
         {
-          //var uniqueComparer = new DataColumnKey
-          var uniqueComparer = new LJCComparer
-          {
-            LJCPropertyNames = sortNames
-          };
-          Sort(uniqueComparer);
-        }
+          LJCPropertyNames = sortNames
+        };
+        Sort(uniqueComparer);
       }
       _IsPendingSort = false;
     }
