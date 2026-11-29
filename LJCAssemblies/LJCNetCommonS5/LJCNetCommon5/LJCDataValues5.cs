@@ -181,10 +181,11 @@ namespace LJCNetCommon5
       _PrevCount = -1;
     }
 
+    // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCDataValues.xml'
     ///  path='members/ParamConstructor/*'/>
     public LJCDataValues(string propertyName, object? value = null
-      , string dataTypeName = "string")
+      , string dataTypeName = "string") : this()
     {
       Add(propertyName, value, dataTypeName);
     }
@@ -394,17 +395,7 @@ namespace LJCNetCommon5
           reflect.SetValue(key.PropertyName, key.Value);
         }
 
-        // Create comparer.
-        DataValueKey comparer = null;
-        var propertyNames = LJCPropertyNames(LJCKeys);
-        if (propertyNames != null)
-        {
-          comparer = new DataValueKey()
-          {
-            LJCPropertyNames = propertyNames,
-          };
-        }
-
+        var comparer = new LJCComparer(LJCKeys);
         int index = BinarySearch(dataValue, comparer);
         if (index > -1)
         {
@@ -436,17 +427,11 @@ namespace LJCNetCommon5
         LJCKeys = keys;
       }
 
-      if (_IsPendingSort)
+      if (_IsPendingSort
+        && LJC.HasListItems(LJCKeys))
       {
-        var sortNames = LJCKeyPropertyNames(_Keys);
-        if (sortNames != null)
-        {
-          var uniqueComparer = new DataValueKey
-          {
-            LJCPropertyNames = sortNames
-          };
-          Sort(uniqueComparer);
-        }
+        var uniqueComparer = new LJCComparer(LJCKeys);
+        Sort(uniqueComparer);
       }
       _IsPendingSort = false;
     }
@@ -644,86 +629,5 @@ namespace LJCNetCommon5
       }
     }
     #endregion
-  }
-
-  // Sort and search on key values.
-  /// <include file='Doc/LJCDataValues.xml'
-  ///  path='members/DataValueKeyComparer/*'/>
-  public class DataValueKey : IComparer<LJCDataValue>
-  {
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/LJCPropertyNames2/*'/>
-    public List<string>? LJCPropertyNames { get; set; }
-
-    // Compares two objects.
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/Compare/*'/>
-    public int Compare(LJCDataValue? x, LJCDataValue? y)
-    {
-      int retValue;
-
-      // Check for null objects.
-      retValue = LJC.CompareNull(x, y);
-
-      while (true)
-      {
-        // End if one or both objects are null.
-        if (null == LJCPropertyNames
-          || retValue != LJCNetString.CompareNotNullOrEqual)
-        {
-          break;
-        }
-
-        var xReflect = new LJCReflect(x!);
-        var yReflect = new LJCReflect(y!);
-
-        // Check for null values.
-        foreach (string propertyName in LJCPropertyNames)
-        {
-          var xValue = xReflect.GetString(propertyName);
-          var yValue = yReflect.GetString(propertyName);
-          retValue = LJC.CompareNull(xValue, yValue);
-
-          // Break if one or both values are null.
-          if (retValue != LJCNetString.CompareNotNullOrEqual)
-          {
-            break;
-          }
-        }
-
-        // End if one or both values are null.
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
-        {
-          break;
-        }
-
-        for (int index = 0; index < LJCPropertyNames.Count; index++)
-        {
-          var propertyName = LJCPropertyNames[index];
-          var xValue = xReflect.GetString(propertyName);
-          var yValue = yReflect.GetString(propertyName);
-
-          if (xValue != null)
-          {
-            if (index < LJCPropertyNames.Count - 1)
-            {
-              // Compare parent keys.
-              retValue = xValue.CompareTo(yValue);
-              if (retValue != LJCNetString.CompareEqual)
-              {
-                break;
-              }
-            }
-            else
-            {
-              // Compare value if parent keys are equal.
-              retValue = xValue.CompareTo(yValue);
-            }
-          }
-        }
-        break;
-      }
-      return retValue;
-    }
   }
 }

@@ -68,6 +68,16 @@
       Initializes an object instance.
     </summary>
   </Constructor>
+  <ParamConstructor>
+    <summary>
+      Initializes an object instance with the supplied values.
+    </summary>
+    <param name="propertyName">The property name.</param>
+    <param name="value">The value object.</param>
+    <param name="dataTypeName">The data type name.</param>
+    <param name="maxLength">The column length.</param>
+    <param name="caption">The caption value.</param>
+  </ParamConstructor>
   <CopyConstructor>
     <summary>
       The Copy constructor.

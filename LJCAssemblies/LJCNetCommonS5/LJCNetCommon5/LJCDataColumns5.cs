@@ -371,6 +371,16 @@ namespace LJCNetCommon5
       _PrevCount = -1;
     }
 
+    // Initializes an object instance with the supplied values.
+    /// <include file='Doc/LJCDataColumns.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCDataColumns(string propertyName, object? value = null
+      , string dataTypeName = "string", int maxLength = 5
+      , string? caption = null) : this()
+    {
+      Add(propertyName, value, dataTypeName, maxLength, caption);
+    }
+
     // Initializes an object from the supplied items.
     /// <include file='../../../LJCUtilities/LJCGenDoc5/Common/Collection.xml'
     ///  path='members/CopyConstructor/*'/>
