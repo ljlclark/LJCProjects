@@ -667,13 +667,10 @@ namespace LJCNetCommon5
         LJCKeys = keys;
       }
 
-      if (_IsPendingSort)
+      if (_IsPendingSort
+        && LJC.HasListItems(LJCKeys))
       {
-        var sortNames = LJCKeyPropertyNames(_Keys);
-        var uniqueComparer = new LJCComparer
-        {
-          LJCPropertyNames = sortNames
-        };
+        var uniqueComparer = new LJCComparer(LJCKeys);
         Sort(uniqueComparer);
       }
       _IsPendingSort = false;
@@ -908,94 +905,4 @@ namespace LJCNetCommon5
     }
     #endregion
   }
-
-  //// Sort and search on key values.
-  ///// <include file='Doc/LJCDataColumns.xml'
-  /////  path='members/DataColumnKey/*'/>
-  //public class DataColumnKey : IComparer<LJCDataColumn>
-  //{
-  //  #region Properties
-
-  //  /// <include file='Doc/LJCDataColumns.xml'
-  //  ///  path='members/LJCPropertyNames/*'/>
-  //  public List<string>? LJCPropertyNames { get; set; }
-  //  #endregion
-
-  //  #region Methods
-
-  //  // Compares two objects.
-  //  /// <include file='Doc/LJCDataColumns.xml'
-  //  ///  path='members/Compare/*'/>
-  //  public int Compare(LJCDataColumn? x, LJCDataColumn? y)
-  //  {
-  //    int retValue;
-
-  //    // Check for null objects.
-  //    retValue = LJC.CompareNull(x, y);
-
-  //    while (true)
-  //    {
-  //      // End if no compare property names
-  //      // or one or both objects are null.
-  //      //if (null == LJCPropertyNames
-  //      if (!LJC.HasListItems(LJCPropertyNames)
-  //        || retValue != LJCNetString.CompareNotNullOrEqual)
-  //      {
-  //        break;
-  //      }
-
-  //      var xReflect = new LJCReflect(x!);
-  //      var yReflect = new LJCReflect(y!);
-
-  //      // Check for null values.
-  //      foreach (string propertyName in LJCPropertyNames)
-  //      {
-  //        var xValue = xReflect.GetString(propertyName);
-  //        var yValue = yReflect.GetString(propertyName);
-  //        retValue = LJC.CompareNull(xValue, yValue);
-
-  //        // Break if one or both values are null.
-  //        if (retValue != LJCNetString.CompareNotNullOrEqual)
-  //        {
-  //          break;
-  //        }
-  //      }
-
-  //      // End if one or both values are null.
-  //      if (retValue != LJCNetString.CompareNotNullOrEqual)
-  //      {
-  //        break;
-  //      }
-
-  //      // Compare property values.
-  //      for (int index = 0; index < LJCPropertyNames.Count; index++)
-  //      {
-  //        var propertyName = LJCPropertyNames[index];
-  //        var xValue = xReflect.GetString(propertyName);
-  //        var yValue = yReflect.GetString(propertyName);
-
-  //        if (xValue != null)
-  //        {
-  //          if (index < LJCPropertyNames.Count - 1)
-  //          {
-  //            // Compare parent keys.
-  //            retValue = xValue.CompareTo(yValue);
-  //            if (retValue != LJCNetString.CompareEqual)
-  //            {
-  //              break;
-  //            }
-  //          }
-  //          else
-  //          {
-  //            // Compare value if parent keys are equal.
-  //            retValue = xValue.CompareTo(yValue);
-  //          }
-  //        }
-  //      }
-  //      break;
-  //    }
-  //    return retValue;
-  //  }
-  //  #endregion
-  //}
 }

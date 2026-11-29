@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // TestDataColumns5.cs
 using LJCNetCommon5;
+using Column = LJCNetCommon5.LJCDataColumn;
 
 namespace TestNetCommon5
 {
@@ -401,7 +402,7 @@ namespace TestNetCommon5
       var methodName = "Add1()";
 
       var dataColumns = new LJCDataColumns();
-      var dataColumn = new LJCDataColumn("Name", "Name Value");
+      var dataColumn = new Column("Name", "Name Value");
 
       // Test Method
       dataColumns.Add(dataColumn);
@@ -462,19 +463,25 @@ namespace TestNetCommon5
     {
       var methodName = "LJCGetUnique()";
 
-      var keys = new LJCDataColumns()
-      {
-        { "PropertyName", "Name" },
-      };
       var dataColumns = new LJCDataColumns()
       {
-        { "Name", "Name Value" },
-        { "Value", 1 },
+        // PropertyName Value, Value
+        { "Name", "Name2 Text" },
+        { "Description", "Description Text" },
+        { "Name", "Name Text" },
       };
-      dataColumns.LJCKeys = keys;
+
+      var keys = new LJCDataValues()
+      {
+        // Object Property Name, Value
+        { Column.ColumnPropertyName, "Name" },
+        { Column.ColumnValue, "Name2 Text" },
+      };
 
       // Test Method
+      dataColumns.LJCKeys = keys;
       var dataColumn = dataColumns.LJCGetUnique();
+
       // Check Result
       var result = "";
       if (dataColumn != null)
@@ -520,7 +527,7 @@ namespace TestNetCommon5
       {
         { "ID", 1, "Int64" },
       };
-      var dataColumn = new LJCDataColumn()
+      var dataColumn = new Column()
       {
         DataTypeName = LJC.TypeString,
         MaxLength = 60,
@@ -569,7 +576,7 @@ namespace TestNetCommon5
 
       // Test Method
       // Sort on LJCDataColumn.PropertyName.
-      var propertyName = LJCDataColumn.ColumnPropertyName;
+      var propertyName = Column.ColumnPropertyName;
       var keys = LJC.Keys(propertyName, "");
       dataColumns.LJCSort(keys);
       // Check Result
@@ -625,7 +632,7 @@ namespace TestNetCommon5
       // Check Result
       // Get where DataColumn property = "PropertyName"
       // and value = "Name".
-      var keys = LJC.Keys(LJCDataColumn.ColumnPropertyName, "NameProperty");
+      var keys = LJC.Keys(Column.ColumnPropertyName, "NameProperty");
       var value = dataColumns.LJCGetUnique(keys);
       var result = value?.PropertyName;
       var compare = "NameProperty";
@@ -656,8 +663,9 @@ namespace TestNetCommon5
 
       // Test Method
       // Get where DataColumn property = "ColumnName"
-      //   , value = "Name".
-      var keys = LJC.Keys(LJCDataColumn.ColumnColumnName, "Name");
+      //   , property value = "Name".
+      var propertyName = Column.ColumnColumnName;
+      var keys = LJC.Keys(propertyName, "Name");
       var dataColumn = dataColumns.LJCGetUnique(keys);
       // Check Result
       var result = dataColumn?.ColumnName;
@@ -678,8 +686,9 @@ namespace TestNetCommon5
 
       // Test Method
       // Get where DataColumn property = "PropertyName"
-      //   , value = "Name".
-      var keys = LJC.Keys(LJCDataColumn.ColumnPropertyName, "Name");
+      //   , property value = "Name".
+      var propertyName = Column.ColumnPropertyName;
+      var keys = LJC.Keys(propertyName, "Name");
       var dataColumn = dataColumns.LJCGetUnique(keys);
       // Check Result
       var result = dataColumn?.PropertyName;
@@ -700,7 +709,7 @@ namespace TestNetCommon5
 
       // Test Method
       // Sort on LJCDataColumn.PropertyName.
-      var propertyName = LJCDataColumn.ColumnPropertyName;
+      var propertyName = Column.ColumnPropertyName;
       var keys = LJC.Keys(propertyName, "");
       dataColumns.LJCSort(keys);
       // Check Result

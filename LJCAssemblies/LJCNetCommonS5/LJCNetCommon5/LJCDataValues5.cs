@@ -181,6 +181,14 @@ namespace LJCNetCommon5
       _PrevCount = -1;
     }
 
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCDataValues(string propertyName, object? value = null
+      , string dataTypeName = "string")
+    {
+      Add(propertyName, value, dataTypeName);
+    }
+
     // The Copy constructor.
     /// <include file='../../../LJCUtilities/LJCGenDoc5/Common/Collection.xml'
     ///  path='members/CopyConstructor/*'/>
