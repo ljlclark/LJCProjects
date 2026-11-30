@@ -195,7 +195,7 @@ namespace LJCNetCommon
     {
       int retValue;
 
-      retValue = LJCNetString.CompareNotNullOrEqual;
+      retValue = LJCNetString.CompareNotNullFinal;
 
       if (null == x)
       {

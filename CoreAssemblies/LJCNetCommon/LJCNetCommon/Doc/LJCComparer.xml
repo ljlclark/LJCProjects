@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCObjectCompare.xml -->
+<members>
+  <!-- Class -->
+  <LJCObjectCompare>
+    <summary>
+      Sort and search on standard object key values.
+    </summary>
+  </LJCObjectCompare>
+
+  <!-- Properties -->
+  <LJCPropertyNames>
+    <summary>
+      The property key names.
+    </summary>
+  </LJCPropertyNames>
+  
+  <!-- Methods -->
+  <Compare>
+    <summary>
+      Compares two objects on the specified properties.
+    </summary>
+    <param name="x">The compare object.</param>
+    <param name="y">The "Compare To" search object.</param>
+    <returns>The compare result.</returns>
+  </Compare>
+</members>

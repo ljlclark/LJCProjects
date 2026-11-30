@@ -44,11 +44,11 @@ namespace LJCNetCommon5
       return retColumns;
     }
 
-    // Gets a collection of items from a data object.
+    // Creates a collection of items from a data object.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCObjectColumns/*'/>
     public static LJCDataColumns? LJCObjectColumns(object dataObject
-      , LJCDataColumns? dataDefinition = null)
+      , LJCDataColumns? dataColumns = null)
     {
       LJCDataColumns retColumns = null;
 
@@ -76,9 +76,9 @@ namespace LJCNetCommon5
           if (type != null)
           {
             dataColumn.DataTypeName = type.Name;
-            if (dataDefinition != null)
+            if (dataColumns != null)
             {
-              var definitionColumn = dataDefinition[propertyName];
+              var definitionColumn = dataColumns[propertyName];
               if (definitionColumn != null
                 && "String" == type.Name)
               {
@@ -188,7 +188,8 @@ namespace LJCNetCommon5
           break;
         }
 
-        if (LJCNetString.CompareLess == compareValue)
+        //if (LJCNetString.CompareLess == compareValue)
+        if (compareValue < LJCNetString.CompareEqual)
         {
           // Eliminate left half
           leftIndex = middleIndex + 1;
@@ -429,37 +430,6 @@ namespace LJCNetCommon5
       return retHasItems;
     }
 
-    // Gets a collection of changed columns.
-    /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='members/LJCChanged/*'/>
-    public LJCDataColumns LJCChanged()
-    {
-      List<LJCDataColumn> dataColumns;
-      var retColumns = new LJCDataColumns();
-
-      dataColumns = FindAll(x => x.IsChanged);
-      foreach (LJCDataColumn dataColumn in dataColumns)
-      {
-        var newDataColumn = dataColumn.Clone();
-        if (newDataColumn != null)
-        {
-          retColumns.Add(newDataColumn);
-        }
-      }
-      return retColumns;
-    }
-
-    // Sets the IsChanged value to false for all items.
-    /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='members/LJCClearChanged/*'/>
-    public void LJCClearChanged()
-    {
-      foreach (LJCDataColumn dataColumn in this)
-      {
-        dataColumn.IsChanged = false;
-      }
-    }
-
     // Gets a collection of items that match the supplied list.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCColumns/*'/>
@@ -684,6 +654,40 @@ namespace LJCNetCommon5
         Sort(uniqueComparer);
       }
       _IsPendingSort = false;
+    }
+    #endregion
+
+    #region Changes Methods
+
+    // Gets a collection of changed columns.
+    /// <include file='Doc/LJCDataColumns.xml'
+    ///  path='members/LJCChanged/*'/>
+    public LJCDataColumns LJCChanged()
+    {
+      List<LJCDataColumn> dataColumns;
+      var retColumns = new LJCDataColumns();
+
+      dataColumns = FindAll(x => x.IsChanged);
+      foreach (LJCDataColumn dataColumn in dataColumns)
+      {
+        var newDataColumn = dataColumn.Clone();
+        if (newDataColumn != null)
+        {
+          retColumns.Add(newDataColumn);
+        }
+      }
+      return retColumns;
+    }
+
+    // Sets the IsChanged value to false for all items.
+    /// <include file='Doc/LJCDataColumns.xml'
+    ///  path='members/LJCClearChanged/*'/>
+    public void LJCClearChanged()
+    {
+      foreach (LJCDataColumn dataColumn in this)
+      {
+        dataColumn.IsChanged = false;
+      }
     }
     #endregion
 

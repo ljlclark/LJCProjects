@@ -138,7 +138,7 @@ namespace LJCNetCommon5
       if (null == other)
       {
         // This value is greater than null.
-        retValue = 1;
+        retValue = LJCNetString.CompareGreater;
       }
       else
       {

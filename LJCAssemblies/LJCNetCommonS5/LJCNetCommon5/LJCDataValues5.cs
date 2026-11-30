@@ -238,37 +238,6 @@ namespace LJCNetCommon5
       return retHasItems;
     }
 
-    // Gets a collection of changed columns.
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/LJCChanged/*'/>
-    public LJCDataValues LJCChanged()
-    {
-      List<LJCDataValue> dataValues;
-      var retValues = new LJCDataValues();
-
-      dataValues = FindAll(x => x.IsChanged);
-      foreach (var dataValue in dataValues)
-      {
-        var newDataValue = dataValue.Clone();
-        if (newDataValue != null)
-        {
-          retValues.Add(newDataValue);
-        }
-      }
-      return retValues;
-    }
-
-    // Sets the IsChanged value to false for all elements in the collection.
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/LJCClearChanged/*'/>
-    public void LJCClearChanged()
-    {
-      foreach (var dataValue in this)
-      {
-        dataValue.IsChanged = false;
-      }
-    }
-
     // Creates combined LJCDataColumns from LJCDataColumns and LJCDataValues.
     /// <include file='Doc/LJCDataValues.xml'
     ///  path='members/LJCCreateColumns/*'/>
@@ -434,6 +403,40 @@ namespace LJCNetCommon5
         Sort(uniqueComparer);
       }
       _IsPendingSort = false;
+    }
+    #endregion
+
+    #region Changes Methods
+
+    // Gets a collection of changed columns.
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/LJCChanged/*'/>
+    public LJCDataValues LJCChanged()
+    {
+      List<LJCDataValue> dataValues;
+      var retValues = new LJCDataValues();
+
+      dataValues = FindAll(x => x.IsChanged);
+      foreach (var dataValue in dataValues)
+      {
+        var newDataValue = dataValue.Clone();
+        if (newDataValue != null)
+        {
+          retValues.Add(newDataValue);
+        }
+      }
+      return retValues;
+    }
+
+    // Sets the IsChanged value to false for all elements in the collection.
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/LJCClearChanged/*'/>
+    public void LJCClearChanged()
+    {
+      foreach (var dataValue in this)
+      {
+        dataValue.IsChanged = false;
+      }
     }
     #endregion
 

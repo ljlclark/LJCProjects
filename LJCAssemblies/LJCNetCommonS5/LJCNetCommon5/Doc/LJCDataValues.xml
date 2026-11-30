@@ -21,6 +21,39 @@
     </remarks>
   </LJCDataValues>
 
+  <!-- Static Methods -->
+  <LJCDeserialize>
+    <summary>
+      Deserializes from the specified XML file.
+    </summary>
+    <param name="fileSpec">The source XML file specification.</param>
+    <returns>The LJCDataColumns collection.</returns>
+  </LJCDeserialize>
+  <LJCDataColumns>
+    <summary>
+      Creates a
+      &lt;span class="userType"&gt;LJCDataColumns&lt;/span&gt;
+      object from a
+      &lt;span class="userType"&gt;LJCDataValues&lt;/span&gt; object.
+    </summary>
+    <param name="dataValues">
+      The &lt;span class="userType"&gt;LJCDataValues&lt;/span&gt;
+      object.
+    </param>
+    <returns>The data columns collection.</returns>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        var dataValues = new LJCDataValues();
+        dataValues.Add("Column1");
+        dataValues.Add("Column2");
+
+        var dataColumns = dataValues;
+      </code>
+    </example>
+  </LJCDataColumns>
+
   <!-- Properties -->
   <LJCDefaultFileName>
     <summary>
@@ -34,18 +67,51 @@
   </LJCKeys>
   <Item>
     <summary>
-      The column for the specified property name.
+      The value for the specified property name.
     </summary>
     <param name="propertyName">The property name.</param>
-    <returns>The selected DbValue object.</returns>
+    <returns>The selected value object.</returns>
   </Item>
 
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+  </Constructor>
+  <ParamConstructor>
+    <summary>
+      Initializes an object instance with the supplied values.
+    </summary>
+    <param name="propertyName">The property name.</param>
+    <param name="value">The value object.</param>
+    <param name="dataTypeName">The data type name.</param>
+  </ParamConstructor>
+  <CopyConstructor>
+    <summary>
+      Initializes an object from the supplied items.
+    </summary>
+    <param name="items">The source items.</param>
+  </CopyConstructor>
+
   <!-- Collection Methods -->
+  <Clone>
+    <summary>
+      Creates and returns a clone of the object.
+    </summary>
+    <returns>The cloned object.</returns>
+  </Clone>
+  <HasItems>
+    <summary>
+      Checks if the collection has items.
+    </summary>
+    <returns>true if there are items; otherwise, false.</returns>
+  </HasItems>
   <LJCChanged>
     <summary>
       Gets a collection of changed columns.
     </summary>
-    <returns>The changed columns list.</returns>
+    <returns>The changed values list.</returns>
     <parentGroup>collection</parentGroup>
   </LJCChanged>
   <LJCClearChanged>
@@ -82,6 +148,12 @@
     <param name="dataValues"></param>
     <parentGroup>collection</parentGroup>
   </LJCPropertyNames>
+  <LJCSerialize>
+    <summary>
+      Serializes the collection
+    </summary>
+    <param name="fileSpec">The target XML file specification.</param>
+  </LJCSerialize>
 
   <!-- Collection Data Methods -->
   <Add>
@@ -97,13 +169,14 @@
     <summary>
       Returns the column that matches the key columns.
     </summary>
-    <param name="keys"></param>
+    <param name="keys">The keys collection</param>
+    <returns>The matching item.</returns>
   </LJCGetUnique>
   <LJCSort>
     <summary>
       Sorts on the current key columns.
     </summary>
-    <param name="keys"></param>
+    <param name="keys">The keys collection</param>
   </LJCSort>
   
   <!-- Value Methods -->
@@ -227,7 +300,7 @@
     <returns>The column value.</returns>
   </LJCValue>
 
-  <!-- Additional Value Methods -->
+  <!-- Other Value Methods -->
   <LJCDbDateString>
     <summary>
       Gets a database DateTime string.

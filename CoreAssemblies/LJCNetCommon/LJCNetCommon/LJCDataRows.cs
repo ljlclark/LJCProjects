@@ -279,7 +279,7 @@ namespace LJCNetCommon
             break;
           }
 
-          if (LJCNetString.CompareLess == compareValue)
+          if (compareValue < LJCNetString.CompareEqual)
           {
             // Eliminate left half
             leftIndex = middleIndex + 1;
@@ -335,7 +335,7 @@ namespace LJCNetCommon
       {
         // End if one of the objects is null.
         if (null == LJCPropertyNames
-          || retValue != LJCNetString.CompareNotNullOrEqual)
+          || retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
@@ -348,14 +348,14 @@ namespace LJCNetCommon
           retValue = LJC.CompareNull(xValue, yValue);
 
           // Break if one of the values is null.
-          if (retValue != LJCNetString.CompareNotNullOrEqual)
+          if (retValue != LJCNetString.CompareNotNullFinal)
           {
             break;
           }
         }
 
         // End if one of the values is null.
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

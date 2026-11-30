@@ -10,31 +10,26 @@ namespace LJCNetCommon5
   ///  path='members/LJCNetString/*'/>
   public class LJCNetString
   {
-    #region Constants
+    #region Class Data
 
-    // The "compare" object is equal to the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareEqual/*'/>
+    /// <summary>
+    /// The "compare" object is equal to the "compareto" object.
+    /// </summary>
     public const int CompareEqual = 0;
 
-    // The "compare" object is greater than the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareGreater/*'/>
+    /// <summary>
+    /// The "compare" object is greater than the "compareto" object.
+    /// </summary>
     public const int CompareGreater = 1;
 
-    // The "compare" object is less than the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareLess/*'/>
+    /// <summary>
+    /// The "compare" object is less than the "compareto" object.
+    /// </summary>
     public const int CompareLess = -1;
 
-    // The "compare" object and "compareto" object are not both null.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareNotNullOrEqual/*'/>
-    public const int CompareNotNullOrEqual = -2;
-
-    // The "compare" object and "compareto" object are not both null.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareNotNullOrEqual/*'/>
+    /// <summary>
+    /// The "compare" object and "compareto" object are not both null.
+    /// </summary>
     public const int CompareNotNullFinal = -2;
     #endregion
 
@@ -88,6 +83,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
+    // Indicates if the compare value is a final null comparison.
     /// <include file='Doc/LJCNetString.xml'
     ///  path='members/IsFinalNullCompare/*'/>
     public static bool IsFinalNullCompare(int compareValue)
@@ -111,7 +107,7 @@ namespace LJCNetCommon5
       if (LJC.HasText(text)
         && LJC.HasText(findText))
       {
-        StringComparison comparison = StringComparison.InvariantCultureIgnoreCase;
+        var comparison = StringComparison.InvariantCultureIgnoreCase;
         retIndex = text.IndexOf(findText, comparison);
       }
       return retIndex;
@@ -275,7 +271,7 @@ namespace LJCNetCommon5
       return retVal;
     }
 
-    // Gets the Search Property name.
+    // Gets the unqualified column name as the Search Property name.
     /// <include file='Doc/LJCNetString.xml'
     ///  path='members/GetSearchName/*'/>
     public static string GetSearchName(string columnName)

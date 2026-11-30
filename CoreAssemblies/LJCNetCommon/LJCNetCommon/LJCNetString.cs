@@ -14,25 +14,25 @@ namespace LJCNetCommon
   {
     #region Class Data
 
-    // The "compare" object is equal to the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareEqual/*'/>
+    /// <summary>
+    /// The "compare" object is equal to the "compareto" object.
+    /// </summary>
     public const int CompareEqual = 0;
 
-    // The "compare" object is greater than the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareGreater/*'/>
+    /// <summary>
+    /// The "compare" object is greater than the "compareto" object.
+    /// </summary>
     public const int CompareGreater = 1;
 
-    // The "compare" object is less than the "compareto" object.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareLess/*'/>
+    /// <summary>
+    /// The "compare" object is less than the "compareto" object.
+    /// </summary>
     public const int CompareLess = -1;
 
-    // The "compare" object and "compareto" object are not both null.
-    /// <include file='Doc/LJCNetString.xml'
-    ///  path='members/CompareNotNullOrEqual/*'/>
-    public const int CompareNotNullOrEqual = -2;
+    /// <summary>
+    /// The "compare" object and "compareto" object are not both null.
+    /// </summary>
+    public const int CompareNotNullFinal = -2;
     #endregion
 
     #region Checking String Values
@@ -81,6 +81,20 @@ namespace LJCNetCommon
         && null == stringB)
       {
         retValue = true;
+      }
+      return retValue;
+    }
+
+    // Indicates if the compare value is a final null comparison.
+    /// <include file='Doc/LJCNetString.xml'
+    ///  path='members/IsFinalNullCompare/*'/>
+    public static bool IsFinalNullCompare(int compareValue)
+    {
+      bool retValue = true;
+
+      if (CompareNotNullFinal == compareValue)
+      {
+        retValue = false;
       }
       return retValue;
     }
@@ -259,7 +273,7 @@ namespace LJCNetCommon
       return retVal;
     }
 
-    // Gets the Search Property name.
+    // Gets the unqualified column name as the Search Property name.
     /// <include file='Doc/LJCNetString.xml'
     ///  path='members/GetSearchName/*'/>
     public static string GetSearchName(string columnName)

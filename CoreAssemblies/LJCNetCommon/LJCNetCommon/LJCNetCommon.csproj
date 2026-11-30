@@ -55,6 +55,7 @@
     <Compile Include="CodeTokens\LibTypes.cs" />
     <Compile Include="CodeTokens\Modifiers.cs" />
     <Compile Include="CodeTokens\RefTypes.cs" />
+    <Compile Include="LJCComparer.cs" />
     <Compile Include="LJCDataRows.cs" />
     <Compile Include="LJCDataValues.cs" />
     <Compile Include="LJCDataColumns.cs" />

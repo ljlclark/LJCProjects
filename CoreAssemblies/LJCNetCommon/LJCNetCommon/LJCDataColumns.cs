@@ -190,7 +190,7 @@ namespace LJCNetCommon
           break;
         }
 
-        if (LJCNetString.CompareLess == compareValue)
+        if (compareValue < LJCNetString.CompareEqual)
         {
           // Eliminate left half
           leftIndex = middleIndex + 1;
@@ -371,6 +371,16 @@ namespace LJCNetCommon
     {
       _IsPendingSort = false;
       _PrevCount = -1;
+    }
+
+    // Initializes an object instance with the supplied values.
+    /// <include file='Doc/LJCDataColumns.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCDataColumns(string propertyName, object value = null
+      , string dataTypeName = "string", int maxLength = 5
+      , string caption = null) : this()
+    {
+      Add(propertyName, value, dataTypeName, maxLength, caption);
     }
 
     // Initializes an object from the supplied items.
@@ -950,7 +960,7 @@ namespace LJCNetCommon
       {
         // End if one or both objects are null.
         if (null == LJCPropertyNames
-          || retValue != LJCNetString.CompareNotNullOrEqual)
+          || retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
@@ -966,14 +976,14 @@ namespace LJCNetCommon
           retValue = LJC.CompareNull(xValue, yValue);
 
           // Break if one or both values are null.
-          if (retValue != LJCNetString.CompareNotNullOrEqual)
+          if (retValue != LJCNetString.CompareNotNullFinal)
           {
             break;
           }
         }
 
         // End if one or both values are null.
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

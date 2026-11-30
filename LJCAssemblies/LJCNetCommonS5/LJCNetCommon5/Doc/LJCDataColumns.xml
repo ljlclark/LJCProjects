@@ -15,35 +15,62 @@
     </remarks>
   </LJCDataColumns>
 
-  <!-- Static Functions -->
-  <LJCMinSqlDate>
+  <!-- Static Methods -->
+  <LJCCompareColumn>
     <summary>
-      Get the minimum date value.
+      Compare column value to key column value.
     </summary>
-    <returns>The minimum value in database format.</returns>
-  </LJCMinSqlDate>
-  <LJCObjectDataColumns>
+    <param name="columnValue">The column string value.</param>
+    <param name="keyColumn">The key column object.</param>
+    <param name="ignoreCase">Indicates if case should be ignored.</param>
+    <returns>The compare result.</returns>
+  </LJCCompareColumn>
+  <LJCDeserialize>
     <summary>
-      Creates LJCDataColumns from a Data Object.
+      Deserializes from the specified XML file.
+    </summary>
+    <param name="fileSpec">The source XML file specification.</param>
+    <returns>The LJCDataColumns collection.</returns>
+  </LJCDeserialize>
+  <LJCObjectColumns>
+    <summary>
+      Creates a collection of items from a data object.
     </summary>
     <param name="dataObject">The Data Object value.</param>
     <param name="dataColumns">The data definitions.</param>
-    <returns>The DbColumns collection.</returns>
-  </LJCObjectDataColumns>
+    <returns>The LJCDataColumns collection.</returns>
+  </LJCObjectColumns>
+  <LJCObjectColumnsInList>
+    <summary>
+      Gets a collection of items from a data object that match the supplied
+      property Names.
+    </summary>
+    <param name="dataObject">The Data Object value.</param>
+    <param name="propertyNames">The list of property names.</param>
+    <returns>The LJCDataColumns collection.</returns>
+  </LJCObjectColumnsInList>
   <LJCObjectPropertyNames>
     <summary>
-      Creates a PropertyNames list from a DataObject.
+      Gets a list of property names from a data object.
     </summary>
     <param name="dataObject">The DataObject value.</param>
     <returns>The PropertyNames list.</returns>
   </LJCObjectPropertyNames>
+  <LJCSearchColumns>
+    <summary>
+      Custom binary search for Name value.
+    </summary>
+    <typeparam name="T">The object type.</typeparam>
+    <param name="list">The collection.</param>
+    <param name="keyColumns">The key columns collection.</param>
+    <returns>The collection item index.</returns>
+  </LJCSearchColumns>
   <LJCDataValues>
     <summary>
       Creates a
       &lt;span class="userType"&gt;DbValues&lt;/span&gt;
       object from a
       &lt;span class="userType"&gt;DbColumns&lt;/span&gt; object.
-      (E)
     </summary>
     <param name="dataColumns">
       The &lt;span class="userType"&gt;DbColumns&lt;/span&gt;
@@ -61,6 +88,25 @@
       </code>
     </example>
   </LJCDataValues>
+
+  <!-- Properties -->
+  <LJCDefaultFileName>
+    <summary>
+      Gets the Default File Name.
+    </summary>
+  </LJCDefaultFileName>
+  <LJCKeys>
+    <summary>
+      Gets or sets the key columns.
+    </summary>
+  </LJCKeys>
+  <Item>
+    <summary>
+      The column for the specified property name.
+    </summary>
+    <param name="propertyName">The column property name.</param>
+    <returns>The selected DbColumn object.</returns>
+  </Item>
 
   <!-- Constructor Methods -->
   <Constructor>
@@ -80,11 +126,24 @@
   </ParamConstructor>
   <CopyConstructor>
     <summary>
-      The Copy constructor.
+      Initializes an object from the supplied items.
     </summary>
+    <param name="items">The source items.</param>
   </CopyConstructor>
   
   <!-- Collection Methods -->
+  <Clone>
+    <summary>
+      Creates and returns a clone of the object.
+    </summary>
+    <returns>The cloned object.</returns>
+  </Clone>
+  <HasItems>
+    <summary>
+      Checks if the collection has items.
+    </summary>
+    <returns>true if there are items; otherwise, false.</returns>
+  </HasItems>
   <LJCChanged>
     <summary>
       Gets a collection of changed columns.
@@ -107,13 +166,23 @@
     <summary>
       Gets a list of property names from the unique keys.
     </summary>
+    <param name="keys">A keys collection.</param>
+    <returns>The list of key property names.</returns>
   </LJCKeyPropertyNames>
   <LJCPropertyNames>
     <summary>
       Gets a list of property names from the collection items.
     </summary>
+    <param name="dataColumns">A data columns collection.</param>
+    <returns>The list of property names.</returns>
   </LJCPropertyNames>
-
+  <LJCSerialize>
+    <summary>
+      Serializes the collection
+    </summary>
+    <param name="fileSpec">The target XML file specification.</param>
+  </LJCSerialize>
+  
   <!-- Collection Data Methods -->
   <Add1>
     <summary>
@@ -163,25 +232,26 @@
     <summary>
       Gets the column that matches the key columns.
     </summary>
-    <param name="keys"></param>
+    <param name="keys">The keys collection</param>
+    <returns>The matching item.</returns>
   </LJCGetUnique>
   <LJCRemove>
     <summary>
       Removes the item with the supplied property name.
     </summary>
-    <param name="propertyName"></param>
+    <param name="propertyName">The item property name.</param>
   </LJCRemove>
   <LJCSetData>
     <summary>
       Add or Update.
     </summary>
-    <param name="dataColumn"></param>
+    <param name="dataColumn">The data column object.</param>
   </LJCSetData>
   <LJCSort>
     <summary>
       Sorts on the current key columns.
     </summary>
-    <param name="keys"></param>
+    <param name="keys">The sort keys collection.</param>
   </LJCSort>
 
   <!-- Other Methods -->
@@ -189,7 +259,7 @@
     <summary>
       Sets caption properties for supplied columns from current columns.
     </summary>
-    <param name="dataColumns"></param>
+    <param name="dataColumns">The data columns collection.</param>
   </LJCSetCaptions>
   <LJCMapNames>
     <summary>
@@ -324,7 +394,7 @@
     <returns>The object value.</returns>
   </LJCValue>
 
-  <!--  Additional Value Methods -->
+  <!--  Other Value Methods -->
   <LJCDbDateString>
     <summary>
       Gets a database DateTime string.
@@ -347,13 +417,4 @@
     <param name="propertyName">The property name.</param>
     <param name="value">The column value.</param>
   </LJCSetValue>
-
-  <!-- Properties -->
-  <Item>
-    <summary>
-      The column for the specified property name.
-    </summary>
-    <param name="propertyName">The column property name.</param>
-    <returns>The selected DbColumn object.</returns>
-  </Item>
 </members>

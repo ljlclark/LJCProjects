@@ -183,6 +183,15 @@ namespace LJCNetCommon
       _PrevCount = -1;
     }
 
+    // Initializes an object instance with the supplied values.
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCDataValues(string propertyName, object value = null
+      , string dataTypeName = "string") : this()
+    {
+      Add(propertyName, value, dataTypeName);
+    }
+
     // The Copy constructor.
     /// <include file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'
     ///  path='members/CopyConstructor/*'/>
@@ -229,37 +238,6 @@ namespace LJCNetCommon
         retHasItems = true;
       }
       return retHasItems;
-    }
-
-    // Gets a collection of changed columns.
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/LJCChanged/*'/>
-    public LJCDataValues LJCChanged()
-    {
-      List<LJCDataValue> dataValues;
-      var retValues = new LJCDataValues();
-
-      dataValues = FindAll(x => x.IsChanged);
-      foreach (var dataValue in dataValues)
-      {
-        var newDataValue = dataValue.Clone();
-        if (newDataValue != null)
-        {
-          retValues.Add(newDataValue);
-        }
-      }
-      return retValues;
-    }
-
-    // Sets the IsChanged value to false for all elements in the collection.
-    /// <include file='Doc/LJCDataValues.xml'
-    ///  path='members/LJCClearChanged/*'/>
-    public void LJCClearChanged()
-    {
-      foreach (var dataValue in this)
-      {
-        dataValue.IsChanged = false;
-      }
     }
 
     // Creates combined LJCDataColumns from LJCDataColumns and LJCDataValues.
@@ -443,6 +421,40 @@ namespace LJCNetCommon
         }
       }
       _IsPendingSort = false;
+    }
+    #endregion
+
+    #region Changes Methods
+
+    // Gets a collection of changed columns.
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/LJCChanged/*'/>
+    public LJCDataValues LJCChanged()
+    {
+      List<LJCDataValue> dataValues;
+      var retValues = new LJCDataValues();
+
+      dataValues = FindAll(x => x.IsChanged);
+      foreach (var dataValue in dataValues)
+      {
+        var newDataValue = dataValue.Clone();
+        if (newDataValue != null)
+        {
+          retValues.Add(newDataValue);
+        }
+      }
+      return retValues;
+    }
+
+    // Sets the IsChanged value to false for all elements in the collection.
+    /// <include file='Doc/LJCDataValues.xml'
+    ///  path='members/LJCClearChanged/*'/>
+    public void LJCClearChanged()
+    {
+      foreach (var dataValue in this)
+      {
+        dataValue.IsChanged = false;
+      }
     }
     #endregion
 
@@ -663,7 +675,7 @@ namespace LJCNetCommon
       {
         // End if one or both objects are null.
         if (null == LJCPropertyNames
-          || retValue != LJCNetString.CompareNotNullOrEqual)
+          || retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
@@ -679,14 +691,14 @@ namespace LJCNetCommon
           retValue = LJC.CompareNull(xValue, yValue);
 
           // Break if one or both values are null.
-          if (retValue != LJCNetString.CompareNotNullOrEqual)
+          if (retValue != LJCNetString.CompareNotNullFinal)
           {
             break;
           }
         }
 
         // End if one or both values are null.
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
