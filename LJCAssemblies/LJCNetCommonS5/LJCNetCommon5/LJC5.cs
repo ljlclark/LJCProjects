@@ -192,7 +192,6 @@ namespace LJCNetCommon5
     {
       int retValue;
 
-      //retValue = LJCNetString.CompareNotNullOrEqual;
       retValue = LJCNetString.CompareNotNullFinal;
 
       if (null == x)
@@ -220,12 +219,12 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJC.xml'
     ///  path='members/HasTableColumns1/*'/>
     public static bool HasTableColumns([NotNullWhen(true)]
-      DataColumnCollection? dataColumns)
+      DataColumnCollection? adoColumns)
     {
       bool retValue = false;
 
-      if (dataColumns != null
-        && dataColumns.Count > 0)
+      if (adoColumns != null
+        && adoColumns.Count > 0)
       {
         retValue = true;
       }
@@ -649,7 +648,7 @@ namespace LJCNetCommon5
 
     // Returns the Guid value of the data field with the specified name. 
     /// <include file='Doc/LJC.xml'
-    ///  path='items/GetGuid/*'/>
+    ///  path='members/GetGuid/*'/>
     public static Guid GetGuid(object? value)
     {
       Guid retValue = default;

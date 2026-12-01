@@ -503,7 +503,6 @@ namespace LJCNetCommon
         var type = value.GetType();
         if (typeof(byte) == type)
         {
-          //retValue = Convert.ToByte(value);
           retValue = (byte)value;
         }
       }

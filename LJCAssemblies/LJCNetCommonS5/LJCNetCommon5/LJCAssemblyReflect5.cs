@@ -146,7 +146,7 @@ namespace LJCNetCommon5
       Clear();
     }
 
-    // Initializes an object instance.
+    // Clears the property values.
     /// <include file='../../../LJCUtilities/LJCGenDoc5/Common/Data.xml'
     ///  path='members/Clear/*'/>
     public void Clear()
@@ -551,7 +551,6 @@ namespace LJCNetCommon5
           string signature = null;
 
           // Create method parameter type array.
-          //List<Type> parameterTypeList = new List<Type>();
           var parameterTypeList = new List<Type>();
           parameterInfos = selectedMethodInfo.GetParameters();
           foreach (ParameterInfo parameterInfo in parameterInfos)
@@ -1086,7 +1085,7 @@ namespace LJCNetCommon5
     // Indicates if the Type is a common type.
     /// <include file='Doc/LJCAssemblyReflect.xml'
     ///  path='members/IsCommonClassification/*'/>
-    private static bool IsCommonClassification(Type type)
+    public static bool IsCommonClassification(Type type)
     {
       bool retValue = false;
 
@@ -1101,7 +1100,7 @@ namespace LJCNetCommon5
     // Indicates if the Interface is a common type.
     /// <include file='Doc/LJCAssemblyReflect.xml'
     ///  path='members/IsCommonInterface/*'/>
-    private static bool IsCommonInterface(Type type)
+    public static bool IsCommonInterface(Type type)
     {
       bool retValue = false;
 

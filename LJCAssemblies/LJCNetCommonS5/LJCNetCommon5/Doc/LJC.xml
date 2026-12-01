@@ -317,7 +317,7 @@
     <summary>
       Checks a DataColumns collection for items.
     </summary>
-    <param name="dataColumns">The DataColumns collection.</param>
+    <param name="adoColumns">The ADO DataColumns collection.</param>
     <returns>true if the collection has items; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>

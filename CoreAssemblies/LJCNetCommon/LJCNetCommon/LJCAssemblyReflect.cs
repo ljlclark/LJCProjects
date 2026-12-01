@@ -547,7 +547,7 @@ namespace LJCNetCommon
           string signature = null;
 
           // Create method parameter type array.
-          List<Type> parameterTypeList = new List<Type>();
+          var parameterTypeList = new List<Type>();
           parameterInfos = selectedMethodInfo.GetParameters();
           foreach (ParameterInfo parameterInfo in parameterInfos)
           {
@@ -894,7 +894,7 @@ namespace LJCNetCommon
       return retValue;
     }
 
-    // Creates and returns the Property syntax string.
+    // Creates and returns the Property syntax.
     /// <include file='Doc/LJCAssemblyReflect.xml'
     ///  path='members/GetPropertySyntax/*'/>
     public string GetPropertySyntax(PropertyInfo propertyInfo = null)
@@ -1102,8 +1102,8 @@ namespace LJCNetCommon
       if (type != null)
       {
         if (type.FullName.StartsWith("System.ComponentModel")
-        || type.FullName.StartsWith("System.ServiceModel")
-        || type.FullName.StartsWith("System.Windows.Forms"))
+          || type.FullName.StartsWith("System.ServiceModel")
+          || type.FullName.StartsWith("System.Windows.Forms"))
         {
           retValue = true;
         }

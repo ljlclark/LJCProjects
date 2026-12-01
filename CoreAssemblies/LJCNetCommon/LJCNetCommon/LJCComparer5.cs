@@ -1,6 +1,6 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// LJCComparer.cs
+// LJCComparer5.cs
 using NetString = LJCNetCommon5.LJCNetString;
 
 namespace LJCNetCommon5
