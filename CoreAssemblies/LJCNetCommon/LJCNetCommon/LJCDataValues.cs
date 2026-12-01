@@ -366,17 +366,7 @@ namespace LJCNetCommon
           reflect.SetValue(key.PropertyName, key.Value);
         }
 
-        // Create comparer.
-        DataValueKey comparer = null;
-        var propertyNames = LJCPropertyNames(LJCKeys);
-        if (propertyNames != null)
-        {
-          comparer = new DataValueKey()
-          {
-            LJCPropertyNames = propertyNames,
-          };
-        }
-
+        var comparer = new LJCComparer(LJCKeys);
         int index = BinarySearch(dataValue, comparer);
         if (index > -1)
         {
@@ -408,17 +398,11 @@ namespace LJCNetCommon
         LJCKeys = keys;
       }
 
-      if (_IsPendingSort)
+      if (_IsPendingSort
+        && LJC.HasListItems(LJCKeys))
       {
-        var sortNames = LJCKeyPropertyNames(_Keys);
-        if (sortNames != null)
-        {
-          var uniqueComparer = new DataValueKey
-          {
-            LJCPropertyNames = sortNames
-          };
-          Sort(uniqueComparer);
-        }
+        var uniqueComparer = new LJCComparer(LJCKeys);
+        Sort(uniqueComparer);
       }
       _IsPendingSort = false;
     }
@@ -482,7 +466,7 @@ namespace LJCNetCommon
 
     // Gets the column object value as a byte array.
     /// <include file="Doc/LJCDataValues.xml"
-    /// path="members/LJCBytes/*"/>
+    ///  path="members/LJCBytes/*"/>
     public byte[] LJCBytes(string propertyName)
     {
       var value = LJCValue(propertyName);

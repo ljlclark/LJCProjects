@@ -16,7 +16,7 @@ namespace LJCNetCommon
     ///  path='members/IndentCount/*'/>
     public int IndentCount
     {
-      get { return mIndentCount; }
+      get => mIndentCount;
       set
       {
         mIndentCount = 0;
@@ -33,7 +33,7 @@ namespace LJCNetCommon
     ///  path='members/ChildIndentCount/*'/>
     public int ChildIndentCount
     {
-      get { return mChildIndentCount; }
+      get => mChildIndentCount;
       set
       {
         mChildIndentCount = 0;

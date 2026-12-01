@@ -50,7 +50,7 @@ namespace LJCNetCommon
 
     #region Properties
 
-    // The Collection count.
+    // Gets the Collection count.
     /// <include file='Doc/LJCKeyItems.xml'
     ///  path='members/Count/*'/>
     public int Count
@@ -58,7 +58,7 @@ namespace LJCNetCommon
       get => Items.Count;
     }
 
-    // The LJCKeyItem items.
+    // Gets or sets the key items.
     /// <include file='Doc/LJCKeyItems.xml'
     ///  path='members/Items/*'/>
     [XmlArray(RootName)]

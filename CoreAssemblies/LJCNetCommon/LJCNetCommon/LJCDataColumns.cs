@@ -46,11 +46,11 @@ namespace LJCNetCommon
       return retColumns;
     }
 
-    // Gets a collection of items from a data object.
+    // Creates a collection of items from a data object.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCObjectColumns/*'/>
     public static LJCDataColumns LJCObjectColumns(object dataObject
-      , LJCDataColumns dataDefinition = null)
+      , LJCDataColumns dataColumns = null)
     {
       LJCDataColumns retColumns = null;
 
@@ -78,9 +78,9 @@ namespace LJCNetCommon
           if (type != null)
           {
             dataColumn.DataTypeName = type.Name;
-            if (dataDefinition != null)
+            if (dataColumns != null)
             {
-              var definitionColumn = dataDefinition[propertyName];
+              var definitionColumn = dataColumns[propertyName];
               if (definitionColumn != null
                 && "String" == type.Name)
               {
@@ -431,7 +431,7 @@ namespace LJCNetCommon
       return retHasItems;
     }
 
-    // Returns a collection of columns that match the supplied property names.
+    // Gets a collection of columns that match the supplied property names.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCColumns/*'/>
     public LJCDataColumns LJCColumns(List<string> propertyNames)
@@ -454,10 +454,10 @@ namespace LJCNetCommon
       return retColumns;
     }
 
-    // Gets a list of property names from the collection items.
+    // Gets a list of property names from the unique keys.
     /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='members/LJCKeysPropertyNames/*'/>
-    public List<string> LJCKeysPropertyNames(LJCDataValues keys = null)
+    ///  path='members/LJCKeyPropertyNames/*'/>
+    public List<string> LJCKeyPropertyNames(LJCDataValues keys = null)
     {
       List<string> retNames = null;
 
@@ -478,8 +478,8 @@ namespace LJCNetCommon
 
     // Gets a list of property names from the collection items.
     /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='members/LJCColumnsPropertyNames/*'/>
-    public List<string> LJCColumnsPropertyNames(LJCDataColumns dataColumns = null)
+    ///  path='members/LJCPropertyNames/*'/>
+    public List<string> LJCPropertyNames(LJCDataColumns dataColumns = null)
     {
       List<string> retNames = null;
 
@@ -587,17 +587,7 @@ namespace LJCNetCommon
           reflect.SetValue(keyColumn.PropertyName, keyColumn.Value);
         }
 
-        // Create comparer.
-        DataColumnKey comparer = null;
-        var propertyNames = LJCKeysPropertyNames(LJCKeys);
-        if (propertyNames != null)
-        {
-          comparer = new DataColumnKey()
-          {
-            LJCPropertyNames = propertyNames,
-          };
-        }
-
+        var comparer = new LJCComparer(LJCKeys);
         int index = BinarySearch(dataColumn, comparer);
         if (index > -1)
         {
@@ -658,17 +648,11 @@ namespace LJCNetCommon
         LJCKeys = keys;
       }
 
-      if (_IsPendingSort)
+      if (_IsPendingSort
+        && LJC.HasListItems(LJCKeys))
       {
-        var sortNames = LJCKeysPropertyNames(_Keys);
-        if (sortNames != null)
-        {
-          var uniqueComparer = new DataColumnKey
-          {
-            LJCPropertyNames = sortNames
-          };
-          Sort(uniqueComparer);
-        }
+        var uniqueComparer = new LJCComparer(LJCKeys);
+        Sort(uniqueComparer);
       }
       _IsPendingSort = false;
     }
@@ -777,7 +761,7 @@ namespace LJCNetCommon
     // Gets the column object value as a char.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCChar/*'/>
-    public char LJCGetChar(string propertyName)
+    public char LJCChar(string propertyName)
     {
       var value = LJCValue(propertyName);
       var retValue = LJC.GetChar(value);

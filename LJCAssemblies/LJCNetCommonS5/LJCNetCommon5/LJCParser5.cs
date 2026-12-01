@@ -264,11 +264,9 @@ namespace LJCNetCommon5
 
       // Eliminate attributes.
       if (name != null
-        // *** Add ***
         && name != ""
         && !findValue.Contains('/'))
       {
-        //name = StringWithDelimiters(retValue, retValue[0].ToString(), " ");
         name = StringWithDelimiters(name, name[0].ToString(), " ");
         if (LJC.HasText(name))
         {
@@ -288,6 +286,35 @@ namespace LJCNetCommon5
       return retValue;
     }
 
+    // Parses with different combinations of double or single quotes.
+    /// <include file='Doc/LJCParser.xml'
+    ///  path='members/ParseWithQuotes/*'/>
+    public string? ParseWithQuotes(string text, string? beginDelimiter = null,
+      string? endDelimiter = null)
+    {
+      string? retValue;
+
+      var required = true;
+      while (true)
+      {
+        // If the end delimiter is supplied it must exist in the text.
+        retValue = DelimitedString(text, beginDelimiter, endDelimiter
+          , required);
+        if (LJC.HasText(retValue))
+        {
+          break;
+        }
+
+        ChangeQuote(beginDelimiter, out string changeStart);
+        ChangeQuote(endDelimiter, out string changeEnd);
+        // If the end delimiter is supplied it must exist in the text.
+        retValue = DelimitedString(text, changeStart, changeEnd
+          , required);
+        break;
+      }
+      return retValue;
+    }
+
     // Removes a section from a text value.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/RemoveSection/*'/>
@@ -302,7 +329,6 @@ namespace LJCNetCommon5
         EndIndex = -1;
         //var value = retValue.Substring(0, beginIndex);
         var value = retValue[..beginIndex];
-        // *** Add ***
         if (endIndex + 1 < text.Length)
         {
           //value += retValue.Substring(endIndex + 1);
@@ -323,7 +349,6 @@ namespace LJCNetCommon5
       string tag;
       do
       {
-        //string tagName = null;
         string tagName = "";
         tag = FindTag(retValue, ref tagName);
         retValue = RemoveSection(retValue, BeginIndex, EndIndex);
@@ -381,35 +406,6 @@ namespace LJCNetCommon5
         }
         int textLength = EndIndex - BeginIndex + endLength + 1;
         retValue = text.Substring(BeginIndex - 1, textLength);
-      }
-      return retValue;
-    }
-
-    // Parses with different combinations of double or single quotes.
-    /// <include file='Doc/LJCParser.xml'
-    ///  path='members/ParseWithQuotes/*'/>
-    public string? ParseWithQuotes(string text, string? beginDelimiter = null,
-      string? endDelimiter = null)
-    {
-      string? retValue;
-
-      var required = true;
-      while (true)
-      {
-        // If the end delimiter is supplied it must exist in the text.
-        retValue = DelimitedString(text, beginDelimiter, endDelimiter
-          , required);
-        if (LJC.HasText(retValue))
-        {
-          break;
-        }
-
-        ChangeQuote(beginDelimiter, out string changeStart);
-        ChangeQuote(endDelimiter, out string changeEnd);
-        // If the end delimiter is supplied it must exist in the text.
-        retValue = DelimitedString(text, changeStart, changeEnd
-          , required);
-        break;
       }
       return retValue;
     }
@@ -639,7 +635,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Checks for a begin tag and sets out value to it if found.
+    // Checks for an end tag and sets out value to it if found.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/HasValidEndTagName/*'/>
     public bool HasValidEndTagName(string line, out string? endName)
@@ -657,7 +653,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Gets the valid begin tag if begin tag is valid.
+    // Gets the valid end tag if begin tag is valid.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/ValidEndTag/*'/>
     public string? ValidEndTag(string line)

@@ -37,7 +37,7 @@
       Gets a collection of items from a data object.
     </summary>
     <param name="dataObject">The data object value.</param>
-    <param name="dataDefinition">The data definitions.</param>
+    <param name="dataColumns">The data definitions.</param>
     <returns>The LJCDataColumns collection.</returns>
   </LJCObjectColumns>
   <LJCObjectColumnsInList>

@@ -188,7 +188,6 @@ namespace LJCNetCommon5
           break;
         }
 
-        //if (LJCNetString.CompareLess == compareValue)
         if (compareValue < LJCNetString.CompareEqual)
         {
           // Eliminate left half
@@ -309,7 +308,7 @@ namespace LJCNetCommon5
 
     // Gets or sets the key columns.
     /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='members/LJCKeyColumns/*'/>
+    ///  path='members/LJCKeys/*'/>
     public LJCDataValues? LJCKeys
     {
       get => _Keys;
@@ -430,7 +429,7 @@ namespace LJCNetCommon5
       return retHasItems;
     }
 
-    // Gets a collection of items that match the supplied list.
+    // Gets a collection of columns that match the supplied property names.
     /// <include file='Doc/LJCDataColumns.xml'
     ///  path='members/LJCColumns/*'/>
     public LJCDataColumns? LJCColumns(List<string> propertyNames)
@@ -819,7 +818,7 @@ namespace LJCNetCommon5
 
     // Gets the column object value as a GUID.
     /// <include file='Doc/LJCDataColumns.xml'
-    ///  path='items/LJCGuid/*'/>
+    ///  path='members/LJCGuid/*'/>
     public Guid LJCGuid(string propertyName)
     {
       var value = LJCValue(propertyName);

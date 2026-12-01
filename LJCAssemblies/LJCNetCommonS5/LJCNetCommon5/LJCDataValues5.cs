@@ -533,7 +533,7 @@ namespace LJCNetCommon5
 
     // Returns the Guid value of the data field with the specified name. 
     /// <include file='Doc/LJCDataValues.xml'
-    ///  path='items/LJCGuid/*'/>
+    ///  path='members/LJCGuid/*'/>
     public Guid LJCGuid(string propertyName)
     {
       var value = LJCValue(propertyName);
@@ -590,7 +590,7 @@ namespace LJCNetCommon5
 
       var dataValue = this[propertyName];
       if (dataValue != null
-          && dataValue.Value != null)
+        && dataValue.Value != null)
       {
         retValue = dataValue.Value;
       }

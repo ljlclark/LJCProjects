@@ -7,14 +7,14 @@ using System.IO;
 
 namespace LJCNetCommon
 {
-  // Contains common file related static functions. (R)
+  // Contains common file related static functions.
   /// <include file='Doc/LJCNetFile.xml'
   ///  path='members/LJCNetFile/*'/>
   public class LJCNetFile
   {
     #region Static Methods
 
-    // Creates a Folder Path if it does not already exist. (E)
+    // Creates a Folder Path if it does not already exist.
     /// <include file='Doc/LJCNetFile.xml'
     ///  path='members/CreateFolder/*'/>
     public static void CreateFolder(string path)
@@ -91,7 +91,7 @@ namespace LJCNetCommon
 
     // Executes an external program.
     /// <include file='Doc/LJCNetFile.xml'
-    ///   path='members/ShellProgram/*'/>
+    ///  path='members/ShellProgram/*'/>
     public static string ShellProgram(string programFileSpec
       , string arguments = null)
     {

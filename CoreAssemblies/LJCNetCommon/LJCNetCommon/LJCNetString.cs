@@ -73,8 +73,8 @@ namespace LJCNetCommon
 
       if (stringA != null)
       {
-        retValue = stringA.Equals(stringB
-          , System.StringComparison.InvariantCultureIgnoreCase);
+        var comparison = StringComparison.InvariantCultureIgnoreCase;
+        retValue = stringA.Equals(stringB, comparison);
       }
 
       if (null == stringA
@@ -109,7 +109,7 @@ namespace LJCNetCommon
       if (LJC.HasText(text)
         && LJC.HasText(findText))
       {
-        StringComparison comparison = StringComparison.InvariantCultureIgnoreCase;
+        var comparison = StringComparison.InvariantCultureIgnoreCase;
         retIndex = text.IndexOf(findText, comparison);
       }
       return retIndex;

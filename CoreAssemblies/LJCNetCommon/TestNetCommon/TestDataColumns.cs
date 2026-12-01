@@ -458,7 +458,7 @@ namespace TestNetCommon
       };
 
       // Test Method
-      var propertyNames = dataColumns.LJCKeysPropertyNames();
+      var propertyNames = dataColumns.LJCKeyPropertyNames();
 
       var result = propertyNames[1];
       var compare = "Name";
@@ -479,7 +479,7 @@ namespace TestNetCommon
       };
 
       // Test Method
-      var propertyNames = dataColumns.LJCColumnsPropertyNames();
+      var propertyNames = dataColumns.LJCPropertyNames();
 
       var result = propertyNames[1];
       var compare = "Name";

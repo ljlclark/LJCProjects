@@ -71,8 +71,8 @@ namespace LJCNetCommon5
 
       if (stringA != null)
       {
-        retValue = stringA.Equals(stringB
-          , System.StringComparison.InvariantCultureIgnoreCase);
+        var comparison = StringComparison.InvariantCultureIgnoreCase;
+        retValue = stringA.Equals(stringB, comparison);
       }
 
       if (null == stringA

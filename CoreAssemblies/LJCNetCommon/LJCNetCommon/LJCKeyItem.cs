@@ -22,7 +22,7 @@ namespace LJCNetCommon
     }
     private string mDataConfigName;
 
-    // The Description value.
+    // Gets or sets the Description value.
     /// <include file='Doc/LJCKeyItem.xml'
     ///  path='members/Description/*'/>
     public string Description
@@ -32,7 +32,7 @@ namespace LJCNetCommon
     }
     private string mDescription;
 
-    // The ID value.
+    // Gets or sets the ID value.
     /// <include file='Doc/LJCKeyItem.xml'
     ///  path='members/ID/*'/>
     public long ID { get; set; }
@@ -52,7 +52,7 @@ namespace LJCNetCommon
     }
     private string mPrimaryKeyName;
 
-    // The Property name.
+    // Gets or sets the Property name.
     /// <include file='Doc/LJCKeyItem.xml'
     ///  path='members/PropertyName/*'/>
     public string PropertyName
@@ -128,7 +128,7 @@ namespace LJCNetCommon
       if (null == other)
       {
         // This value is greater than null.
-        retValue = 1;
+        retValue = LJCNetString.CompareGreater;
       }
       else
       {

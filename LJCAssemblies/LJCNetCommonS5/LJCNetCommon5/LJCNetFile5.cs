@@ -5,7 +5,7 @@ using System.Diagnostics;
 
 namespace LJCNetCommon5
 {
-  // Contains common file related static functions. (R)
+  // Contains common file related static functions.
   /// <include file='Doc/LJCNetFile.xml'
   ///  path='members/LJCNetFile/*'/>
   public class LJCNetFile
@@ -87,7 +87,7 @@ namespace LJCNetCommon5
 
     // Executes an external program.
     /// <include file='Doc/LJCNetFile.xml'
-    ///   path='members/ShellProgram/*'/>
+    ///  path='members/ShellProgram/*'/>
     public static string? ShellProgram(string programFileSpec
       , string? arguments = null)
     {
@@ -140,7 +140,7 @@ namespace LJCNetCommon5
 
     // Writes a string format to the Log file with the current date and time.
     /// <include file='Doc/LJCNetFile.xml'
-    ///   path='members/WriteLog/*'/>
+    ///  path='members/WriteLog/*'/>
     public static void WriteLog(string logFileSpec, string? formatText = null
       , params object[] parameters)
     {
@@ -161,7 +161,7 @@ namespace LJCNetCommon5
 
     // Writes string format + cr/lf to the Log file with current date and time.
     /// <include file='Doc/LJCNetFile.xml'
-    ///   path='members/WriteLogLine/*'/>
+    ///  path='members/WriteLogLine/*'/>
     public static void WriteLogLine(string logFileSpec
       , string? formatText = null, params object[] parameters)
     {
