@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
 // TestCSParser5.cs
-using LJCCSParser5;
 using LJCNetCommon5;
-using System;
-using System.Reflection;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -46,10 +43,13 @@ namespace TestLJCCSParser5
 
       var classList = new List<string>
       {
+        // Using SimpleClassName()
         "class ClassName {",
         // One Modifier
         "internal class ClassName\r\n{",
         "private class\r\nClassName\r\n{",
+        "public class ClassName\r\n{\r\n#region",
+        // Using ClassName()
         "protected class ClassName\r\n{",
         "public class ClassName\r\n{",
         // Two Modifiers
@@ -74,21 +74,24 @@ namespace TestLJCCSParser5
           var item = classList[index];
 
           // Create the statement beginning.
-          var lines = LJCNetString.Split(item);
-          var beginStatement = CSParser.BeginStatement(lines);
+          var lines = LJCNetString.Split(item, "\r\n");
+          var lineIndex = 0;
+          var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
 
           string? name;
 
           // Get the syntax and name with CSParser.
           //var csParser = new CSParser();
           //name = csParser.ClassName(beginStatement);
-          name = CSParser.SimpleClassName(beginStatement, out _);
+          name = CSParser.SimpleClassName(beginStatement, out string syntax);
+          if (LJC.HasText(syntax)) { } // Testing
           var result = name;
           var compare = "ClassName";
           TestCommon.Write($"{methodName}:{index}-1", result, compare);
 
           // Get the syntax and name with Roslyn.
-          name = CSParser.TreeClassName(beginStatement, out _);
+          name = CSParser.TreeClassName(beginStatement, out syntax);
+          if (LJC.HasText(syntax)) { } // Testing
           result = name;
           compare = "ClassName";
           TestCommon.Write($"{methodName}:{index}-2", result, compare);
@@ -104,9 +107,9 @@ namespace TestLJCCSParser5
 
       var methodList = new List<string>
       {
-        "void MethodName() {var x = null",
+        "void MethodName()\r\n{\r\n  var x = null",
         // One Modifier
-        "internal void\r\n MethodName()\r\n{",
+        "internal void\r\n MethodName(string name, int index)\r\n{",
         "private void\r\nMethodName()\r\n{",
         "protected void MethodName()\r\n{",
         "public void MethodName()\r\n{",
@@ -136,20 +139,23 @@ namespace TestLJCCSParser5
           var item = methodList[index];
 
           // Create the statement beginning.
-          var lines = LJCNetString.Split(item);
-          var beginStatement = CSParser.BeginStatement(lines);
+          var lines = LJCNetString.Split(item, "\r\n");
+          var lineIndex = 0;
+          var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
 
           string? name;
 
           // Get the syntax and name with CSParser.
           var csParser = new CSParser();
-          name = csParser.MethodName(beginStatement);
+          name = csParser.MethodName(beginStatement, out string syntax);
+          if (LJC.HasText(syntax)) { } // Testing
           var result = name;
           var compare = "MethodName";
           TestCommon.Write($"{methodName}:{index}-1", result, compare);
 
           // Get the syntax and name with Roslyn.
-          name = CSParser.TreeMethodName(beginStatement, out _);
+          name = CSParser.TreeMethodName(beginStatement, out syntax);
+          if (LJC.HasText(syntax)) { } // Testing
           result = name;
           compare = "MethodName";
           TestCommon.Write($"{methodName}:{index}-2", result, compare);
@@ -187,7 +193,8 @@ namespace TestLJCCSParser5
           {
             nextLine = propertyList[index + 1];
           }
-          var result = csParser.PropertyName(line, nextLine);
+          var result = csParser.PropertyName(line, nextLine, out string syntax);
+          if (LJC.HasText(syntax)) { } // Testing
           var compare = "Property";
           TestCommon.Write($"PropertyName(){index}", result, compare);
         }

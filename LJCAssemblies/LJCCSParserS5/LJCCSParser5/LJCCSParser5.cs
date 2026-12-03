@@ -19,21 +19,24 @@ namespace LJCCSParser5
     // Creates a begin statement.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/BeginStatement/*'/>
-    public static string BeginStatement(string[]? lines)
+    public static string BeginStatement(string[]? lines, ref int index)
     {
       string retStatement = "";
 
       if (LJC.HasArrayElements(lines))
       {
         // Process each line until block begin or end of statement.
-        foreach (var line in lines)
+        for (int lineIndex = index; lineIndex < lines.Length; lineIndex++)
         {
-          retStatement += line.Replace("\r\n", " ");
+          var line = lines[lineIndex];
+          retStatement += $"{line} ";
           if (line.Contains('{')
             || line.Contains(';'))
           {
+            index = lineIndex;
             break;
           }
+          index = lineIndex;
         }
       }
       return retStatement;
@@ -216,11 +219,13 @@ namespace LJCCSParser5
     // Attempts to parse a class name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/ClassName/*'/>
-    public string? ClassName(string line)
+    public string? ClassName(string beginStatement, out string syntax)
     {
       string? retName = null;
 
-      string[]? tokens = LJCNetString.Split(line, " ");
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
       if (LJC.HasArrayElements(tokens))
       {
         // class
@@ -259,6 +264,11 @@ namespace LJCCSParser5
             }
           }
         }
+
+        if (LJC.HasText(retName))
+        {
+          syntax = Syntax(beginStatement);
+        }
       }
       return retName;
     }
@@ -266,11 +276,13 @@ namespace LJCCSParser5
     // Attempts to parse a method name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/MethodName/*'/>
-    public string? MethodName(string line)
+    public string? MethodName(string beginStatement, out string syntax)
     {
       string? retName = null;
 
-      string[]? tokens = LJCNetString.Split(line, " ");
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
       if (LJC.HasArrayElements(tokens))
       {
         // [modifier] [modifier2] method()
@@ -335,6 +347,11 @@ namespace LJCCSParser5
             }
           }
         }
+
+        if (LJC.HasText(retName))
+        {
+          syntax = Syntax(beginStatement);
+        }
       }
       return retName;
     }
@@ -342,11 +359,14 @@ namespace LJCCSParser5
     // Attempts to parse a property name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/PropertyName/*'/>
-    public string? PropertyName(string line, string? nextLine)
+    public string? PropertyName(string beginStatement, string? nextLine
+      , out string syntax)
     {
       string? retName = null;
 
-      string[]? tokens = LJCNetString.Split(line, " ");
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
       if (LJC.HasArrayElements(tokens))
       {
         if (!LJC.HasText(retName))
@@ -412,6 +432,11 @@ namespace LJCCSParser5
               retName = null;
             }
           }
+        }
+
+        if (LJC.HasText(retName))
+        {
+          syntax = Syntax(beginStatement);
         }
       }
       return retName;

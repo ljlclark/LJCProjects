@@ -27,7 +27,8 @@
     <summary>
       Attempts to parse a class name.
     </summary>
-    <param name="line">The source line.</param>
+    <param name="beginStatement">The source statement beginning.</param>
+    <param name="syntax">The returned syntax text.</param>
     <returns>
       The class name if the line contains a class definition; otherwise null.
     </returns>
@@ -37,7 +38,8 @@
     <summary>
       Attempts to parse a method name.
     </summary>
-    <param name="line">The source line.</param>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
     <returns>
       The method name if the line contains a method definition; otherwise null.
     </returns>
@@ -47,8 +49,9 @@
     <summary>
       Attempts to parse a property name.
     </summary>
-    <param name="line">The source line.</param>
+    <param name="beginStatement">The source line.</param>
     <param name="nextLine">The next source line.</param>
+    <param name="syntax">The returned syntax text.</param>
     <returns>
       The property name if the line contains a property definition; otherwise
       null.
