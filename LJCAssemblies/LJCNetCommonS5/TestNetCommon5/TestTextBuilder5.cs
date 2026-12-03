@@ -22,7 +22,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestTextBuilder()
     {
-      TestCommon = new LJCTestCommon("TestTextBuilder");
+      TestCommon = new LJCTestCommon("TestTextBuilder")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 

@@ -40,7 +40,7 @@ namespace LJCNetCommon5
     private string mMessage;
     #endregion
 
-    #region Constructors
+    #region Constructor Methods
 
     // Initializes an object instance.
     /// <include file='Doc/LJCArgError.xml'
@@ -68,7 +68,7 @@ namespace LJCNetCommon5
     }
     #endregion
 
-    #region Data Class Methods
+    #region Data Class
 
     // Returns the message string.
     /// <include file='Doc/LJCArgError.xml'
@@ -134,7 +134,7 @@ namespace LJCNetCommon5
       Add(message);
     }
 
-    // Throws the accumulated error messages.
+    // Throws the accumulated error messages if not empty.
     /// <include file='Doc/LJCArgError.xml'
     ///  path='members/ThrowError/*'/>
     public void ThrowError()

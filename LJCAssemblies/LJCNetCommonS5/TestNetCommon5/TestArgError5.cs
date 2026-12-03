@@ -19,7 +19,11 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestArgError()
     {
-      TestCommon = new LJCTestCommon("LJCArgError");
+      TestCommon = new LJCTestCommon("LJCArgError")
+      {
+        ShowNotImplemented = true,
+      }
+      ;
       Run();
     }
 

@@ -21,7 +21,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestLJC()
     {
-      TestCommon = new LJCTestCommon("TestLJC");
+      TestCommon = new LJCTestCommon("TestLJC")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 
@@ -121,7 +124,7 @@ namespace TestNetCommon5
       // Test Method
       var result = LJC.DbDateTimeString(setup);
 
-      var compare = "2025/12/25 21:30:00";
+      var compare = "'2025/12/25 21:30:00'";
       TestCommon?.Write($"{methodName}", result, compare);
     }
 
@@ -577,15 +580,17 @@ namespace TestNetCommon5
     // Gets a bool value from an object.
     private void GetBoolean()
     {
+      var methodName = "GetBoolean()";
+
       // Simulates an Object value like that received from a DataTable.
       bool setup = true;
       object obj = setup;
 
-      // Gets a short value from an object.
+      // Gets a boolean value from an object.
       bool value = LJC.GetBoolean(obj);
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write("GetBoolean()", result, compare);
+      TestCommon.Write($"{methodName}", result, compare);
     }
 
     // Gets a byte value from an object.
@@ -819,7 +824,7 @@ namespace TestNetCommon5
       // Test Method
       var result = LJC.GetDbDateString(obj);
 
-      var compare = "2026/10/01 00:00:00";
+      var compare = "'2026/10/01 00:00:00'";
       TestCommon.Write($"{methodName}", result, compare);
     }
 
@@ -835,14 +840,14 @@ namespace TestNetCommon5
       var value = LJC.GetDbDateTime(obj);
 
       var result = LJC.GetDbDateString(value);
-      var compare = "2026/10/01 00:00:00";
+      var compare = "'2026/10/01 00:00:00'";
       TestCommon.Write($"{methodName}1", result, compare);
 
       setup = "2026/10/1 00:00:00";
       obj = setup;
       value = LJC.GetDbDateTime(obj);
       result = LJC.GetDbDateString(value);
-      compare = "2026/10/01 00:00:00";
+      compare = "'2026/10/01 00:00:00'";
       TestCommon.Write($"{methodName}2", result, compare);
     }
     #endregion

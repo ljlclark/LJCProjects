@@ -19,7 +19,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestHTMLBuilder()
     {
-      TestCommon = new LJCTestCommon("TestHTMLBuilder");
+      TestCommon = new LJCTestCommon("TestHTMLBuilder")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 

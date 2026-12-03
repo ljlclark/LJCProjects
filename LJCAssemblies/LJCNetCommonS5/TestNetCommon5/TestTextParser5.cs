@@ -22,7 +22,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestTextParser()
     {
-      TestCommon = new LJCTestCommon("TestTextParser");
+      TestCommon = new LJCTestCommon("TestTextParser")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 
@@ -72,7 +75,7 @@ namespace TestNetCommon5
       var text = parser.DelimitedString(line, beginDelimiter);
       var result = $"{text}, {parser.BeginIndex}, {parser.EndIndex}";
       result += $", {parser.StartIndex}";
-      var compare = "This is a comment., 9, 26, -1";
+      var compare = "This is a comment., 9, 27, -1";
       TestCommon.Write("DelimitedString2()", result, compare);
     }
 
@@ -85,7 +88,7 @@ namespace TestNetCommon5
       var text = parser.DelimitedString(line);
       var result = $"{text}, {parser.BeginIndex}, {parser.EndIndex}";
       result += $", {parser.StartIndex}";
-      var compare = "This is a comment., 0, 17, -1";
+      var compare = "This is a comment., 0, 18, -1";
       TestCommon.Write("DelimitedString3()", result, compare);
     }
 
@@ -99,7 +102,7 @@ namespace TestNetCommon5
       var text = parser.DelimitedString(line, null, endDelimiter);
       var result = $"{text}, {parser.BeginIndex}, {parser.EndIndex}";
       result += $", {parser.StartIndex}";
-      var compare = "This is a comment., 0, 17, -1";
+      var compare = "This is a comment., 0, 18, -1";
       TestCommon.Write("DelimitedString4()", result, compare);
     }
 
@@ -194,18 +197,18 @@ namespace TestNetCommon5
       findTagName = "";
       result = textParser.FindTag(line, ref findTagName);
       compare = "<comment>";
-      TestCommon.Write("FindTag()2", result, compare);
+      TestCommon.Write("FindTag()3", result, compare);
       result = findTagName;
       compare = "comment";
-      TestCommon.Write("FindTag()2", result, compare);
+      TestCommon.Write("FindTag()4", result, compare);
 
       findTagName = "/";
       result = textParser.FindTag(line, ref findTagName);
       compare = "</comment>";
-      TestCommon.Write("FindTag()3", result, compare);
+      TestCommon.Write("FindTag()5", result, compare);
       result = findTagName;
       compare = "/comment";
-      TestCommon.Write("FindTag()4", result, compare);
+      TestCommon.Write("FindTag()6", result, compare);
     }
 
     // Removes a section from a text value.

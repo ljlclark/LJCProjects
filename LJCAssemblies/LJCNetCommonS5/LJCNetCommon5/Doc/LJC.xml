@@ -13,11 +13,14 @@
         The LJC class contains static methods for all .NET program types.
       </para>
     </remarks>
+    <group name="common">Common</group>
     <group name="check">Check Values</group>
-    <group name="convert">Text Conversion</group>
-    <group name="serialize">Serialization</group>
-    <group name="config">Project Config Value</group>
+    <group name="console">Console</group>
     <group name="value">Values</group>
+    <group name="additional">Additional Values</group>
+    <group name="config">Project Config Value</group>
+    <group name="serialize">Serialization</group>
+    <group name="convert">Text Conversion</group>
     <group name="dataType">DataType Names</group>
   </LJC>
 
@@ -26,8 +29,9 @@
     <summary>
       Formats the DateTime value to a date/time string in database format.
     </summary>
-    <param name="dateTime"></param>
-    <returns></returns>
+    <param name="dateTime">The DataTime value.</param>
+    <returns>A SQL compatible format date/time string.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -49,6 +53,8 @@
     </summary>
     <param name="propertyName">The object property name.</param>
     <param name="searchValue">The search value.</param>
+    <returns>The keys collection.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -72,8 +78,10 @@
   </Keys>
   <MinSqlDate>
     <summary>
-      Get the minimum date value.
+      Gets the minimum date value.
     </summary>
+    <returns>The minimum SQL date/time string.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -94,7 +102,8 @@
       Gets a short from a text string.
     </summary>
     <param name="text">The text value.</param>
-    <parentGroup>value</parentGroup>
+    <returns>The short int value.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -120,7 +129,8 @@
       Gets an int from a text string.
     </summary>
     <param name="text">The text value.</param>
-    <parentGroup>value</parentGroup>
+    <returns>The int value.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -145,8 +155,9 @@
     <summary>
       Format the date value for display.
     </summary>
-    <param name="dateTime"></param>
-    <returns></returns>
+    <param name="dateTime">The DateTime value.</param>
+    <returns>The display date string.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -167,8 +178,9 @@
     <summary>
       Format the date/time value for display.
     </summary>
-    <param name="dateTime"></param>
-    <returns></returns>
+    <param name="dateTime">The DateTime value.</param>
+    <returns>The display date/time string.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -189,8 +201,9 @@
     <summary>
       Format the date/time to time for display.
     </summary>
-    <param name="dateTime"></param>
-    <returns></returns>
+    <param name="dateTime">The DateTime value.</param>
+    <returns>The display time string.</returns>
+    <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;

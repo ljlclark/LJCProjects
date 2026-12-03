@@ -19,7 +19,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestPropertyDelegates()
     {
-      TestCommon = new LJCTestCommon("TestPropertyDelegates");
+      TestCommon = new LJCTestCommon("TestPropertyDelegates")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 

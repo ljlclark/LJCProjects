@@ -2,6 +2,9 @@
 // Licensed under the MIT License.
 // LJCCSParser.cs
 using LJCNetCommon5;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace LJCCSParser5
 {
@@ -12,6 +15,140 @@ namespace LJCCSParser5
   public class LJCCSParser
   {
     #region Static Methods
+
+    // Creates a begin statement.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/BeginStatement/*'/>
+    public static string BeginStatement(string[]? lines)
+    {
+      string retStatement = "";
+
+      if (LJC.HasArrayElements(lines))
+      {
+        // Process each line until block begin or end of statement.
+        foreach (var line in lines)
+        {
+          retStatement += line.Replace("\r\n", " ");
+          if (line.Contains('{')
+            || line.Contains(';'))
+          {
+            break;
+          }
+        }
+      }
+      return retStatement;
+    }
+
+    // Attempts to parse a class name.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/SimpleClassName/*'/>
+    public static string? SimpleClassName(string beginStatement
+      , out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+      if (LJC.HasArrayElements(tokens))
+      {
+        for (int index = 0; index < tokens.Length - 1; index++)
+        {
+          var token = tokens[index];
+          if ("class" == token)
+          {
+            syntax = Syntax(beginStatement);
+            retName = tokens[index + 1];
+            break;
+          }
+        }
+      }
+      return retName;
+    }
+
+    // Creates a syntax string.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/Syntax/*'/>
+    public static string Syntax(string beginStatement)
+    {
+      var retSyntax = beginStatement;
+      var endIndex = LJCNetString.IndexOf(beginStatement, "{");
+      if (endIndex > -1)
+      {
+        //syntax = beginStatement.Substring(0, endIndex);
+        retSyntax = beginStatement[..(endIndex)];
+      }
+      retSyntax = retSyntax.Trim();
+      return retSyntax;
+    }
+
+    // Get the class name and syntax with Roslyn.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/TreeClassName/*'/>
+    public static string? TreeClassName(string beginStatement
+      , out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      // Get the syntax and name with Roslyn.
+      var tree = CSharpSyntaxTree.ParseText(beginStatement);
+      var root = tree.GetRoot();
+      var node = root.DescendantNodes().First();
+      if (node != null
+        && node.IsKind(SyntaxKind.ClassDeclaration))
+      {
+        var classNode = (ClassDeclarationSyntax)node;
+        syntax = Syntax(classNode.ToString());
+        retName = classNode.Identifier.ValueText;
+      }
+      return retName;
+    }
+
+    // Get the class name and syntax with Roslyn.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/TreeClassName/*'/>
+    public static string? TreeMethodName(string beginStatement
+      , out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      // Get the syntax and name with Roslyn.
+      var node = SyntaxFactory.ParseMemberDeclaration(beginStatement);
+      if (node != null
+        && node.IsKind(SyntaxKind.MethodDeclaration))
+      {
+        var methodNode = (MethodDeclarationSyntax)node;
+        syntax = Syntax(methodNode.ToString());
+        retName = methodNode.Identifier.ValueText;
+      }
+      return retName;
+    }
+
+    // Get the class name and syntax with Roslyn.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/TreePropertyName/*'/>
+    public static string? TreePropertyName(string beginStatement
+      , out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      // Get the syntax and name with Roslyn.
+      var node = SyntaxFactory.ParseMemberDeclaration(beginStatement);
+      if (node != null
+        && node.IsKind(SyntaxKind.PropertyDeclaration))
+      {
+        var propertyNode = (PropertyDeclarationSyntax)node;
+        syntax = Syntax(propertyNode.ToString());
+        retName = propertyNode.Identifier.ValueText;
+      }
+      return retName;
+    }
 
     // Gets the method name.
     private static string? ScrubMethodName(string token)
@@ -302,25 +439,6 @@ namespace LJCCSParser5
       return retValue;
     }
 
-    // Checks if the token is a Modifier.
-    private bool IsModifier(string token)
-    {
-      var retValue = false;
-
-      if (LJC.HasArrayElements(Modifier))
-      {
-        foreach (var modifier in Modifier)
-        {
-          if (token == modifier)
-          {
-            retValue = true;
-            break;
-          }
-        }
-      }
-      return retValue;
-    }
-
     // Checks if the token is a Modifier2.
     private bool IsMethodModifier2(string token)
     {
@@ -348,6 +466,25 @@ namespace LJCCSParser5
       if (LJC.HasArrayElements(MethodModifier3))
       {
         foreach (var modifier in MethodModifier3)
+        {
+          if (token == modifier)
+          {
+            retValue = true;
+            break;
+          }
+        }
+      }
+      return retValue;
+    }
+
+    // Checks if the token is a Modifier.
+    private bool IsModifier(string token)
+    {
+      var retValue = false;
+
+      if (LJC.HasArrayElements(Modifier))
+      {
+        foreach (var modifier in Modifier)
         {
           if (token == modifier)
           {

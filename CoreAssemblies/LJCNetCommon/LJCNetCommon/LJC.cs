@@ -483,7 +483,8 @@ namespace LJCNetCommon
       if (value != null)
       {
         var type = value.GetType();
-        if (typeof(bool) == type)
+        if (typeof(string) == type
+          || typeof(bool) == type)
         {
           retValue = Convert.ToBoolean(value);
         }
@@ -835,12 +836,19 @@ namespace LJCNetCommon
       if (value != null)
       {
         var type = value.GetType();
-        if (typeof(string) == type)
+        if (type == typeof(DateTime))
         {
-          string result = value.ToString();
-          if (HasText(result))
+          retValue = Convert.ToDateTime(value);
+        }
+        else
+        {
+          if (typeof(string) == type)
           {
-            retValue = DateTime.Parse(result);
+            string result = value.ToString();
+            if (HasText(result))
+            {
+              retValue = DateTime.Parse(result);
+            }
           }
         }
       }

@@ -8,10 +8,10 @@
     <summary>
       Creates an argument error message.
     </summary>
-    <group name="constructors">Constructors</group>
+    <group name="properties">Properties</group>
+    <group name="constructors">Constructor Methods</group>
     <group name="dataClass">Data Class</group>
     <group name="methods">Methods</group>
-    <group name="properties">Properties</group>
   </LJCArgError>
 
   <!-- Properties -->
@@ -28,11 +28,12 @@
     <parentGroup>properties</parentGroup>
   </MethodName>
 
-  <!-- Constructors -->
+  <!-- Constructor Methods -->
   <Constructor>
     <summary>
       Initializes an object instance.
     </summary>
+    <parentGroup>constructors</parentGroup>
   </Constructor>
   <ParamConstructor>
     <summary>
@@ -48,7 +49,7 @@
     <parentGroup>constructors</parentGroup>
   </Clear>
   
-  <!-- Data Class Methods -->
+  <!-- Data Class -->
   <ToString>
     <summary>
       Returns the message string.
@@ -79,18 +80,27 @@
     <summary>
       Checks the ID values.
     </summary>
+    <param name="dbId">The database ID.</param>
     <parentGroup>methods</parentGroup>
+    <remarks>
+      Adds an error message to the message string if the id is invalid.
+    </remarks>
   </DbIDCheck>
   <IDCheck>
     <summary>
       Checks the ID values.
     </summary>
+    <param name="dbId">The database ID.</param>
+    <param name="id">The table ID.</param>
     <parentGroup>methods</parentGroup>
+    <remarks>
+      Adds an error message to the message string if either id is invalid.
+    </remarks>
   </IDCheck>
   <ThrowError>
     <summary>
-      
+      Throws the accumulated error messages if not empty.
     </summary>
-    /// <parentGroup>methods</parentGroup>
+    <parentGroup>methods</parentGroup>
   </ThrowError>
 </members>

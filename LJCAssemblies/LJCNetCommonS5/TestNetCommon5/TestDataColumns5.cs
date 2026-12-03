@@ -20,7 +20,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestDataColumns()
     {
-      TestCommon = new LJCTestCommon("LJCDataColumns");
+      TestCommon = new LJCTestCommon("LJCDataColumns")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 
@@ -63,7 +66,7 @@ namespace TestNetCommon5
       UniqueAddOrderIndex();
 
       // Value Test Methods
-      LJCGetBoolean();
+      LJCBoolean();
       LJCGetByte();
       LJCGetChar();
       LJCGetDbDateTime();
@@ -734,9 +737,9 @@ namespace TestNetCommon5
     #region Value Test Methods
 
     // Gets the column object value as a bool.
-    private void LJCGetBoolean()
+    private void LJCBoolean()
     {
-      var methodName = "LJCGetBoolean()";
+      var methodName = "LJCBoolean()";
 
       var dataColumns = new LJCDataColumns
       {
@@ -761,9 +764,10 @@ namespace TestNetCommon5
 
       var test = "C";
       var testBytes = LJC.TextToBytes(test);
+      var testByte = testBytes[0];
       var dataColumns = new LJCDataColumns()
       {
-        { "TestValue", testBytes, "byte" },
+        { "TestValue", testByte, "byte" },
       };
       // Test Method
       var value = dataColumns.LJCByte("TestValue");

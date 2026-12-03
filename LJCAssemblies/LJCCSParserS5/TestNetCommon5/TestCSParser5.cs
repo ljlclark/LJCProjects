@@ -3,6 +3,9 @@
 // TestCSParser5.cs
 using LJCCSParser5;
 using LJCNetCommon5;
+using System;
+using System.Reflection;
+using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
 {
@@ -39,66 +42,119 @@ namespace TestLJCCSParser5
     // Attempts to parse a class name.
     private void ClassName()
     {
+      var methodName = "ClassName()";
+
       var classList = new List<string>
       {
-        "class ClassName",
+        "class ClassName {",
         // One Modifier
-        "internal class ClassName",
-        "private class ClassName",
-        "protected class ClassName",
-        "public class ClassName",
+        "internal class ClassName\r\n{",
+        "private class\r\nClassName\r\n{",
+        "protected class ClassName\r\n{",
+        "public class ClassName\r\n{",
         // Two Modifiers
-        "private abstract class ClassName", // nested
-        "private protected class ClassName", // nested
-        "private sealed class ClassName", // nested
-        "private static class ClassName", // nested
-        "public abstract class ClassName",
-        "public sealed class ClassName",
-        "public static class ClassName",
+        "private abstract class ClassName\r\n{", // nested
+        "private protected class ClassName\r\n{", // nested
+        "private sealed class ClassName\r\n{", // nested
+        "private static class ClassName\r\n{", // nested
+        "public abstract class ClassName\r\n{",
+        "public sealed class ClassName\r\n{",
+        "public static class ClassName\r\n{",
       };
 
-      var csParser = new LJCCSParser();
-      for (int index = 0; index < classList.Count; index++)
+      while (true)
       {
-        var line = classList[index];
-        var result = csParser.ClassName(line);
-        var compare = "ClassName";
-        TestCommon.Write($"ClassName(){index}", result, compare);
+        if (!LJC.HasListItems(classList))
+        {
+          break;
+        }
+
+        for (int index = 0; index < classList.Count; index++)
+        {
+          var item = classList[index];
+
+          // Create the statement beginning.
+          var lines = LJCNetString.Split(item);
+          var beginStatement = CSParser.BeginStatement(lines);
+
+          string? name;
+
+          // Get the syntax and name with CSParser.
+          //var csParser = new CSParser();
+          //name = csParser.ClassName(beginStatement);
+          name = CSParser.SimpleClassName(beginStatement, out _);
+          var result = name;
+          var compare = "ClassName";
+          TestCommon.Write($"{methodName}:{index}-1", result, compare);
+
+          // Get the syntax and name with Roslyn.
+          name = CSParser.TreeClassName(beginStatement, out _);
+          result = name;
+          compare = "ClassName";
+          TestCommon.Write($"{methodName}:{index}-2", result, compare);
+        }
+        break;
       }
     }
 
     // Attempts to parse a method name.
     private void MethodName()
     {
+      var methodName = "MethodName()";
+
       var methodList = new List<string>
       {
-        "void MethodName()",
+        "void MethodName() {var x = null",
         // One Modifier
-        "internal void MethodName()",
-        "private void MethodName()",
-        "protected void MethodName()",
-        "public void MethodName()",
-        "static void MethodName()",
+        "internal void\r\n MethodName()\r\n{",
+        "private void\r\nMethodName()\r\n{",
+        "protected void MethodName()\r\n{",
+        "public void MethodName()\r\n{",
+        "static void MethodName()\r\n{",
         // Two Modifiers
-        "private protected void MethodName()",
-        "private static void MethodName()",
-        "protected internal void MethodName()",
-        "public abstract void MethodName()",
-        "public override void MethodName()",
-        "public protected void MethodName()",
-        "public static void MethodName()",
-        "public virtual void MethodName()",
+        "private protected void MethodName()\r\n{",
+        "private static void MethodName()\r\n{",
+        "protected internal void MethodName()\r\n{",
+        "public abstract void MethodName()\r\n{",
+        "public override void MethodName()\r\n{",
+        "public protected void MethodName()\r\n{",
+        "public static void MethodName()\r\n{",
+        "public virtual void MethodName()\r\n{",
         // Three Modifiers
-        "public override sealed void MethodName()",
+        "public override sealed void MethodName()\r\n{",
       };
 
-      var csParser = new LJCCSParser();
-      for (int index = 0; index < methodList.Count; index++)
+      while (true)
       {
-        var line = methodList[index];
-        var result = csParser.MethodName(line);
-        var compare = "MethodName";
-        TestCommon.Write($"MethodName(){index}", result, compare);
+        if (!LJC.HasListItems(methodList))
+        {
+          break;
+        }
+
+        for (int index = 0; index < methodList.Count; index++)
+        {
+          var item = methodList[index];
+
+          // Create the statement beginning.
+          var lines = LJCNetString.Split(item);
+          var beginStatement = CSParser.BeginStatement(lines);
+
+          string? name;
+
+          // Get the syntax and name with CSParser.
+          var csParser = new CSParser();
+          name = csParser.MethodName(beginStatement);
+          var result = name;
+          var compare = "MethodName";
+          TestCommon.Write($"{methodName}:{index}-1", result, compare);
+
+          // Get the syntax and name with Roslyn.
+          name = CSParser.TreeMethodName(beginStatement, out _);
+          result = name;
+          compare = "MethodName";
+          TestCommon.Write($"{methodName}:{index}-2", result, compare);
+        }
+        break;
       }
     }
 
@@ -120,7 +176,7 @@ namespace TestLJCCSParser5
         "static void Property {",
       };
 
-      var csParser = new LJCCSParser();
+      var csParser = new CSParser();
       for (int index = 0; index < propertyList.Count; index++)
       {
         var line = propertyList[index];

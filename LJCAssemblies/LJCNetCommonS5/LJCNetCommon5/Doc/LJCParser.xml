@@ -10,17 +10,60 @@
     </summary>
   </LJCParser>
 
+  <!-- Static Methods -->
+  <ChangeQuote>
+    <summary>
+      Changes quotes between double and single quotes.
+    </summary>
+    <param name="text">The text value.</param>
+    <param name="changeValue">The changed value.</param>
+    <returns>true if the value was changed; otherwise, false.</returns>
+  </ChangeQuote>
+  <ShortBeginTagToName>
+    <summary>
+      Gets the tag name for the end tag.
+    </summary>
+    <param name="shortBeginTag">The short begin tag.</param>
+    <returns>The tag name.</returns>
+  </ShortBeginTagToName>
+  <NameToShortBeginTag>
+    <summary>
+      Gets the begin tag for the tag name.
+    </summary>
+    <param name="tagName">The tag name.</param>
+    <returns>The begin tag.</returns>
+  </NameToShortBeginTag>
+  <EndTagToName>
+    <summary>
+      Gets the tag name for the end tag.
+    </summary>
+    <param name="endTag">The end tag.</param>
+    <returns>The end tag name.</returns>
+  </EndTagToName>
+  <NameToEndTag>
+    <summary>
+      Gets the end tag for the tag name.
+    </summary>
+    <param name="tagName">The end tag name.</param>
+    <returns>The end tag.</returns>
+  </NameToEndTag>
+  
   <!-- Properties -->
   <BeginIndex>
     The delimited string begin index.
   </BeginIndex>
-  <BeginIndex>
+  <EndIndex>
     The delimited string end index.
-  </BeginIndex>
+  </EndIndex>
   <StartIndex>
     The parsing start index.
   </StartIndex>
-  
+  <ValidTagNames>
+    <summary>
+      Gets or sets the valid tag names.
+    </summary>
+  </ValidTagNames>
+    
   <!-- Constructors -->
   <Constructor>
     <summary>
@@ -43,16 +86,26 @@
     <summary>
       Finds a tag in a text value.
     </summary>
-    <param name="text"></param>
-    <param name="tagName"></param>
+    <param name="text">The text value.</param>
+    <param name="tagName">The tag name.</param>
   </FindTag>
+  <ParseWithQuotes>
+    <summary>
+      Parses with different combinations of double or single quotes.
+    </summary>
+    <param name="text">The text value.</param>
+    <param name="beginDelimiter">The beginning delimiter.</param>
+    <param name="endDelimiter">The ending delimiter.</param>
+    <returns>The parsed text.</returns>
+  </ParseWithQuotes>
   <RemoveSection>
     <summary>
       Removes a section from a text value.
     </summary>
-    <param name="text"></param>
-    <param name="beginIndex"></param>
-    <param name="endIndex"></param>
+    <param name="text">The text value.</param>
+    <param name="beginIndex">The beginning index.</param>
+    <param name="endIndex">The ending index.</param>
+    <returns>The string with the section removed.</returns>
   </RemoveSection>
   <RemoveTags>
     <summary>
@@ -64,7 +117,8 @@
     <summary>
       Retrieve the selection string.
     </summary>
-    <param name="text"></param>
+    <param name="text">The text value.</param>
+    <returns>The selected text.</returns>
   </Selection>
   <SelectionLength>
     <summary>
@@ -75,10 +129,147 @@
     <summary>
       Gets the string including the supplied delimiters.
     </summary>
-    <param name="text"></param>
-    <param name="beginDelimiter"></param>
-    <param name="endDelimiter"></param>
-    <param name="required"></param>
-    <param name="reset"></param>
+    <param name="text">The text value.</param>
+    <param name="beginDelimiter">The beginning delimiter.</param>
+    <param name="endDelimiter">The ending delimiter.</param>
+    <param name="required">Indicates if an end tag is required.</param>
+    <param name="reset">Resets the StartIndex value.</param>
+    <returns>The delimited string with the delimiters.</returns>
   </StringWithDelimiters>
+
+  <!-- Begin Tag Methods -->
+  <BeginTag>
+    <summary>
+      Gets the begin tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The begin tag.</returns>
+  </BeginTag>
+  <BeginTagContents>
+    <summary>
+      Gets the begin tag with attributes.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The begin tag contents.</returns>
+  </BeginTagContents>
+  <BeginTagName>
+    <summary>
+      Gets the begin tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The begin tag name.</returns>
+  </BeginTagName>
+  <IsBeginTagName>
+    <summary>
+      Indicates if a line starts with a specific begin tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <param name="beginTagName">The search tag name.</param>
+    <returns>true if the begin tag is found; otherwise, false.</returns>
+  </IsBeginTagName>
+
+  <!-- End Tag Methods -->
+  <EndTag>
+    <summary>
+      Gets the end tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The end tag.</returns>
+  </EndTag>
+  <EndTagName>
+    <summary>
+      Gets the end tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The end tag name.</returns>
+  </EndTagName>
+  <IsEndTagName>
+    <summary>
+      Indicates if a line ends with a specific end tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <param name="endTagName">The search tag name.</param>
+    <returns>true if the end tag is found; otherwise, false.</returns>
+  </IsEndTagName>
+
+<!-- Valid Begin Tag Methods -->
+  <HasValidBeginTag>
+    <summary>
+      Checks for a valid begin tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>
+      true if the line has a valid comment tag; otherwise, false.
+    </returns>
+  </HasValidBeginTag>
+  <HasValidBeginTagName>
+    <summary>
+      Checks for a begin tag and sets out value to the begin tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <param name="beginName">The begin tag name.</param>
+    <returns>
+      true if the line has a valid comment tag; otherwise, false.
+    </returns>
+  </HasValidBeginTagName>
+  <ValidBeginTag>
+    <ValidEndTag>
+      <summary>
+        Gets the valid end tag.
+      </summary>
+      <param name="line">The text line.</param>
+      <returns>The valid begin tag if it exists; otherwise, null.</returns>
+    </ValidEndTag>
+  </ValidBeginTag>
+  <ValidBeginTagName>
+    <summary>
+      Gets the valid tag name if the line contains a begin tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The valid begin tag name if it exists; otherwise, null.</returns>
+  </ValidBeginTagName>
+  
+  <!--  Valid End Tag Methods -->
+  <HasValidEndTag>
+    <summary>
+      Checks for a valid end tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>
+      true if the line has a valid comment tag; otherwise, false.
+    </returns>
+  </HasValidEndTag>
+  <HasValidEndTagName>
+    <summary>
+      Checks for an end tag and sets out value to the end tag name.
+    </summary>
+    <param name="line">The text line.</param>
+    <param name="endName">The end tag name.</param>
+    <returns>
+      true if the line has a valid comment tag; otherwise, false.
+    </returns>
+  </HasValidEndTagName>
+  <ValidEndTag>
+    <summary>
+      Gets the valid end tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The valid end tag if it exists; otherwise, null.</returns>
+  </ValidEndTag>
+  <ValidEndTagName>
+    <summary>
+      Gets the valid tag name if the line contains an end tag.
+    </summary>
+    <param name="line">The text line.</param>
+    <returns>The valid end tag name if it exists; otherwise, null.</returns>
+  </ValidEndTagName>
+  <IsValidTagName>
+    <summary>
+      Checks for a valid comment tag name.
+    </summary>
+    <param name="tagName">The tag name.</param>
+    <returns>
+      true if the line has a valid comment tag; otherwise, false.
+    </returns>
+  </IsValidTagName>
 </members>

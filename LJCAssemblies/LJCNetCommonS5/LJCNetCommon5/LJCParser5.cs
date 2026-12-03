@@ -252,15 +252,22 @@ namespace LJCNetCommon5
     ///  path='members/FindTag/*'/>
     public string? FindTag(string text, ref string tagName)
     {
-      string? retValue;
+      string? retTag;
 
       var findValue = "<";
+      // *** Begin ***
+      if (tagName == "/")
+      {
+        findValue += tagName;
+      }
+      // *** End ***
       if (!LJC.HasText(tagName))
       {
         findValue += tagName;
       }
-      retValue = DelimitedString(text, findValue, ">");
-      var name = retValue;
+      //var retValue = DelimitedString(text, findValue, ">");
+      //var name = retValue;
+      var name = DelimitedString(text, findValue, ">");
 
       // Eliminate attributes.
       if (name != null
@@ -271,9 +278,12 @@ namespace LJCNetCommon5
         if (LJC.HasText(name))
         {
           //name = name.Substring(0, name.Length - 1);
-          name = name[..^1];
+          //name = name.Substring(0, name.Length);
+          name = name[..];
         }
       }
+      // *** Add ***
+      retTag = $"{findValue}{name}>";
 
       if (tagName == "/")
       {
@@ -283,7 +293,7 @@ namespace LJCNetCommon5
       {
         tagName = name;
       }
-      return retValue;
+      return retTag;
     }
 
     // Parses with different combinations of double or single quotes.
@@ -560,7 +570,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Checks for a begin tag and sets out value to it if found.
+    // Checks for a begin tag and sets out value to the begin tag name.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/HasValidBeginTagName/*'/>
     public bool HasValidBeginTagName(string line, out string? beginName)
@@ -578,7 +588,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Gets the valid begin tag if begin tag is valid.
+    // Gets the valid begin tag.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/ValidBeginTag/*'/>
     public string? ValidBeginTag(string line)
@@ -635,7 +645,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Checks for an end tag and sets out value to it if found.
+    // Checks for an end tag and sets out value to the end tag name.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/HasValidEndTagName/*'/>
     public bool HasValidEndTagName(string line, out string? endName)
@@ -653,7 +663,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Gets the valid end tag if begin tag is valid.
+    // Gets the valid end tag.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/ValidEndTag/*'/>
     public string? ValidEndTag(string line)

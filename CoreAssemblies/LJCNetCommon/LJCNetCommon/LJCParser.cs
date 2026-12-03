@@ -64,7 +64,7 @@ namespace LJCNetCommon
       return retName;
     }
 
-    // Gets the end tag for the tag name.
+    // Gets the begin tag for the tag name.
     /// <include file='Doc/LJCParser.xml'
     ///  path='members/NameToShortBeginTag/*'/>
     public static string NameToShortBeginTag(string tagName)
@@ -251,15 +251,22 @@ namespace LJCNetCommon
     ///  path='members/FindTag/*'/>
     public string FindTag(string text, ref string tagName)
     {
-      string retValue;
+      string retTag;
 
       var findValue = "<";
+      // *** Begin ***
+      if (tagName == "/")
+      {
+        findValue += tagName;
+      }
+      // *** End ***
       if (!LJC.HasText(tagName))
       {
         findValue += tagName;
       }
-      retValue = DelimitedString(text, findValue, ">");
-      var name = retValue;
+      //var retValue = DelimitedString(text, findValue, ">");
+      //var name = retValue;
+      var name = DelimitedString(text, findValue, ">");
 
       // Eliminate attributes.
       if (name != null
@@ -269,9 +276,12 @@ namespace LJCNetCommon
         name = StringWithDelimiters(name, name[0].ToString(), " ");
         if (LJC.HasText(name))
         {
-          name = name.Substring(0, name.Length - 1);
+          //name = name.Substring(0, name.Length - 1);
+          name = name.Substring(0, name.Length);
         }
       }
+      // *** Add ***
+      retTag = $"{findValue}{name}>";
 
       if (tagName == "/")
       {
@@ -281,7 +291,7 @@ namespace LJCNetCommon
       {
         tagName = name;
       }
-      return retValue;
+      return retTag;
     }
 
     // Parses with different combinations of double or single quotes.

@@ -25,7 +25,8 @@ namespace LJCNetCommon5
     {
       string retValue;
 
-      retValue = dateTime.ToString("yyyy/MM/dd HH:mm:ss");
+      var value = dateTime.ToString("yyyy/MM/dd HH:mm:ss");
+      retValue = $"'{value}'";
       return retValue;
     }
 
@@ -40,7 +41,7 @@ namespace LJCNetCommon5
       };
     }
 
-    // Get the minimum date value.
+    // Gets the minimum date value.
     /// <include file='Doc/LJC.xml'
     ///  path='members/MinSqlDate/*'/>
     public static string MinSqlDate()
@@ -127,13 +128,11 @@ namespace LJCNetCommon5
       var retValue = true;
 
       if (argument != null
-        && typeof(string) == argument.GetType())
+        && typeof(string) == argument.GetType()
+        && !HasText(GetString(argument)))
       {
-        if (!HasText(GetString(argument)))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
 
       if (null == argument)
@@ -153,13 +152,11 @@ namespace LJCNetCommon5
         }
       }
 
-      if (typeof(IList) == argument.GetType())
+      if (typeof(IList) == argument.GetType()
+        && HasListItems((IList)argument))
       {
-        if (HasListItems((IList)argument))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
 
       if (typeof(decimal) == argument.GetType()
@@ -173,14 +170,12 @@ namespace LJCNetCommon5
         }
       }
 
-      if (typeof(DataTable) == argument.GetType())
+      if (typeof(DataTable) == argument.GetType()
+        && argument is DataTable dataTable
+        && HasTableData(dataTable))
       {
-        if (argument is DataTable dataTable
-          && HasTableData(dataTable))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
       return retValue;
     }
@@ -481,7 +476,8 @@ namespace LJCNetCommon5
       if (value != null)
       {
         var type = value.GetType();
-        if (typeof(bool) == type)
+        if (typeof(string) == type
+          || typeof(bool) == type)
         {
           retValue = Convert.ToBoolean(value);
         }
@@ -833,12 +829,19 @@ namespace LJCNetCommon5
       if (value != null)
       {
         var type = value.GetType();
-        if (typeof(string) == type)
+        if (type == typeof(DateTime))
         {
-          string result = value.ToString();
-          if (HasText(result))
+          retValue = Convert.ToDateTime(value);
+        }
+        else
+        {
+          if (typeof(string) == type)
           {
-            retValue = DateTime.Parse(result);
+            string result = value.ToString();
+            if (HasText(result))
+            {
+              retValue = DateTime.Parse(result);
+            }
           }
         }
       }

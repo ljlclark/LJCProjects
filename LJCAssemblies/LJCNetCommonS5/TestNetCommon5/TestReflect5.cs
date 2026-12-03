@@ -20,7 +20,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestReflect()
     {
-      TestCommon = new LJCTestCommon("TestReflect");
+      TestCommon = new LJCTestCommon("TestReflect")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 

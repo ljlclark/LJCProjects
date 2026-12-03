@@ -19,7 +19,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestPropertyDelegate()
     {
-      TestCommon = new LJCTestCommon("TestPropertyDelegate");
+      TestCommon = new LJCTestCommon("TestPropertyDelegate")
+      {
+        ShowNotImplemented = false,
+      };
       Run();
     }
 
@@ -38,9 +41,9 @@ namespace TestNetCommon5
     {
       var methodName = "Test()";
 
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write($"{methodName}", result, compare);
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

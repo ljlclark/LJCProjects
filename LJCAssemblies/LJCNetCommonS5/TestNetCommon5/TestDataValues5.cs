@@ -19,7 +19,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestDataValues()
     {
-      TestCommon = new LJCTestCommon("TestDataValues");
+      TestCommon = new LJCTestCommon("TestDataValues")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 
@@ -287,7 +290,7 @@ namespace TestNetCommon5
       // Check Result
       var value = dataValues[1];
       result = value.DataTypeName;
-      compare = "String";
+      compare = "string";
       TestCommon?.Show($"{methodName}2", result, compare);
     }
 
@@ -374,9 +377,10 @@ namespace TestNetCommon5
 
       var test = "C";
       var testBytes = LJC.TextToBytes(test);
+      var testByte = testBytes[0];
       var dataValues = new LJCDataValues()
       {
-        { "TestValue", testBytes, "byte" },
+        { "TestValue", testByte, "byte" },
       };
       // Test Method
       var value = dataValues.LJCByte("TestValue");

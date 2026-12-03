@@ -10,9 +10,6 @@ namespace TestNetCommon5
   {
     #region Properties
 
-    // Indicates if the "Not Implemented" message is displayed.
-    private static bool ShowNotImplemented { get; set; }
-
     // Gets or sets the TestCommon object.
     private static LJCTestCommon? TestCommon { get; set; }
     #endregion
@@ -24,7 +21,7 @@ namespace TestNetCommon5
     {
       TestCommon = new LJCTestCommon("TestDataColumn")
       {
-        ShowNotImplemented = false
+        ShowNotImplemented = false,
       };
       Run();
     }
@@ -271,8 +268,7 @@ namespace TestNetCommon5
 
       var result = "";
       var compare = "Not Implemented";
-      if (compare != "Not Implemented")
-        TestCommon?.Show($"{methodName}", result, compare);
+      TestCommon?.Show($"{methodName}", result, compare);
     }
 
     // Gets or sets the PropertyName value.

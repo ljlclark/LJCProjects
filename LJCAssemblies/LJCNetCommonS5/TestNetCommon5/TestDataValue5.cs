@@ -22,7 +22,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestDataValue()
     {
-      TestCommon = new LJCTestCommon("TestDataValue");
+      TestCommon = new LJCTestCommon("TestDataValue")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 

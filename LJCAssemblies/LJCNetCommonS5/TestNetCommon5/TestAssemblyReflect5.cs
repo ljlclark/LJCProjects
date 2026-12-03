@@ -19,7 +19,10 @@ namespace TestNetCommon5
     // Initializes an object instance.
     public TestAssemblyReflect()
     {
-      TestCommon = new LJCTestCommon("LJCAssemblyReflect");
+      TestCommon = new LJCTestCommon("LJCAssemblyReflect")
+      {
+        ShowNotImplemented = true,
+      };
       Run();
     }
 
@@ -489,9 +492,9 @@ namespace TestNetCommon5
       reflect.SetAssembly(assemblyName);
       reflect.SetTypeReference(typeName);
 
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write("GetGenericTypeSyntax()", result, compare);
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show("GetGenericTypeSyntax()", result, compare);
     }
 
     // Creates and returns the Method syntax.
@@ -565,9 +568,9 @@ namespace TestNetCommon5
       reflect.SetAssembly(assemblyName);
       reflect.SetTypeReference(typeName);
 
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write("IsProperty()", result, compare);
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show("IsProperty()", result, compare);
     }
 
     // Indicates if the method is "override".
