@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // TestCSParser5.cs
 using LJCNetCommon5;
+using System.Reflection;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -107,7 +108,14 @@ namespace TestLJCCSParser5
 
       var methodList = new List<string>
       {
-        "void MethodName()\r\n{\r\n  var x = null",
+        // Other Statements
+        "if (true)\r\n{",
+        "private int PropertyName\r\n{",
+        // Methods
+        "string? MethodName()\r\n{",
+        "string[] MethodName()\r\n{",
+        "string[]? MethodName()\r\n{",
+        "void MethodName()\r\n{\r\n  var x = null;",
         // One Modifier
         "internal void\r\n MethodName(string name, int index)\r\n{",
         "private void\r\nMethodName()\r\n{",
@@ -147,7 +155,7 @@ namespace TestLJCCSParser5
 
           // Get the syntax and name with CSParser.
           var csParser = new CSParser();
-          name = csParser.MethodName(beginStatement, out string syntax);
+          name = csParser.MethodName2(beginStatement, out string syntax);
           if (LJC.HasText(syntax)) { } // Testing
           var result = name;
           var compare = "MethodName";
@@ -167,37 +175,56 @@ namespace TestLJCCSParser5
     // Attempts to parse a property name.
     private void PropertyName()
     {
+      var methodName = "PropertyName()";
+
       var propertyList = new List<string>
       {
-        "void Property {",
-        "void Property",
-        "{",
+        // Other Statements
+        "if (true)\r\n{",
+        "private int MethodName()\r\n{",
+        // Properties
+        "void PropertyName {",
+        "void PropertyName\r\n{",
         // One Modifier
-        "internal void Property {",
-        "internal void Property",
-        "{",
-        "private void Property {",
-        "protected void Property {",
-        "public void Property {",
-        "static void Property {",
+        "internal void\r\nPropertyName\r\n{",
+        "internal void PropertyName\r\n{",
+        "private void PropertyName\r\n{",
+        "protected void PropertyName\r\n{",
+        "public void PropertyName\r\n{",
+        "static void PropertyName\r\n{",
       };
 
-      var csParser = new CSParser();
-      for (int index = 0; index < propertyList.Count; index++)
+      while (true)
       {
-        var line = propertyList[index];
-        if (line != "{")
+        if (!LJC.HasListItems(propertyList))
         {
-          string? nextLine = null;
-          if (index < propertyList.Count - 1)
-          {
-            nextLine = propertyList[index + 1];
-          }
-          var result = csParser.PropertyName(line, nextLine, out string syntax);
-          if (LJC.HasText(syntax)) { } // Testing
-          var compare = "Property";
-          TestCommon.Write($"PropertyName(){index}", result, compare);
+          break;
         }
+
+        for (int index = 0; index < propertyList.Count; index++)
+        {
+          var item = propertyList[index];
+
+          // Create the statement beginning.
+          var lines = LJCNetString.Split(item, "\r\n");
+          var lineIndex = 0;
+          var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
+
+          var csParser = new CSParser();
+          var name = csParser.PropertyName2(beginStatement, out string syntax);
+          if (LJC.HasText(syntax)) { } // Testing
+          var result = name;
+          var compare = "PropertyName";
+          TestCommon.Write($"{methodName}{index}", result, compare);
+
+          // Get the syntax and name with Roslyn.
+          name = CSParser.TreePropertyName(beginStatement, out syntax);
+          if (LJC.HasText(syntax)) { } // Testing
+          result = name;
+          compare = "PropertyName";
+          TestCommon.Write($"{methodName}:{index}-2", result, compare);
+        }
+        break;
       }
     }
     #endregion

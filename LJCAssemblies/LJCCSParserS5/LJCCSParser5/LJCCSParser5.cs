@@ -5,6 +5,7 @@ using LJCNetCommon5;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
 
 namespace LJCCSParser5
 {
@@ -172,35 +173,34 @@ namespace LJCCSParser5
 
     #region Properties
 
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/AllModifiers/*'/>
+    public string[]? AllModifiers { get; private set; }
+
     // Gets or sets the second class access modifier.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/ClassModifier2/*'/>
-    public string[]? ClassModifier2 { get; set; }
+    public string[]? ClassModifiers2 { get; set; }
 
     // Gets or sets the data types.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/DataType/*'/>
-    public string[]? DataType { get; set; }
-
-    // Gets or sets the second method access modifier.
-    /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/MethodModifier2/*'/>
-    public string[]? MethodModifier2 { get; set; }
-
-    // Gets or sets the third method access modifier.
-    /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/MethodModifier3/*'/>
-    public string[]? MethodModifier3 { get; set; }
+    public string[]? DataTypes { get; set; }
 
     // Gets or sets the access modifiers.
     /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/Modifier/*'/>
-    public string[]? Modifier { get; set; }
+    ///  path='members/MainModifiers/*'/>
+    public string[]? MainModifiers { get; set; }
 
-    // Gets or sets the second access modifier.
+    // Gets or sets the second method access modifier.
     /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/Modifier2/*'/>
-    public string[]? Modifier2 { get; set; }
+    ///  path='members/Modifiers2/*'/>
+    public string[]? Modifiers2 { get; set; }
+
+    // Gets or sets the third method access modifier.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/Modifiers3/*'/>
+    public string[]? Modifiers3 { get; set; }
     #endregion
 
     #region Constructor Methods
@@ -241,7 +241,7 @@ namespace LJCCSParser5
         if (null == retName
           && tokens.Length > 2)
         {
-          if (IsModifier(tokens[0])
+          if (IsMainModifier(tokens[0])
             || IsClassModifier2(tokens[0]))
           {
             if ("class" == tokens[1])
@@ -255,7 +255,7 @@ namespace LJCCSParser5
         if (null == retName
           && tokens.Length > 3)
         {
-          if (IsModifier(tokens[0])
+          if (IsMainModifier(tokens[0])
             || IsClassModifier2(tokens[1]))
           {
             if ("class" == tokens[2])
@@ -306,8 +306,8 @@ namespace LJCCSParser5
         if (!LJC.HasText(retName)
           && tokens.Length > 2)
         {
-          if ((IsModifier(tokens[0])
-            || IsMethodModifier2(tokens[0]))
+          if ((IsMainModifier(tokens[0])
+            || IsModifier2(tokens[0]))
             && IsType(tokens[1]))
           {
             if (tokens[2].Contains('('))
@@ -321,8 +321,8 @@ namespace LJCCSParser5
         if (!LJC.HasText(retName)
           && tokens.Length > 3)
         {
-          if (IsModifier(tokens[0])
-            && IsMethodModifier2(tokens[1])
+          if (IsMainModifier(tokens[0])
+            && IsModifier2(tokens[1])
             && IsType(tokens[2]))
           {
             if (tokens[3].Contains('('))
@@ -336,9 +336,9 @@ namespace LJCCSParser5
         if (!LJC.HasText(retName)
           && tokens.Length > 4)
         {
-          if (IsModifier(tokens[0])
-            && IsMethodModifier2(tokens[1])
-            && IsMethodModifier3(tokens[2])
+          if (IsMainModifier(tokens[0])
+            && IsModifier2(tokens[1])
+            && IsModifier3(tokens[2])
             && IsType(tokens[3]))
           {
             if (tokens[4].Contains('('))
@@ -352,6 +352,64 @@ namespace LJCCSParser5
         {
           syntax = Syntax(beginStatement);
         }
+      }
+      return retName;
+    }
+
+    // Attempts a simpler way to parse a method name.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/MethodName2/*'/>
+    public string? MethodName2(string beginStatement, out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+      if (LJC.HasArrayElements(tokens))
+      {
+        // Must start with modifier or data type.
+        var startIndex = 0;
+        if (!IsTarget(tokens[0]))
+        {
+          // Skip check.
+          startIndex = tokens.Length;
+        }
+
+        for (int index = startIndex; index < tokens.Length; index++)
+        {
+          var token = tokens[index];
+
+          // Skip modifiers.
+          if (IsAnyModifier(token))
+          {
+            continue;
+          }
+
+          if (IsType(token))
+          {
+            // No next token.
+            if (index > tokens.Length - 2)
+            {
+              break;
+            }
+
+            // After type, method contains '('.
+            index++;
+            token = tokens[index];
+            if (token.Contains('('))
+            {
+              retName = ScrubMethodName(token);
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      if (LJC.HasText(retName))
+      {
+        syntax = Syntax(beginStatement);
       }
       return retName;
     }
@@ -373,7 +431,7 @@ namespace LJCCSParser5
         {
           // type Property
           if (2 == tokens.Length
-            && !IsModifier(tokens[0])
+            && !IsMainModifier(tokens[0])
             //&& !IsMethodModifier2(tokens[0])
             && !tokens[0].StartsWith('#')
             && nextLine != null
@@ -405,7 +463,7 @@ namespace LJCCSParser5
         {
           // modifier type Property {
           if (tokens.Length > 2
-            && (IsModifier(tokens[0])
+            && (IsMainModifier(tokens[0])
             || IsType(tokens[0]))
             && !tokens[0].StartsWith('#'))
           {
@@ -441,18 +499,129 @@ namespace LJCCSParser5
       }
       return retName;
     }
+
+    // Attempts a simpler way to parse a method name.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/PropertyName2/*'/>
+    public string? PropertyName2(string beginStatement, out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+      if (LJC.HasArrayElements(tokens))
+      {
+        // Must start with modifier or data type.
+        var startIndex = 0;
+        if (!IsTarget(tokens[0]))
+        {
+          // Skip check.
+          startIndex = tokens.Length;
+        }
+
+        for (int index = startIndex; index < tokens.Length; index++)
+        {
+          var token = tokens[index];
+
+          // Skip modifiers.
+          if (IsAnyModifier(token))
+          {
+            continue;
+          }
+
+          if (IsType(token))
+          {
+            // No next token.
+            if (index > tokens.Length - 2)
+            {
+              break;
+            }
+
+            // After type, method contains '('.
+            index++;
+            token = tokens[index];
+            if (token.Contains('('))
+            {
+              break;
+            }
+
+            // No next token.
+            if (index > tokens.Length - 2)
+            {
+              break;
+            }
+
+            index++;
+            token = tokens[index];
+            if (token.Contains('{'))
+            {
+              retName = tokens[index - 1];
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      if (LJC.HasText(retName))
+      {
+        syntax = Syntax(beginStatement);
+      }
+      return retName;
+    }
     #endregion
 
     #region Private Methods
+
+    // Trims array and nullable characters.
+    private static string TrimType(string token)
+    {
+      string retValue = token;
+
+      if (retValue.EndsWith('?'))
+      {
+        var length = retValue.Length;
+        //retValue = retValue.Substring(0, length - 1);
+        retValue = retValue[..(length - 1)];
+      }
+      var index = token.IndexOf('[');
+      if (index > -1)
+      {
+        var length = token.Length;
+        //retValue = retValue.Substring(0, length - (length - index));
+        retValue = retValue[..(length - (length - index))];
+      }
+      return retValue;
+    }
+
+    // Checks if the token is any Modifier.
+    private bool IsAnyModifier(string token)
+    {
+      var retValue = false;
+
+      if (LJC.HasArrayElements(AllModifiers))
+      {
+        foreach (var modifier in AllModifiers)
+        {
+          if (token == modifier)
+          {
+            retValue = true;
+            break;
+          }
+        }
+      }
+      return retValue;
+    }
 
     // Checks if the token is a ClassModifier2.
     private bool IsClassModifier2(string token)
     {
       var retValue = false;
 
-      if (LJC.HasArrayElements(ClassModifier2))
+      if (LJC.HasArrayElements(ClassModifiers2))
       {
-        foreach (var classModifier in ClassModifier2)
+        foreach (var classModifier in ClassModifiers2)
         {
           if (token == classModifier)
           {
@@ -464,14 +633,33 @@ namespace LJCCSParser5
       return retValue;
     }
 
+    // Checks if the token is a Modifier.
+    private bool IsMainModifier(string token)
+    {
+      var retValue = false;
+
+      if (LJC.HasArrayElements(MainModifiers))
+      {
+        foreach (var modifier in MainModifiers)
+        {
+          if (token == modifier)
+          {
+            retValue = true;
+            break;
+          }
+        }
+      }
+      return retValue;
+    }
+
     // Checks if the token is a Modifier2.
-    private bool IsMethodModifier2(string token)
+    private bool IsModifier2(string token)
     {
       var retValue = false;
 
-      if (LJC.HasArrayElements(MethodModifier2))
+      if (LJC.HasArrayElements(Modifiers2))
       {
-        foreach (var modifier in MethodModifier2)
+        foreach (var modifier in Modifiers2)
         {
           if (token == modifier)
           {
@@ -484,13 +672,13 @@ namespace LJCCSParser5
     }
 
     // Checks if the token is a Modifier.
-    private bool IsMethodModifier3(string token)
+    private bool IsModifier3(string token)
     {
       var retValue = false;
 
-      if (LJC.HasArrayElements(MethodModifier3))
+      if (LJC.HasArrayElements(Modifiers3))
       {
-        foreach (var modifier in MethodModifier3)
+        foreach (var modifier in Modifiers3)
         {
           if (token == modifier)
           {
@@ -502,21 +690,16 @@ namespace LJCCSParser5
       return retValue;
     }
 
-    // Checks if the token is a Modifier.
-    private bool IsModifier(string token)
+    // Checks if Method or Property.
+    private bool IsTarget(string token)
     {
-      var retValue = false;
+      var retValue = true;
 
-      if (LJC.HasArrayElements(Modifier))
+      // Must start with modifier or data type.
+      if (!IsAnyModifier(token)
+        && !IsType(token))
       {
-        foreach (var modifier in Modifier)
-        {
-          if (token == modifier)
-          {
-            retValue = true;
-            break;
-          }
-        }
+        retValue = false;
       }
       return retValue;
     }
@@ -526,9 +709,10 @@ namespace LJCCSParser5
     {
       var retValue = false;
 
-      if (LJC.HasArrayElements(DataType))
+      if (LJC.HasArrayElements(DataTypes))
       {
-        foreach (var dataType in DataType)
+        token = TrimType(token);
+        foreach (var dataType in DataTypes)
         {
           if (token == dataType)
           {
@@ -543,7 +727,17 @@ namespace LJCCSParser5
     // Sets the modifier and type properties.
     private void SetModifiers()
     {
-      Modifier =
+      // public abstract class
+      // public sealed class
+      ClassModifiers2 =
+      [
+        "abstract",
+        "protected",
+        "sealed",
+        "static",
+      ];
+
+      MainModifiers =
       [
         "internal",
         "private",
@@ -552,7 +746,21 @@ namespace LJCCSParser5
         "static",
       ];
 
-      MethodModifier2 =
+      AllModifiers =
+      [
+        "abstract",
+        "internal",
+        "override",
+        "private",
+        "protected",
+        "private",
+        "public",
+        "sealed",
+        "static",
+        "virtual",
+      ];
+
+      Modifiers2 =
       [
         "abstract",
         "internal",
@@ -562,23 +770,13 @@ namespace LJCCSParser5
         "virtual",
       ];
 
-      MethodModifier3 =
+      Modifiers3 =
       [
         "sealed",
-      ];
-
-      // public abstract class
-      // public sealed class
-      ClassModifier2 =
-      [
-        "abstract",
-        "protected",
-        "sealed",
-        "static",
       ];
 
       // In common usage order.
-      DataType =
+      DataTypes =
       [
         "void",
         "string",
