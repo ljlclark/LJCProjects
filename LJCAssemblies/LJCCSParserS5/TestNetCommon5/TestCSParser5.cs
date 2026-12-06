@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 // TestCSParser5.cs
 using LJCNetCommon5;
-using System.Reflection;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -14,6 +13,8 @@ namespace TestLJCCSParser5
 
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
+
+    public VarNames mVarList = null!;
     #endregion
 
     #region Constructor Methods
@@ -28,6 +29,8 @@ namespace TestLJCCSParser5
     // Runs the tests.
     private void Run()
     {
+      SetVarNames();
+
       // Method Test Methods
       ClassName();
       MethodName();
@@ -82,9 +85,7 @@ namespace TestLJCCSParser5
           string? name;
 
           // Get the syntax and name with CSParser.
-          //var csParser = new CSParser();
-          //name = csParser.ClassName(beginStatement);
-          name = CSParser.SimpleClassName(beginStatement, out string syntax);
+          name = CSParser.ClassName(beginStatement, out string syntax);
           if (LJC.HasText(syntax)) { } // Testing
           var result = name;
           var compare = "ClassName";
@@ -115,24 +116,14 @@ namespace TestLJCCSParser5
         "string? MethodName()\r\n{",
         "string[] MethodName()\r\n{",
         "string[]? MethodName()\r\n{",
-        "void MethodName()\r\n{\r\n  var x = null;",
+        "string MethodName()\r\n{\r\n  var x = null;",
         // One Modifier
-        "internal void\r\n MethodName(string name, int index)\r\n{",
-        "private void\r\nMethodName()\r\n{",
-        "protected void MethodName()\r\n{",
-        "public void MethodName()\r\n{",
-        "static void MethodName()\r\n{",
+        "public string\r\n MethodName(string name, int index)\r\n{",
+        "public string MethodName()\r\n{",
         // Two Modifiers
-        "private protected void MethodName()\r\n{",
-        "private static void MethodName()\r\n{",
-        "protected internal void MethodName()\r\n{",
-        "public abstract void MethodName()\r\n{",
-        "public override void MethodName()\r\n{",
-        "public protected void MethodName()\r\n{",
-        "public static void MethodName()\r\n{",
-        "public virtual void MethodName()\r\n{",
+        "public static string MethodName()\r\n{",
         // Three Modifiers
-        "public override sealed void MethodName()\r\n{",
+        "public override sealed string MethodName()\r\n{",
       };
 
       while (true)
@@ -155,17 +146,37 @@ namespace TestLJCCSParser5
 
           // Get the syntax and name with CSParser.
           var csParser = new CSParser();
-          name = csParser.MethodName2(beginStatement, out string syntax);
-          if (LJC.HasText(syntax)) { } // Testing
+          name = csParser.MethodName(beginStatement, out string syntax);
+          var paramNames = csParser.Params(syntax);
+          if (LJC.HasListItems(paramNames))
+          {
+            LJC.HasText(paramNames[0]); // Testing
+          }
           var result = name;
           var compare = "MethodName";
+          if (0 == index
+            || 1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
           TestCommon.Write($"{methodName}:{index}-1", result, compare);
 
           // Get the syntax and name with Roslyn.
           name = CSParser.TreeMethodName(beginStatement, out syntax);
-          if (LJC.HasText(syntax)) { } // Testing
+          paramNames = csParser.Params(syntax);
+          if (LJC.HasListItems(paramNames))
+          {
+            LJC.HasText(paramNames[0]); // Testing
+          }
           result = name;
           compare = "MethodName";
+          if (0 == index
+            || 1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
           TestCommon.Write($"{methodName}:{index}-2", result, compare);
         }
         break;
@@ -182,16 +193,13 @@ namespace TestLJCCSParser5
         // Other Statements
         "if (true)\r\n{",
         "private int MethodName()\r\n{",
-        // Properties
-        "void PropertyName {",
-        "void PropertyName\r\n{",
+        // No Modifier
+        "string? PropertyName\r\n{",
+        "string[] PropertyName\r\n{",
+        "string[]? PropertyName\r\n{",
         // One Modifier
-        "internal void\r\nPropertyName\r\n{",
-        "internal void PropertyName\r\n{",
-        "private void PropertyName\r\n{",
-        "protected void PropertyName\r\n{",
+        "public void\r\nPropertyName\r\n{",
         "public void PropertyName\r\n{",
-        "static void PropertyName\r\n{",
       };
 
       while (true)
@@ -211,22 +219,163 @@ namespace TestLJCCSParser5
           var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
 
           var csParser = new CSParser();
-          var name = csParser.PropertyName2(beginStatement, out string syntax);
-          if (LJC.HasText(syntax)) { } // Testing
+          var name = csParser.PropertyName(beginStatement, out string syntax);
+          LJC.HasText(syntax); // Testing
           var result = name;
           var compare = "PropertyName";
-          TestCommon.Write($"{methodName}{index}", result, compare);
+          if (0 == index
+            || 1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
+          TestCommon.Write($"{methodName}{index}-1", result, compare);
 
           // Get the syntax and name with Roslyn.
           name = CSParser.TreePropertyName(beginStatement, out syntax);
-          if (LJC.HasText(syntax)) { } // Testing
+          LJC.HasText(syntax); // Testing
           result = name;
           compare = "PropertyName";
+          if (0 == index
+            || 1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
           TestCommon.Write($"{methodName}:{index}-2", result, compare);
         }
         break;
       }
     }
+
+    // Sets mVarList.
+    private void SetVarNames()
+    {
+      mVarList = new VarNames()
+      {
+        { "LJCCSParser" },
+        { "int", "index" },
+        { "string", "name" },
+        { "string", "text" },
+      };
+      mVarList.Sort();
+    }
+    #endregion
+  }
+
+  public class VarNames : List<LJCVarName>
+  {
+    public LJCVarName? Add(string typeName, string? nameValue = null
+      , string? shortName = null, string? paramText = null)
+    {
+      LJCVarName? retName;
+
+      if (!LJC.HasText(shortName))
+      {
+        shortName = null;
+        if (typeName.StartsWith("LJC"))
+        {
+          shortName = typeName[3..];
+        }
+      }
+      if (!LJC.HasText(nameValue))
+      {
+        nameValue = "";
+        var remainderIndex = 0;
+        if (LJC.HasText(shortName))
+        {
+          for (int index = 0; index < shortName.Length; index++)
+          {
+            if (index < shortName.Length - 1)
+            {
+              if (!char.IsUpper(shortName[index + 1]))
+              {
+                remainderIndex = index;
+                break;
+              }
+              nameValue += shortName[index].ToString().ToLower();
+            }
+          }
+          nameValue += shortName[remainderIndex..];
+        }
+      }
+      if (!LJC.HasText(paramText))
+      {
+        paramText = $"The {shortName} value";
+      }
+
+      retName = new LJCVarName()
+      {
+        TypeName = typeName,
+        ShortName = shortName,
+        NameValue = nameValue,
+        ParamText = paramText,
+      };
+
+      var searchIndex = BinarySearch(retName);
+      if (searchIndex < 0)
+      {
+        searchIndex = ~searchIndex;
+        Insert(searchIndex, retName);
+      }
+      return retName;
+    }
+  }
+
+
+  // Represents variable name usage data.
+  /// <include file='Doc/TestCSParser.xml'
+  ///  path='members/LJCVarName/*'/>
+  public class LJCVarName : IComparable<LJCVarName> 
+  {
+    #region Data Properties
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/NameValue/*'/>
+    public string? NameValue { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/ParamText/*'/>
+    public string? ParamText { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/ShortName/*'/>
+    public string? ShortName { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/TypeName/*'/>
+    public string? TypeName { get; set; }
+    #endregion
+
+    #region Data Class Methods
+
+    // The default sort and search method.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/CompareTo/*'/>
+    public int CompareTo(LJCVarName? other)
+    {
+      int retValue;
+
+      if (null == other)
+      {
+        retValue = LJCNetString.CompareGreater;
+      }
+      else
+      {
+        retValue = LJC.CompareNull(NameValue, other.NameValue);
+        if (LJCNetString.CompareNotNullOrEqual == retValue)
+        {
+          // Not case sensitive.
+          retValue = string.Compare(NameValue, other.NameValue, true);
+        }
+      }
+      return retValue;
+    }
     #endregion
   }
 }
+

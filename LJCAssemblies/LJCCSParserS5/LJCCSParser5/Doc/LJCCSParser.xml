@@ -9,20 +9,22 @@
       Provides methods to parse a source line for class, method and property
       definitions.
     </summary>
-    <group name="constructor">Constructor</group>
+    <group name="static">Static</group>
+    <group name="constructor">Constructor Methods</group>
     <group name="methods">Methods</group>
     <group name="properties">Properties</group>
   </LJCCSParser>
-  
-  <!-- Constructor Methods -->
-  <Constructor>
-    <summary>
-      Initializes an object instance.
-    </summary>
-    <parentGroup>constructor</parentGroup>
-  </Constructor>
 
-  <!-- Methods -->
+  <!-- Static -->
+  <BeginStatement>
+    <summary>
+      Creates a begin statement.
+    </summary>
+    <param name="lines">The source lines.</param>
+    <param name="index">The current line index.</param>
+    <returns>A combined begin statement.</returns>
+    <parentGroup>static</parentGroup>
+  </BeginStatement>
   <ClassName>
     <summary>
       Attempts to parse a class name.
@@ -32,8 +34,89 @@
     <returns>
       The class name if the line contains a class definition; otherwise null.
     </returns>
-    <parentGroup>methods</parentGroup>
+    <parentGroup>static</parentGroup>
   </ClassName>
+  <Syntax>
+    <summary>
+      Creates a syntax string.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <returns>The syntax string.</returns>
+    <parentGroup>static</parentGroup>
+  </Syntax>
+  <TreeClassName>
+    <summary>
+      Get the class name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <returns>
+      The class name if the line contains a class definition; otherwise null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreeClassName>
+  <TreeMethodName>
+    <summary>
+      Get the method name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <returns>
+      The method name if the line contains a method definition; otherwise null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreeMethodName>
+  <TreePropertyName>
+    <summary>
+      Get the property name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <returns>
+      The property name if the line contains a property definition; otherwise null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreePropertyName>
+  <ScrubMethodName>
+    <summary>
+      Gets the method name.
+    </summary>
+    <param name="token">The method token.</param>
+    <returns>The method name.</returns>
+    <parentGroup>static</parentGroup>
+  </ScrubMethodName>
+  <TrimType>
+    <summary>
+      Trims array and nullable characters.
+    </summary>
+    <param name="token">The type token.</param>
+    <returns>The type base name.</returns>
+    <parentGroup>static</parentGroup>
+  </TrimType>
+
+  <!-- Properties -->
+  <DataTypes>
+    <summary>
+      Gets or sets the data types.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </DataTypes>
+  <Modifiers>
+    <summary>
+      Gets or sets the access modifiers.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </Modifiers>
+
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+    <parentGroup>constructor</parentGroup>
+  </Constructor>
+
+  <!-- Methods -->
   <MethodName>
     <summary>
       Attempts to parse a method name.
@@ -45,12 +128,19 @@
     </returns>
     <parentGroup>methods</parentGroup>
   </MethodName>
+  <Params>
+    <summary>
+      Gets the param names.
+    </summary>
+    <param name="methodSyntax">The method syntax.</param>
+    <returns>The collection of param names.</returns>
+    <parentGroup>methods</parentGroup>
+  </Params>
   <PropertyName>
     <summary>
       Attempts to parse a property name.
     </summary>
     <param name="beginStatement">The source line.</param>
-    <param name="nextLine">The next source line.</param>
     <param name="syntax">The returned syntax text.</param>
     <returns>
       The property name if the line contains a property definition; otherwise
@@ -58,30 +148,4 @@
     </returns>
     <parentGroup>methods</parentGroup>
   </PropertyName>
-  
-  <!-- Properties -->
-  <ClassModifier2>
-    <summary>
-      Gets or sets the second class access modifier.
-    </summary>
-    <parentGroup>properties</parentGroup>
-  </ClassModifier2>
-  <DataType>
-    <summary>
-      Gets or sets the data types.
-    </summary>
-    <parentGroup>properties</parentGroup>
-  </DataType>
-  <Modifier>
-    <summary>
-      Gets or sets the access modifiers.
-    </summary>
-    <parentGroup>properties</parentGroup>
-  </Modifier>
-  <Modifier2>
-    <summary>
-      Gets or sets the second access modifier.
-    </summary>
-    <parentGroup>properties</parentGroup>
-  </Modifier2>
 </members>
