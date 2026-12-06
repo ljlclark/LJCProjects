@@ -60,8 +60,8 @@ namespace TestLJCCSParser5
       var beginLines = new List<string>()
       {
         " ",
-        "  // This is the summary",
-        "  // and more.",
+        "  // This is the class summary",
+        "  // and more text here.",
         "  /// <include file='Doc/LJCCSParser.xml'",
         "  ///  path='members/SomeClass/*'/>",
       };
@@ -106,13 +106,12 @@ namespace TestLJCCSParser5
             string? name;
             string? summary;
 
-            // Get the syntax and name with CSParser.
+            // Get the name and syntax with CSParser.
             name = csParser.ClassName(beginStatement, out string syntax);
-            LJC.HasText(syntax); // Testing
-            if (LJC.HasText(name))
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            if (declareIndex != 0)
             {
-              summary = CSParser.Summary(sourceLines, lineIndex);
-              LJC.HasText(summary); // Testing
+              WriteValues("CSParser", name, syntax, summary, null);
             }
 
             var result = name;
@@ -126,9 +125,14 @@ namespace TestLJCCSParser5
             }
             TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
 
-            // Get the syntax and name with Roslyn.
+            // Get the name and syntax with Roslyn.
             name = CSParser.TreeClassName(beginStatement, out syntax);
-            LJC.HasText(syntax); // Testing
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            if (declareIndex != 0)
+            {
+              WriteValues("Roslyn", name, syntax, summary, null);
+            }
+
             result = name;
             compare = "ClassName";
 
@@ -150,25 +154,31 @@ namespace TestLJCCSParser5
     {
       var methodName = "MethodName()";
 
+      // Create test declarations.
       var methodList = new List<string>
       {
-        // Other Statements
         "if (true)\r\n{",
-        "private int PropertyName\r\n{",
-        // Methods
+        "public int PropertyName\r\n{",
         "string? MethodName()\r\n{",
         "string[] MethodName()\r\n{",
         "string[]? MethodName()\r\n{",
         "string MethodName()\r\n{\r\n  var x = null;",
-        // One Modifier
         "public string\r\n MethodName(string name, int index)\r\n{",
-        "public string MethodName()\r\n{",
-        // Two Modifiers
         "public static string MethodName()\r\n{",
-        // Three Modifiers
         "public override sealed string MethodName()\r\n{",
       };
 
+      // Create test source lines.
+      var beginLines = new List<string>()
+      {
+        " ",
+        "  // This is the method summary",
+        "  // and more text here.",
+        "  /// <include file='Doc/LJCCSParser.xml'",
+        "  ///  path='members/SomeMethod/*'/>",
+      };
+
+      var csParser = new CSParser();
       while (true)
       {
         if (!LJC.HasListItems(methodList))
@@ -176,55 +186,82 @@ namespace TestLJCCSParser5
           break;
         }
 
-        for (int index = 0; index < methodList.Count; index++)
+        // Process test declarations.
+        for (int declareIndex = 0; declareIndex < methodList.Count
+          ; declareIndex++)
         {
-          var item = methodList[index];
-
-          // Create the statement beginning.
-          var lines = LJCNetString.Split(item, "\r\n");
-          var lineIndex = 0;
-          var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
-
-          string? name;
-
-          // Get the syntax and name with CSParser.
-          var csParser = new CSParser();
-          name = csParser.MethodName(beginStatement, out string syntax);
-          var paramNames = csParser.Params(syntax);
-          if (LJC.HasListItems(paramNames))
+          // Add test declaration lines.
+          var declaration = methodList[declareIndex];
+          var lines = new List<string>(beginLines);
+          var declareLines = LJCNetString.Split(declaration, "\r\n");
+          if (LJC.HasArrayElements(declareLines))
           {
-            LJC.HasText(paramNames[0]); // Testing
+            foreach (string line in declareLines)
+            {
+              lines.Add(line);
+            }
           }
-          var result = name;
-          var compare = "MethodName";
+          //lines = lines.ToArray();
+          string[] sourceLines = [.. lines];
 
-          // Skip know invalid statements
-          if (0 == index
-            || 1 == index
-            && (!LJC.HasText(name)))
+          // Process source lines.
+          for (int lineIndex = 0; lineIndex < sourceLines.Length; lineIndex++)
           {
-            compare = "No Result";
-          }
-          TestCommon.Write($"{methodName}:{index}-1", result, compare);
+            var sourceLine = sourceLines[lineIndex];
+            if (!csParser.IsDeclaration(sourceLine))
+            {
+              continue;
+            }
 
-          // Get the syntax and name with Roslyn.
-          name = CSParser.TreeMethodName(beginStatement, out syntax);
-          paramNames = csParser.Params(syntax);
-          if (LJC.HasListItems(paramNames))
-          {
-            LJC.HasText(paramNames[0]); // Testing
-          }
-          result = name;
-          compare = "MethodName";
+            string beginStatement = CSParser.BeginStatement(sourceLines
+              , ref lineIndex);
+            string? name;
+            string? summary;
 
-          // Skip know invalid statements
-          if (0 == index
-            || 1 == index
-            && (!LJC.HasText(name)))
-          {
-            compare = "No Result";
+            // Get the name and syntax with CSParser.
+            name = csParser.MethodName(beginStatement, out string syntax);
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            var paramNames = csParser.Params(syntax);
+            if (declareIndex != 0
+              && declareIndex != 1)
+            {
+              WriteValues("CSParser", name, syntax, summary, paramNames);
+            }
+
+            var result = name;
+            var compare = "MethodName";
+
+            // Skip known invalid statements
+            if (0 == declareIndex
+              || 1 == declareIndex
+              && (!LJC.HasText(name)))
+            {
+              compare = "No Result";
+            }
+            TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
+
+            // Get the name and syntax with Roslyn.
+            name = CSParser.TreeMethodName(beginStatement, out syntax);
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            paramNames = csParser.Params(syntax);
+            if (declareIndex != 0
+              && declareIndex != 1)
+            {
+              WriteValues("Roslyn", name, syntax, summary, paramNames);
+            }
+
+            result = name;
+            compare = "MethodName";
+
+            // Skip know invalid statements
+            if (0 == declareIndex
+              || 1 == declareIndex
+              && (!LJC.HasText(name)))
+            {
+              compare = "No Result";
+            }
+            TestCommon.Write($"{methodName}:{declareIndex}-2", result, compare);
           }
-          TestCommon.Write($"{methodName}:{index}-2", result, compare);
         }
         break;
       }
@@ -311,6 +348,31 @@ namespace TestLJCCSParser5
         { "string", "text" },
       };
       VarNames.Sort();
+    }
+
+    // Writes the parsed values.
+    private static void WriteValues(string parserType, string? name, string? syntax
+      , string? summary, List<string>? paramNames = null)
+    {
+      Console.WriteLine(parserType);
+      if (LJC.HasText(name))
+      {
+        Console.WriteLine($"Name: {name}");
+      }
+      if (LJC.HasText(syntax))
+      {
+        Console.WriteLine($"Syntax: {syntax}");
+      }
+      if (LJC.HasText(summary))
+      {
+        Console.WriteLine($"Summary: {summary}");
+      }
+      if (LJC.HasListItems(paramNames))
+      {
+        var names = string.Join(", ", paramNames);
+        Console.WriteLine($"Params: {names}");
+      }
+      Console.WriteLine();
     }
     #endregion
   }

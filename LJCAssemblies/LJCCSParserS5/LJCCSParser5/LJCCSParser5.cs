@@ -56,12 +56,22 @@ namespace LJCCSParser5
 
         if (currentIndex > 0)
         {
+          // Move back until a comment line.
+          for (int backIndex = currentIndex; backIndex >= 0; backIndex--)
+          {
+            var line = lines[backIndex].Trim();
+            if (line.StartsWith("//"))
+            {
+              currentIndex = backIndex;
+              break;
+            }
+          }
+
           // Move back until a non-comment line.
           for (int backIndex = currentIndex; backIndex >= 0; backIndex--)
           {
             var line = lines[backIndex].Trim();
-            if (!line.StartsWith("//")
-              && !line.StartsWith("///"))
+            if (!line.StartsWith("//"))
             {
               currentIndex = backIndex;
               break;
@@ -80,9 +90,12 @@ namespace LJCCSParser5
           {
             break;
           }
+          if (LJC.HasText(retSummary))
+          {
+            retSummary += "&lt;br /&gt;\r\n";
+          }
           //retSummary += line.Substring(2).Trim();
           retSummary += line[2..].Trim();
-          retSummary += "&lt;br /&gt;\r\n";
         }
       }
       return retSummary;
@@ -293,8 +306,8 @@ namespace LJCCSParser5
         var isModifier = IsModifier(firstToken);
 
         // Must not be a comment or XML comment.
-        if (!line.StartsWith("//")
-          && line.Contains("class "))
+        if (!firstToken.StartsWith("//")
+          && firstToken.Contains("class "))
         {
           retValue = true;
           break;
@@ -387,7 +400,9 @@ namespace LJCCSParser5
         {
           if (IsType(values[index]))
           {
-            retNames.Add(values[index + 1]);
+            var value = values[index + 1];
+            value = value.Replace(",", "");
+            retNames.Add(value);
           }
         }
       }
