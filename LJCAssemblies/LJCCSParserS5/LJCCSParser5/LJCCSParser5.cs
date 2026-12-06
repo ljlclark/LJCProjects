@@ -43,6 +43,51 @@ namespace LJCCSParser5
       return retStatement;
     }
 
+    // Gets the summary.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/Summary/*'/>
+    public static string Summary(string[]? lines, int index)
+    {
+      string retSummary = "";
+
+      if (LJC.HasArrayElements(lines))
+      {
+        var currentIndex = index - 1;
+
+        if (currentIndex > 0)
+        {
+          // Move back until a non-comment line.
+          for (int backIndex = currentIndex; backIndex >= 0; backIndex--)
+          {
+            var line = lines[backIndex].Trim();
+            if (!line.StartsWith("//")
+              && !line.StartsWith("///"))
+            {
+              currentIndex = backIndex;
+              break;
+            }
+          }
+        }
+
+        // Build summary.
+        currentIndex++;
+        for (int nextIndex = currentIndex; nextIndex < lines.Length
+          ; nextIndex++)
+        {
+          var line = lines[nextIndex].Trim();
+          if (!line.StartsWith("//")
+            || line.StartsWith("///"))
+          {
+            break;
+          }
+          //retSummary += line.Substring(2).Trim();
+          retSummary += line[2..].Trim();
+          retSummary += "&lt;br /&gt;\r\n";
+        }
+      }
+      return retSummary;
+    }
+
     // Creates a syntax string.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Syntax/*'/>
@@ -59,7 +104,7 @@ namespace LJCCSParser5
       return retSyntax;
     }
 
-    // Get the class name and syntax with Roslyn.
+    // Gets the class name and syntax with Roslyn.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/TreeClassName/*'/>
     public static string? TreeClassName(string beginStatement
@@ -83,7 +128,7 @@ namespace LJCCSParser5
       return retName;
     }
 
-    // Get the class name and syntax with Roslyn.
+    // Gets the class name and syntax with Roslyn.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/TreeClassName/*'/>
     public static string? TreeMethodName(string beginStatement
@@ -105,7 +150,7 @@ namespace LJCCSParser5
       return retName;
     }
 
-    // Get the class name and syntax with Roslyn.
+    // Gets the class name and syntax with Roslyn.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/TreePropertyName/*'/>
     public static string? TreePropertyName(string beginStatement
@@ -172,6 +217,7 @@ namespace LJCCSParser5
     ///  path='members/DataType/*'/>
     public string[]? DataTypes { get; set; }
 
+    // Gets or sets the modifier values.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/AllModifiers/*'/>
     public string[]? Modifiers { get; private set; }
@@ -205,7 +251,7 @@ namespace LJCCSParser5
       {
         // Must start with modifier or data type.
         var startIndex = 0;
-        if (!IsTarget(beginStatement))
+        if (!IsDeclaration(beginStatement))
         {
           // Skip check.
           startIndex = tokens.Length;
@@ -225,6 +271,48 @@ namespace LJCCSParser5
       return retName;
     }
 
+    // Checks if Class, Method or Property declaration.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/IsDeclare/*'/>
+    public bool IsDeclaration(string line)
+    {
+      var retValue = false;
+
+      string[]? tokens = LJCNetString.Split(line, " ");
+
+      bool hasFirstToken = false;
+      string firstToken = "";
+      if (LJC.HasArrayElements(tokens))
+      {
+        hasFirstToken = true;
+        firstToken = tokens[0];
+      }
+
+      while (hasFirstToken)
+      {
+        var isModifier = IsModifier(firstToken);
+
+        // Must not be a comment or XML comment.
+        if (!line.StartsWith("//")
+          && line.Contains("class "))
+        {
+          retValue = true;
+          break;
+        }
+
+        // Starts with modifier or data type.
+        // Public
+        // string
+        if (isModifier
+          || IsType(firstToken))
+        {
+          retValue = true;
+        }
+        break;
+      }
+      return retValue;
+    }
+
     // Attempts a simpler way to parse a method name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/MethodName/*'/>
@@ -239,7 +327,7 @@ namespace LJCCSParser5
       {
         // Must start with modifier or data type.
         var startIndex = 0;
-        if (!IsTarget(beginStatement))
+        if (!IsDeclaration(beginStatement))
         {
           // Skip check.
           startIndex = tokens.Length;
@@ -320,7 +408,7 @@ namespace LJCCSParser5
       {
         // Must start with modifier or data type.
         var startIndex = 0;
-        if (!IsTarget(beginStatement))
+        if (!IsDeclaration(beginStatement))
         {
           // Skip check.
           startIndex = tokens.Length;
@@ -392,50 +480,6 @@ namespace LJCCSParser5
         {
           retValue = true;
         }
-      }
-      return retValue;
-    }
-
-    // Checks if Class, Method or Property declaration.
-    private bool IsTarget(string beginStatement)
-    {
-      var retValue = false;
-
-      string[]? tokens = LJCNetString.Split(beginStatement, " ");
-
-      bool hasFirstToken = false;
-      string firstToken = "";
-      if (LJC.HasArrayElements(tokens))
-      {
-        hasFirstToken = true;
-        firstToken = tokens[0];
-        if (LJC.HasArrayElements(tokens))
-        {
-          firstToken = tokens[0];
-        }
-      }
-
-      while (hasFirstToken)
-      {
-        var isModifier = IsModifier(firstToken);
-
-        // Must not be a comment or XML comment.
-        if (!beginStatement.StartsWith("//")
-          && beginStatement.Contains("class "))
-        {
-          retValue = true;
-          break;
-        }
-
-        // Starts with modifier or data type.
-        // Public
-        // string
-        if (isModifier
-          || IsType(firstToken))
-        {
-          retValue = true;
-        }
-        break;
       }
       return retValue;
     }
