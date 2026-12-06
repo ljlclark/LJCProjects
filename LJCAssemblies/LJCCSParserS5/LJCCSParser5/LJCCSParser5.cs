@@ -43,33 +43,6 @@ namespace LJCCSParser5
       return retStatement;
     }
 
-    // Attempts to parse a class name.
-    /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/SimpleClassName/*'/>
-    public static string? ClassName(string beginStatement
-      , out string syntax)
-    {
-      string? retName = null;
-
-      syntax = "";
-
-      string[]? tokens = LJCNetString.Split(beginStatement, " ");
-      if (LJC.HasArrayElements(tokens))
-      {
-        for (int index = 0; index < tokens.Length - 1; index++)
-        {
-          var token = tokens[index];
-          if ("class" == token)
-          {
-            syntax = Syntax(beginStatement);
-            retName = tokens[index + 1];
-            break;
-          }
-        }
-      }
-      return retName;
-    }
-
     // Creates a syntax string.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Syntax/*'/>
@@ -217,6 +190,41 @@ namespace LJCCSParser5
 
     #region Public Methods
 
+    // Attempts to parse a class name.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/ClassName/*'/>
+    public string? ClassName(string beginStatement
+      , out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+      if (LJC.HasArrayElements(tokens))
+      {
+        // Must start with modifier or data type.
+        var startIndex = 0;
+        if (!IsTarget(beginStatement))
+        {
+          // Skip check.
+          startIndex = tokens.Length;
+        }
+
+        for (int index = startIndex; index < tokens.Length - 1; index++)
+        {
+          var token = tokens[index];
+          if ("class" == token)
+          {
+            syntax = Syntax(beginStatement);
+            retName = tokens[index + 1];
+            break;
+          }
+        }
+      }
+      return retName;
+    }
+
     // Attempts a simpler way to parse a method name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/MethodName/*'/>
@@ -231,7 +239,7 @@ namespace LJCCSParser5
       {
         // Must start with modifier or data type.
         var startIndex = 0;
-        if (!IsTarget(tokens[0]))
+        if (!IsTarget(beginStatement))
         {
           // Skip check.
           startIndex = tokens.Length;
@@ -312,7 +320,7 @@ namespace LJCCSParser5
       {
         // Must start with modifier or data type.
         var startIndex = 0;
-        if (!IsTarget(tokens[0]))
+        if (!IsTarget(beginStatement))
         {
           // Skip check.
           startIndex = tokens.Length;
@@ -388,16 +396,46 @@ namespace LJCCSParser5
       return retValue;
     }
 
-    // Checks if Method or Property.
-    private bool IsTarget(string token)
+    // Checks if Class, Method or Property declaration.
+    private bool IsTarget(string beginStatement)
     {
-      var retValue = true;
+      var retValue = false;
 
-      // Must start with modifier or data type.
-      if (!IsModifier(token)
-        && !IsType(token))
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+
+      bool hasFirstToken = false;
+      string firstToken = "";
+      if (LJC.HasArrayElements(tokens))
       {
-        retValue = false;
+        hasFirstToken = true;
+        firstToken = tokens[0];
+        if (LJC.HasArrayElements(tokens))
+        {
+          firstToken = tokens[0];
+        }
+      }
+
+      while (hasFirstToken)
+      {
+        var isModifier = IsModifier(firstToken);
+
+        // Must not be a comment or XML comment.
+        if (!beginStatement.StartsWith("//")
+          && beginStatement.Contains("class "))
+        {
+          retValue = true;
+          break;
+        }
+
+        // Starts with modifier or data type.
+        // Public
+        // string
+        if (isModifier
+          || IsType(firstToken))
+        {
+          retValue = true;
+        }
+        break;
       }
       return retValue;
     }

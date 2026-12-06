@@ -14,7 +14,7 @@ namespace TestLJCCSParser5
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
 
-    public VarNames mVarList = null!;
+    public VarNames VarNames { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -49,6 +49,7 @@ namespace TestLJCCSParser5
       {
         // Using SimpleClassName()
         "class ClassName {",
+        "className() {",
         // One Modifier
         "internal class ClassName\r\n{",
         "private class\r\nClassName\r\n{",
@@ -85,10 +86,18 @@ namespace TestLJCCSParser5
           string? name;
 
           // Get the syntax and name with CSParser.
-          name = CSParser.ClassName(beginStatement, out string syntax);
+          var csParser = new CSParser();
+          name = csParser.ClassName(beginStatement, out string syntax);
           if (LJC.HasText(syntax)) { } // Testing
           var result = name;
           var compare = "ClassName";
+
+          // Skip know invalid statements
+          if (1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
           TestCommon.Write($"{methodName}:{index}-1", result, compare);
 
           // Get the syntax and name with Roslyn.
@@ -96,6 +105,13 @@ namespace TestLJCCSParser5
           if (LJC.HasText(syntax)) { } // Testing
           result = name;
           compare = "ClassName";
+
+          // Skip know invalid statements
+          if (1 == index
+            && (!LJC.HasText(name)))
+          {
+            compare = "No Result";
+          }
           TestCommon.Write($"{methodName}:{index}-2", result, compare);
         }
         break;
@@ -154,6 +170,8 @@ namespace TestLJCCSParser5
           }
           var result = name;
           var compare = "MethodName";
+
+          // Skip know invalid statements
           if (0 == index
             || 1 == index
             && (!LJC.HasText(name)))
@@ -171,6 +189,8 @@ namespace TestLJCCSParser5
           }
           result = name;
           compare = "MethodName";
+
+          // Skip know invalid statements
           if (0 == index
             || 1 == index
             && (!LJC.HasText(name)))
@@ -223,6 +243,8 @@ namespace TestLJCCSParser5
           LJC.HasText(syntax); // Testing
           var result = name;
           var compare = "PropertyName";
+
+          // Skip know invalid statements
           if (0 == index
             || 1 == index
             && (!LJC.HasText(name)))
@@ -236,6 +258,8 @@ namespace TestLJCCSParser5
           LJC.HasText(syntax); // Testing
           result = name;
           compare = "PropertyName";
+
+          // Skip know invalid statements
           if (0 == index
             || 1 == index
             && (!LJC.HasText(name)))
@@ -251,14 +275,15 @@ namespace TestLJCCSParser5
     // Sets mVarList.
     private void SetVarNames()
     {
-      mVarList = new VarNames()
+      VarNames = new VarNames()
       {
+        // TypeName, NameValue, ShortName, ParamText.
         { "LJCCSParser" },
         { "int", "index" },
         { "string", "name" },
         { "string", "text" },
       };
-      mVarList.Sort();
+      VarNames.Sort();
     }
     #endregion
   }
