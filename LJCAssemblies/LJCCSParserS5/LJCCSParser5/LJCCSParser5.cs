@@ -43,6 +43,80 @@ namespace LJCCSParser5
       return retStatement;
     }
 
+    // Attempts to parse a class name.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/ClassName/*'/>
+    public static string? ClassName(string beginStatement, out string syntax)
+    {
+      string? retName = null;
+
+      syntax = "";
+
+      string[]? tokens = LJCNetString.Split(beginStatement, " ");
+      if (LJC.HasArrayElements(tokens))
+      {
+        // Must start with modifier or data type.
+        var startIndex = 0;
+        if (!IsDeclaration(beginStatement))
+        {
+          // Skip check.
+          startIndex = tokens.Length;
+        }
+
+        for (int index = startIndex; index < tokens.Length - 1; index++)
+        {
+          var token = tokens[index];
+          if ("class" == token)
+          {
+            syntax = Syntax(beginStatement);
+            retName = tokens[index + 1];
+            break;
+          }
+        }
+      }
+      return retName;
+    }
+
+    // Checks if Class, Method or Property declaration.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/IsDeclare/*'/>
+    public static bool IsDeclaration(string line)
+    {
+      var retValue = false;
+
+      // Get first token without empty entries.
+      string[]? tokens = LJCNetString.Split(line, " ");
+      bool hasFirstToken = false;
+      string firstToken = "";
+      if (LJC.HasArrayElements(tokens))
+      {
+        hasFirstToken = true;
+        firstToken = tokens[0];
+      }
+
+      while (hasFirstToken)
+      {
+        // Must not be a comment or XML comment and is "class".
+        if (!firstToken.StartsWith("//")
+          && !firstToken.StartsWith('#'))
+        //&& firstToken.Contains("class "))
+        {
+          retValue = true;
+          break;
+        }
+
+        // Or starts with modifier or data type.
+        //if (IsModifier(firstToken)
+        if ("public" == firstToken)
+        //|| IsType(firstToken))
+        {
+          retValue = true;
+        }
+        break;
+      }
+      return retValue;
+    }
+
     // Gets the summary.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Summary/*'/>
@@ -249,79 +323,82 @@ namespace LJCCSParser5
 
     #region Public Methods
 
-    // Attempts to parse a class name.
+    // Attempts to parse a field name.
     /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/ClassName/*'/>
-    public string? ClassName(string beginStatement
-      , out string syntax)
+    ///  path='members/FieldName/*'/>
+    public string? FieldName(string beginStatement, out string syntax)
     {
       string? retName = null;
 
       syntax = "";
 
       string[]? tokens = LJCNetString.Split(beginStatement, " ");
-      if (LJC.HasArrayElements(tokens))
+      while (true)
       {
-        // Must start with modifier or data type.
-        var startIndex = 0;
-        if (!IsDeclaration(beginStatement))
+        if (!LJC.HasArrayElements(tokens))
         {
-          // Skip check.
-          startIndex = tokens.Length;
-        }
-
-        for (int index = startIndex; index < tokens.Length - 1; index++)
-        {
-          var token = tokens[index];
-          if ("class" == token)
-          {
-            syntax = Syntax(beginStatement);
-            retName = tokens[index + 1];
-            break;
-          }
-        }
-      }
-      return retName;
-    }
-
-    // Checks if Class, Method or Property declaration.
-    /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/IsDeclare/*'/>
-    public bool IsDeclaration(string line)
-    {
-      var retValue = false;
-
-      // Get first token without empty entries.
-      string[]? tokens = LJCNetString.Split(line, " ");
-      bool hasFirstToken = false;
-      string firstToken = "";
-      if (LJC.HasArrayElements(tokens))
-      {
-        hasFirstToken = true;
-        firstToken = tokens[0];
-      }
-
-      while (hasFirstToken)
-      {
-        // Must not be a comment or XML comment and is "class".
-        if (!firstToken.StartsWith("//")
-          && !firstToken.StartsWith('#'))
-        //&& firstToken.Contains("class "))
-        {
-          retValue = true;
           break;
         }
 
-        // Or starts with modifier or data type.
-        //if (IsModifier(firstToken)
-        if ("public" == firstToken)
-        //|| IsType(firstToken))
+        // Must start with "public".
+        if (!IsDeclaration(beginStatement))
         {
-          retValue = true;
+          break;
+        }
+
+        var currentIndex = 0;
+        string token = "";
+        for (int index = 0; index < tokens.Length; index++)
+        {
+          token = tokens[index];
+
+          // Skip modifiers.
+          if (IsModifier(token))
+          {
+            continue;
+          }
+          currentIndex = index;
+          break;
+        }
+
+        // Next token must be a type.
+        if (!IsType(token))
+        {
+          break;
+        }
+
+        // Next token must be the field name.
+        if (currentIndex < tokens.Length - 1)
+        {
+          currentIndex++;
+          token = tokens[currentIndex];
+
+          // Must not be a method.
+          if (token.Contains('('))
+          {
+            break;
+          }
+          syntax = Syntax(beginStatement);
+          retName = token;
+        }
+
+        // Next token may be an assignment.
+        if (currentIndex < tokens.Length - 1)
+        {
+          currentIndex++;
+          token = tokens[currentIndex];
+
+          // Must not be a property.
+          if (token.Contains('{'))
+          {
+            syntax = "";
+            retName = "";
+            break;
+          }
         }
         break;
       }
-      return retValue;
+      return retName;
     }
 
     // Attempts a simpler way to parse a method name.
@@ -419,7 +496,7 @@ namespace LJCCSParser5
       string[]? tokens = LJCNetString.Split(beginStatement, " ");
       if (LJC.HasArrayElements(tokens))
       {
-        // Must start with modifier or data type.
+        // Must start with "public".
         var startIndex = 0;
         if (!IsDeclaration(beginStatement))
         {
