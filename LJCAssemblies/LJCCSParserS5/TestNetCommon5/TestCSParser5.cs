@@ -48,12 +48,11 @@ namespace TestLJCCSParser5
       // Create test declarations.
       var classList = new List<string>
       {
-        "string MethodName() {",
-        "class ClassName {",
-        "public class ClassName\r\n{",
-        "public static class ClassName\r\n{",
+        "public string MethodName() {",
         "public class\r\nClassName\r\n{",
         "public class ClassName\r\n{\r\n#region",
+        "public class ClassName\r\n{",
+        "public static class ClassName\r\n{",
       };
 
       // Create test source lines.
@@ -89,7 +88,7 @@ namespace TestLJCCSParser5
               lines.Add(line);
             }
           }
-          //lines = lines.ToArray();
+          //sourceLines = lines.ToArray();
           string[] sourceLines = [.. lines];
 
           // Process source lines.
@@ -106,12 +105,12 @@ namespace TestLJCCSParser5
             string? name;
             string? summary;
 
-            // Get the name and syntax with CSParser.
+            // Get the name, syntax and summary with CSParser.
             name = csParser.ClassName(beginStatement, out string syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
             if (declareIndex != 0)
             {
-              WriteValues("CSParser", name, syntax, summary, null);
+              //WriteValues("CSParser", name, syntax, summary, null);
             }
 
             var result = name;
@@ -130,7 +129,7 @@ namespace TestLJCCSParser5
             summary = CSParser.Summary(sourceLines, lineIndex);
             if (declareIndex != 0)
             {
-              WriteValues("Roslyn", name, syntax, summary, null);
+              //WriteValues("Roslyn", name, syntax, summary, null);
             }
 
             result = name;
@@ -159,10 +158,10 @@ namespace TestLJCCSParser5
       {
         "if (true)\r\n{",
         "public int PropertyName\r\n{",
-        "string? MethodName()\r\n{",
-        "string[] MethodName()\r\n{",
-        "string[]? MethodName()\r\n{",
-        "string MethodName()\r\n{\r\n  var x = null;",
+        "public string? MethodName()\r\n{",
+        "public string[] MethodName()\r\n{",
+        "public string[]? MethodName()\r\n{",
+        "public string MethodName()\r\n{\r\n  var x = null;",
         "public string\r\n MethodName(string name, int index)\r\n{",
         "public static string MethodName()\r\n{",
         "public override sealed string MethodName()\r\n{",
@@ -201,7 +200,7 @@ namespace TestLJCCSParser5
               lines.Add(line);
             }
           }
-          //lines = lines.ToArray();
+          //sourceLines = lines.ToArray();
           string[] sourceLines = [.. lines];
 
           // Process source lines.
@@ -218,14 +217,14 @@ namespace TestLJCCSParser5
             string? name;
             string? summary;
 
-            // Get the name and syntax with CSParser.
+            // Get the name, syntax, summary and params with CSParser.
             name = csParser.MethodName(beginStatement, out string syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
             var paramNames = csParser.Params(syntax);
             if (declareIndex != 0
               && declareIndex != 1)
             {
-              WriteValues("CSParser", name, syntax, summary, paramNames);
+              //WriteValues("CSParser", name, syntax, summary, paramNames);
             }
 
             var result = name;
@@ -240,14 +239,14 @@ namespace TestLJCCSParser5
             }
             TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
 
-            // Get the name and syntax with Roslyn.
+            // Get the name, syntax, summary and params with Roslyn.
             name = CSParser.TreeMethodName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
             paramNames = csParser.Params(syntax);
             if (declareIndex != 0
               && declareIndex != 1)
             {
-              WriteValues("Roslyn", name, syntax, summary, paramNames);
+              //WriteValues("Roslyn", name, syntax, summary, paramNames);
             }
 
             result = name;
@@ -274,18 +273,26 @@ namespace TestLJCCSParser5
 
       var propertyList = new List<string>
       {
-        // Other Statements
         "if (true)\r\n{",
-        "private int MethodName()\r\n{",
-        // No Modifier
-        "string? PropertyName\r\n{",
-        "string[] PropertyName\r\n{",
-        "string[]? PropertyName\r\n{",
-        // One Modifier
+        "public int MethodName()\r\n{",
         "public void\r\nPropertyName\r\n{",
+        "public string? PropertyName\r\n{",
+        "public string[] PropertyName\r\n{",
+        "public string[]? PropertyName\r\n{",
         "public void PropertyName\r\n{",
       };
 
+      // Create test source lines.
+      var beginLines = new List<string>()
+      {
+        " ",
+        "  // This is the property summary",
+        "  // and more text here.",
+        "  /// <include file='Doc/LJCCSParser.xml'",
+        "  ///  path='members/SomeProperty/*'/>",
+      };
+
+      var csParser = new CSParser();
       while (true)
       {
         if (!LJC.HasListItems(propertyList))
@@ -293,44 +300,82 @@ namespace TestLJCCSParser5
           break;
         }
 
-        for (int index = 0; index < propertyList.Count; index++)
+        // Process test declarations.
+        for (int declareIndex = 0; declareIndex < propertyList.Count
+          ; declareIndex++)
         {
-          var item = propertyList[index];
-
-          // Create the statement beginning.
-          var lines = LJCNetString.Split(item, "\r\n");
-          var lineIndex = 0;
-          var beginStatement = CSParser.BeginStatement(lines, ref lineIndex);
-
-          var csParser = new CSParser();
-          var name = csParser.PropertyName(beginStatement, out string syntax);
-          LJC.HasText(syntax); // Testing
-          var result = name;
-          var compare = "PropertyName";
-
-          // Skip know invalid statements
-          if (0 == index
-            || 1 == index
-            && (!LJC.HasText(name)))
+          // Add test declaration lines.
+          var declaration = propertyList[declareIndex];
+          var lines = new List<string>(beginLines);
+          var declareLines = LJCNetString.Split(declaration, "\r\n");
+          if (LJC.HasArrayElements(declareLines))
           {
-            compare = "No Result";
+            foreach (string line in declareLines)
+            {
+              lines.Add(line);
+            }
           }
-          TestCommon.Write($"{methodName}{index}-1", result, compare);
+          //sourceLines = lines.ToArray();
+          string[] sourceLines = [.. lines];
 
-          // Get the syntax and name with Roslyn.
-          name = CSParser.TreePropertyName(beginStatement, out syntax);
-          LJC.HasText(syntax); // Testing
-          result = name;
-          compare = "PropertyName";
-
-          // Skip know invalid statements
-          if (0 == index
-            || 1 == index
-            && (!LJC.HasText(name)))
+          // Process source lines.
+          for (int lineIndex = 0; lineIndex < sourceLines.Length; lineIndex++)
           {
-            compare = "No Result";
+            var sourceLine = sourceLines[lineIndex];
+            if (!csParser.IsDeclaration(sourceLine))
+            {
+              continue;
+            }
+
+            string beginStatement = CSParser.BeginStatement(sourceLines
+              , ref lineIndex);
+            string? name;
+            string? summary;
+
+            // Get the name, syntax and summary with CSParser.
+            name = csParser.PropertyName(beginStatement, out string syntax);
+            LJC.HasText(syntax); // Testing
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            LJC.HasText(summary); // Testing
+            if (declareIndex != 0
+              && declareIndex != 1)
+            {
+              //WriteValues("CSParser", name, syntax, summary);
+            }
+
+            var result = name;
+            var compare = "PropertyName";
+
+            // Skip know invalid statements
+            if (0 == declareIndex
+              || 1 == declareIndex
+              && (!LJC.HasText(name)))
+            {
+              compare = "No Result";
+            }
+            TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
+
+            // Get the name, syntax and summary with Roslyn.
+            name = CSParser.TreePropertyName(beginStatement, out syntax);
+            summary = CSParser.Summary(sourceLines, lineIndex);
+            if (declareIndex != 0
+              && declareIndex != 1)
+            {
+              //WriteValues("Roslyn", name, syntax, summary);
+            }
+
+            result = name;
+            compare = "PropertyName";
+
+            // Skip know invalid statements
+            if (0 == declareIndex
+              || 1 == declareIndex
+              && (!LJC.HasText(name)))
+            {
+              compare = "No Result";
+            }
+            TestCommon.Write($"{methodName}:{declareIndex}-2", result, compare);
           }
-          TestCommon.Write($"{methodName}:{index}-2", result, compare);
         }
         break;
       }

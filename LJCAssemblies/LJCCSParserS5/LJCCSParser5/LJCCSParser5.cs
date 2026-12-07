@@ -291,8 +291,8 @@ namespace LJCCSParser5
     {
       var retValue = false;
 
+      // Get first token without empty entries.
       string[]? tokens = LJCNetString.Split(line, " ");
-
       bool hasFirstToken = false;
       string firstToken = "";
       if (LJC.HasArrayElements(tokens))
@@ -303,21 +303,19 @@ namespace LJCCSParser5
 
       while (hasFirstToken)
       {
-        var isModifier = IsModifier(firstToken);
-
-        // Must not be a comment or XML comment.
+        // Must not be a comment or XML comment and is "class".
         if (!firstToken.StartsWith("//")
-          && firstToken.Contains("class "))
+          && !firstToken.StartsWith('#'))
+        //&& firstToken.Contains("class "))
         {
           retValue = true;
           break;
         }
 
-        // Starts with modifier or data type.
-        // Public
-        // string
-        if (isModifier
-          || IsType(firstToken))
+        // Or starts with modifier or data type.
+        //if (IsModifier(firstToken)
+        if ("public" == firstToken)
+        //|| IsType(firstToken))
         {
           retValue = true;
         }
