@@ -63,27 +63,180 @@ namespace TestLJCCSParser5
       return retLines;
     }
 
+    private static void OutputMethodHTML(string? name, string? syntax, string? summary
+      , List<string>? parms = null, string? returns = null)
+    {
+      if (LJC.HasText(name))
+      {
+        var attributes = new LJCAttributes();
+        string text;
+
+        var hb = new LJCHTMLBuilder2(0);
+        string[] copyright =
+        [
+          "Copyright (c) Lester J. Clark and Contributors",
+          "Licensed under the MIT license.",
+        ];
+        var fileName = $"{name}.html";
+        hb.HTMLBegin(copyright, fileName);
+        hb.Create("title", name);
+        hb.Link("../../../CSS/CodeDoc.css");
+        hb.End("head");
+        hb.Begin("body");
+
+        // Begin page.
+        Reset(attributes, "class", "page");
+        hb.Begin("div", attributes);
+
+        // Namespace
+        hb.Text("<br />");
+        Reset(attributes, "id", "Title");
+        hb.Create("div", $"Namespace - {name}", attributes);
+
+        // Header
+        hb.Text("<br />");
+        Reset(attributes, "id", "Header");
+        hb.Begin("div", attributes);
+        Reset(attributes, "id", "Title");
+        hb.Create("div", $"Method {name}", attributes);
+        hb.End("div");
+
+        // Params
+        if (LJC.HasListItems(parms))
+        {
+          hb.Line();
+          hb.Text("<br />");
+          Reset(attributes, "id", "Title");
+          hb.Create("div", "Parameters", attributes);
+          Reset(attributes, "class", "Text");
+          foreach (var param in parms)
+          {
+            hb.Create("div", $"{param} - ", attributes);
+          }
+        }
+
+        // Returns
+        //if (LJC.HasText(returns))
+        //{
+        hb.Line();
+        hb.Text("<br />");
+        Reset(attributes, "class", "Text");
+        hb.Create("div", "Returns", attributes);
+        hb.Text("<br />");
+        hb.Begin("div", attributes);
+        hb.Text($"{returns}");
+        hb.End("div");
+        //}
+
+        // Syntax
+        if (LJC.HasText(syntax))
+        {
+          hb.Line();
+          hb.Text("<br />");
+          Reset(attributes, "class", "Text");
+          hb.Create("div", "Syntax", attributes);
+
+          hb.Text("<br />");
+          //<div class="SectionContainer">
+          Reset(attributes, "class", "SectionContainer");
+          hb.Begin("div");
+          // <table class="CodeTable">
+          Reset(attributes, "class", "CodeTable");
+          hb.Begin("table", attributes);
+          //   <tbody">
+          hb.Begin("tbody");
+
+          //     <tr><th class="CodeTable">C#</th></tr>
+          hb.AddLine();
+          text = hb.GetBegin("tr");
+          hb.AddText(text);
+          text = hb.GetCreate("th", "C#", attributes, false);
+          hb.AddText(text);
+          text = hb.GetEnd("tr", addIndent: false);
+          hb.AddText(text);
+
+          //     <tr class="CodeTable"> 
+          hb.Begin("tr", attributes);
+          //       <td class="CodeTable"> 
+          hb.Begin("td", attributes);
+          //         Syntax()
+          hb.Text(syntax);
+          //       </td> 
+          hb.End("td");
+          //   </tr> 
+          hb.End("tr");
+          // </tbody> 
+          hb.End("tbody");
+          hb.End("table");
+          hb.End("div");
+        }
+
+        // Summary
+        if (LJC.HasText(summary))
+        {
+          hb.Text("<br />");
+          Reset(attributes, "class", "Text");
+          hb.Begin("div", attributes);
+          hb.Text(summary);
+          hb.End("div");
+        }
+
+        // Copyright
+        hb.Text("<br />");
+        Reset(attributes, "class", "SmallText");
+        hb.Begin("div", attributes);
+        hb.Text("Copyright &copy Lester J.Clark and Contributors.<br />");
+        hb.Text("Licensed under the MIT License.");
+        hb.End("div");
+
+        // End page.
+        hb.End("div");
+
+        //hb.AddLine(); //?
+        text = hb.GetHTMLEnd();
+        hb.AddText(text);
+        if (LJC.HasListItems(parms))
+        {
+          File.WriteAllText("Test.html", hb.ToString());
+        }
+      }
+    }
+
+    private static void Reset(LJCAttributes attributes, string name
+      , string value)
+    {
+      attributes.Clear();
+      attributes.Add(name, value);
+    }
+
     // Use the values to exclude warnings.
-    private static void Use(string? name, string? syntax, string? summary
+    private static void OutputXML(string? name, string? syntax, string? summary
       , List<string>? parms = null)
     {
       LJC.HasText(syntax);
-      LJC.HasText(summary);
-      LJC.HasListItems(parms);
 
-      Console.WriteLine();
       if (LJC.HasText(name))
       {
-        Console.WriteLine($"Name: {name}");
-        Console.WriteLine($"Syntax: {syntax}");
-        Console.WriteLine($"Summary: {summary}");
+        Console.WriteLine();
+        var tb = new LJCTextBuilder();
+        tb.Line($"<{name}>");
+        tb.AddIndent();
+        tb.Line($"<summary>");
+        tb.AddIndent();
+        tb.Line($"{summary}");
+        tb.AddIndent(-1);
+        tb.Line($"</summary>");
         if (LJC.HasListItems(parms))
         {
           foreach (string param in parms)
           {
-            Console.WriteLine($"Param: {param}");
+            tb.Line($"<param name=\"{param}\"></param>");
           }
         }
+        tb.Line("<returns></returns>");
+        tb.AddIndent(-1);
+        tb.Line($"</{name}>");
+        Console.WriteLine(tb.ToString());
       }
     }
     #endregion
@@ -123,7 +276,7 @@ namespace TestLJCCSParser5
     }
     #endregion
 
-    #region Method Test Methods
+    #region Test Methods
 
     // Attempts to parse a class name.
     private void ClassName()
@@ -171,7 +324,8 @@ namespace TestLJCCSParser5
               , ref lineIndex);
             string? name = csParser.ClassName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputMethodHTML(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             var result = name;
             var compare = "ClassName";
@@ -183,7 +337,7 @@ namespace TestLJCCSParser5
             // Get the name and syntax with Roslyn.
             name = CSParser.TreeClassName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             result = name;
             compare = "ClassName";
@@ -242,7 +396,8 @@ namespace TestLJCCSParser5
               , ref lineIndex);
             string? name = csParser.FieldName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputMethodHTML(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             var result = name;
             var compare = "FieldName";
@@ -254,7 +409,7 @@ namespace TestLJCCSParser5
             // Get the name, syntax and summary with Roslyn.
             name = CSParser.TreeFieldName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             result = name;
             compare = "FieldName";
@@ -318,7 +473,8 @@ namespace TestLJCCSParser5
             string? name = csParser.MethodName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
             var paramNames = csParser.Params(syntax);
-            Use(name, syntax, summary, paramNames);
+            OutputMethodHTML(name, syntax, summary, paramNames);
+            OutputXML(name, syntax, summary, paramNames);
 
             var result = name;
             var compare = "MethodName";
@@ -331,7 +487,7 @@ namespace TestLJCCSParser5
             name = CSParser.TreeMethodName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
             paramNames = csParser.Params(syntax);
-            Use(name, syntax, summary, paramNames);
+            OutputXML(name, syntax, summary, paramNames);
 
             result = name;
             compare = "MethodName";
@@ -391,7 +547,8 @@ namespace TestLJCCSParser5
               , ref lineIndex);
             string? name = csParser.PropertyName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputMethodHTML(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             var result = name;
             var compare = "PropertyName";
@@ -403,7 +560,7 @@ namespace TestLJCCSParser5
             // Get the name, syntax and summary with Roslyn.
             name = CSParser.TreePropertyName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            Use(name, syntax, summary);
+            OutputXML(name, syntax, summary);
 
             result = name;
             compare = "PropertyName";
@@ -536,7 +693,7 @@ namespace TestLJCCSParser5
       else
       {
         retValue = LJC.CompareNull(NameValue, other.NameValue);
-        if (LJCNetString.CompareNotNullOrEqual == retValue)
+        if (LJCNetString.CompareNotNullFinal == retValue)
         {
           // Not case sensitive.
           retValue = string.Compare(NameValue, other.NameValue, true);
