@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
 // TestCSParser5.cs
+using LJCGenCommentXML5;
 using LJCNetCommon5;
-using System;
-using System.Xml.Linq;
+
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -71,6 +71,18 @@ namespace TestLJCCSParser5
       LJC.HasText(syntax);
       LJC.HasText(summary);
       LJC.HasListItems(parms);
+
+      Console.WriteLine();
+      Console.WriteLine($"Name: {name}");
+      Console.WriteLine($"Syntax: {syntax}");
+      Console.WriteLine($"Summary: {summary}");
+      if (LJC.HasListItems(parms))
+      {
+        foreach (string param in parms)
+        {
+          Console.WriteLine($"Param: {param}");
+        }
+      }
     }
     #endregion
 
@@ -95,6 +107,11 @@ namespace TestLJCCSParser5
     private void Run()
     {
       SetVarNames();
+
+      //var sourceFileSpec = @"..\..\..\TestCSParser5.cs";
+      //var genCommentXML = new LJCGenCommentXML();
+      //var commentXML = genCommentXML.GenXML(sourceFileSpec);
+      //LJC.HasText(commentXML);
 
       // Method Test Methods
       ClassName();
@@ -121,6 +138,7 @@ namespace TestLJCCSParser5
         "public static class ClassName\r\n{",
       };
 
+      var csParser = new CSParser();
       var beginLines = BeginLines("Class");
       while (true)
       {
@@ -149,7 +167,7 @@ namespace TestLJCCSParser5
             // Get the name, syntax and summary with CSParser.
             string beginStatement = CSParser.BeginStatement(sourceLines
               , ref lineIndex);
-            string? name = CSParser.ClassName(beginStatement, out string syntax);
+            string? name = csParser.ClassName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
             Use(name, syntax, summary);
 
@@ -158,7 +176,7 @@ namespace TestLJCCSParser5
             int[] indexes = [0];
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
+            TestCommon.Write($"{methodName}: CSParser, {declareIndex}", result, compare);
 
             // Get the name and syntax with Roslyn.
             name = CSParser.TreeClassName(beginStatement, out syntax);
@@ -169,7 +187,7 @@ namespace TestLJCCSParser5
             compare = "ClassName";
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-2", result, compare);
+            TestCommon.Write($"{methodName}: Roslyn, {declareIndex}", result, compare);
           }
         }
         break;
@@ -185,10 +203,10 @@ namespace TestLJCCSParser5
       {
         "public int MethodName()\r\n{",
         "public int\r\nPropertyName\r\n{",
-        "public string FieldName\r\n{",
-        "public string? FieldName\r\n{",
-        "public string[] FieldName\r\n{",
-        "public string[]? FieldName\r\n{",
+        "public string FieldName =",
+        "public string? FieldName",
+        "public string[] FieldName",
+        "public string[]? FieldName",
       };
 
       var csParser = new CSParser();
@@ -232,7 +250,7 @@ namespace TestLJCCSParser5
             TestCommon.Write($"{methodName}:CSParser, {declareIndex}", result, compare);
 
             // Get the name, syntax and summary with Roslyn.
-            name = CSParser.TreePropertyName(beginStatement, out syntax);
+            name = CSParser.TreeFieldName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
             Use(name, syntax, summary);
 
@@ -305,7 +323,7 @@ namespace TestLJCCSParser5
             int[] indexes = [0, 1];
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
+            TestCommon.Write($"{methodName}: CSParser, {declareIndex}", result, compare);
 
             // Get the name, syntax, summary and params with Roslyn.
             name = CSParser.TreeMethodName(beginStatement, out syntax);
@@ -317,7 +335,7 @@ namespace TestLJCCSParser5
             compare = "MethodName";
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-2", result, compare);
+            TestCommon.Write($"{methodName}: Roslyn, {declareIndex}", result, compare);
           }
         }
         break;
@@ -378,7 +396,7 @@ namespace TestLJCCSParser5
             int[] indexes = [0, 1];
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-1", result, compare);
+            TestCommon.Write($"{methodName}: CSParser, {declareIndex}", result, compare);
 
             // Get the name, syntax and summary with Roslyn.
             name = CSParser.TreePropertyName(beginStatement, out syntax);
@@ -389,7 +407,7 @@ namespace TestLJCCSParser5
             compare = "PropertyName";
             compare = SkipKnownInvalid(compare, indexes, declareIndex
               , ref result);
-            TestCommon.Write($"{methodName}:{declareIndex}-2", result, compare);
+            TestCommon.Write($"{methodName}: Roslyn, {declareIndex}", result, compare);
           }
         }
         break;
