@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LJCCSParser5", "LJCCSParser
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestLJCCSParser5", "TestNetCommon5\TestLJCCSParser5.csproj", "{F0139E9B-7A61-FC46-4725-2A2A15099BC5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LJCGenCommentXML5", "LJCGenCommentXMl\LJCGenCommentXML5.csproj", "{6EA24BFC-146A-46C7-992E-47898A05A6F2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LJCGenCommentXML5", "LJCGenCommentXML5\LJCGenCommentXML5.csproj", "{6EA24BFC-146A-46C7-992E-47898A05A6F2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

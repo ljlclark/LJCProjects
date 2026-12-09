@@ -390,7 +390,7 @@ namespace LJCCSParser5
 
         // Skip modifiers.
         var currentIndex = 0;
-        string token = "";
+        string token;
         for (int index = 0; index < tokens.Length; index++)
         {
           token = tokens[index];
@@ -403,12 +403,11 @@ namespace LJCCSParser5
           break;
         }
 
-        // Next token must be a type.
-        if (!IsType(token))
-        {
-          // Assume Next token is a type.
-          //break;
-        }
+        // Assume Next token is a type.
+        //if (!IsType(token))
+        //{
+        //  break;
+        //}
 
         // Next token must be the field name.
         if (currentIndex < tokens.Length - 1)
@@ -464,7 +463,7 @@ namespace LJCCSParser5
 
         // Skip modifiers.
         var currentIndex = 0;
-        string token = "";
+        string token;
         for (int index = 0; index < tokens.Length; index++)
         {
           token = tokens[index];
@@ -477,12 +476,11 @@ namespace LJCCSParser5
           break;
         }
 
-        // Next token must be a type.
-        if (!IsType(token))
-        {
-          // Assume Next token is a type.
-          //break;
-        }
+        // Assume Next token is a type.
+        //if (!IsType(token))
+        //{
+        //  break;
+        //}
 
         // Next token must be the method name.
         if (currentIndex < tokens.Length - 1)
@@ -546,7 +544,7 @@ namespace LJCCSParser5
 
         // Skip modifiers.
         var currentIndex = 0;
-        string token = "";
+        string token;
         for (int index = 0; index < tokens.Length; index++)
         {
           token = tokens[index];
@@ -559,12 +557,11 @@ namespace LJCCSParser5
           break;
         }
 
-        // Next token must be a type.
-        if (!IsType(token))
-        {
-          // Assume Next token is a type.
-          //break;
-        }
+        // Assume Next token is a type.
+        //if (!IsType(token))
+        //{
+        //  break;
+        //}
 
         // Next token must not be a method name.
         if (currentIndex < tokens.Length - 1)

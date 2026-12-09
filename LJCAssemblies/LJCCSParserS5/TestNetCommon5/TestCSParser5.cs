@@ -67,20 +67,22 @@ namespace TestLJCCSParser5
     private static void Use(string? name, string? syntax, string? summary
       , List<string>? parms = null)
     {
-      LJC.HasText(name);
       LJC.HasText(syntax);
       LJC.HasText(summary);
       LJC.HasListItems(parms);
 
       Console.WriteLine();
-      Console.WriteLine($"Name: {name}");
-      Console.WriteLine($"Syntax: {syntax}");
-      Console.WriteLine($"Summary: {summary}");
-      if (LJC.HasListItems(parms))
+      if (LJC.HasText(name))
       {
-        foreach (string param in parms)
+        Console.WriteLine($"Name: {name}");
+        Console.WriteLine($"Syntax: {syntax}");
+        Console.WriteLine($"Summary: {summary}");
+        if (LJC.HasListItems(parms))
         {
-          Console.WriteLine($"Param: {param}");
+          foreach (string param in parms)
+          {
+            Console.WriteLine($"Param: {param}");
+          }
         }
       }
     }
@@ -109,7 +111,7 @@ namespace TestLJCCSParser5
       SetVarNames();
 
       //var sourceFileSpec = @"..\..\..\TestCSParser5.cs";
-      //var genCommentXML = new LJCGenCommentXML();
+      var genCommentXML = new LJCGenCommentXML();
       //var commentXML = genCommentXML.GenXML(sourceFileSpec);
       //LJC.HasText(commentXML);
 
