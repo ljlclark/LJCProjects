@@ -274,7 +274,15 @@ namespace LJCNetCommon5
     public string Line(string? text = null, bool addIndent = true
       , bool allowNewLine = true)
     {
-      var retText = GetLine(text, addIndent, allowNewLine);
+      string retText = "";
+
+      // Start with newline if text exists.
+      if (StartWithNewLine(allowNewLine))
+      {
+        retText = "\r\n";
+      }
+
+      retText += GetLine(text, addIndent);
       Builder.Append(retText);
       return retText;
     }
@@ -285,7 +293,15 @@ namespace LJCNetCommon5
     public string Text(string text, bool addIndent = true
       , bool allowNewLine = true)
     {
-      var retText = GetText(text, addIndent, allowNewLine);
+      string retText = "";
+
+      // Start with newline if text exists.
+      if (StartWithNewLine(allowNewLine))
+      {
+        retText = "\r\n";
+      }
+
+      retText += GetText(text, addIndent);
       if (TextLength(retText) > 0)
       {
         Builder.Append(retText);
@@ -362,10 +378,9 @@ namespace LJCNetCommon5
     // Gets a modified text line.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetLine/*'/>
-    public string GetLine(string? text = null, bool addIndent = true
-      , bool allowNewLine = true)
+    public string GetLine(string? text = null, bool addIndent = true)
     {
-      var retLine = GetText(text, addIndent, allowNewLine);
+      var retLine = GetText(text, addIndent);
       retLine += "\r\n";
       return retLine;
     }
@@ -373,37 +388,17 @@ namespace LJCNetCommon5
     // Gets potentially indented and wrapped text.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetText/*'/>
-    public string GetText(string? text, bool addIndent = true
-      , bool allowNewLine = true)
+    public string GetText(string? text, bool addIndent = true)
     {
       var retText = "";
 
-      // Start with newline if text exists.
-      if (StartWithNewLine(allowNewLine))
-      {
-        retText = "\r\n";
-      }
-
       if (LJC.HasText(text))
       {
-        retText += text;
-
         if (addIndent)
         {
-          // Recreate string.
-          retText = GetIndented(text);
+          retText += GetIndentString();
         }
-
-        if (StartWithNewLine(allowNewLine))
-        {
-          // Recreate string.
-          retText = "\r\n";
-          if (addIndent)
-          {
-            retText += GetIndentString();
-          }
-          retText += text;
-        }
+        retText += text;
 
         if (WrapEnabled)
         {
@@ -484,9 +479,9 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/Begin/*'/>
     public string Begin(string name, LJCAttributes? attribs = null
-      , bool childIndent = true, bool addChildIndent = true)
+      , bool addChildIndent = true)
     {
-      var createText = GetBegin(name, attribs, childIndent, addChildIndent);
+      var createText = GetBegin(name, attribs, addChildIndent);
       Text(createText, false);
       return createText;
     }
@@ -495,12 +490,11 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/Create/*'/>
     public string Create(string name, string? text
-      , LJCAttributes? attribs = null, bool childIndent = true
-      , bool isEmpty = false, bool close = true, bool addChildIndent = true)
+      , LJCAttributes? attribs = null, bool isEmpty = false, bool close = true
+      , bool addChildIndent = true)
     {
       // Adds the indent string.
-      var createText = GetCreate(name, text, attribs, childIndent, isEmpty
-        , close);
+      var createText = GetCreate(name, text, attribs, isEmpty, close);
       Text(createText, false);
       if (!close)
       {
@@ -529,12 +523,11 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetBegin/*'/>
     public string GetBegin(string name, LJCAttributes? attribs = null
-      , bool childIndent = true, bool addChildIndent = true)
+      , bool addChildIndent = true)
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
-      var createText = GetCreate(name, null, attribs, childIndent
-        , close: false);
+      var createText = GetCreate(name, null, attribs, close: false);
       hb.Text(createText, false);
       if (addChildIndent)
       {
@@ -562,14 +555,12 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetCreate/*'/>
     public string GetCreate(string name, string? text
-      , LJCAttributes? attribs = null, bool childIndent = true
-      , bool isEmpty = false, bool close = true)
+      , LJCAttributes? attribs = null, bool isEmpty = false, bool close = true)
     {
       ChildIndentCount = 0;
       var hb = new LJCHTMLBuilder2(IndentCount);
 
       // Start text with the opening tag.
-      //hb.Text($"<{name}", addIndent);
       hb.Text($"<{name}");
       var getText = GetAttribs(attribs);
       hb.AddText(getText);
@@ -602,8 +593,7 @@ namespace LJCNetCommon5
 
       // Increment ChildIndentCount if not empty and not closed.
       if (!isEmpty
-        && !close
-        && childIndent)
+        && !close)
       {
         ChildIndentCount++;
       }
@@ -800,15 +790,11 @@ namespace LJCNetCommon5
       }
 
       var startAttribs = StartAttribs();
-      var addIndent = false;
-      var createText = hb.GetBegin("html", startAttribs, addIndent
-        , addChildIndent);
-      // Indent already added by "Get" method.
+      var createText = hb.GetBegin("html", startAttribs, addChildIndent);
       hb.Text(createText, false);
       UpdateIndents(addChildIndent, hb.IndentCount, hb.ChildIndentCount);
 
-      createText = hb.GetBegin("head", null, false
-        , addChildIndent);
+      createText = hb.GetBegin("head", null, addChildIndent);
       hb.Text(createText, false);
       UpdateIndents(addChildIndent, hb.IndentCount, hb.ChildIndentCount);
       var retValue = hb.ToString();
@@ -841,7 +827,7 @@ namespace LJCNetCommon5
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
-      hb.Create("title", title, childIndent: false);
+      hb.Create("title", title);
       hb.Metas(author, description);
 
       var retValue = hb.ToString();

@@ -556,7 +556,6 @@
     </summary>
     <param name="text">The text value.</param>
     <param name="addIndent">Indicates if the element can be indented.</param>
-    <param name="allowNewLine">Indicates if a new line can be added.</param>
     <returns>The potentially indented and wrapped new text value.</returns>
     <remarks>
       GetLine() is a "GetString" method. It creates and returns the potentially
@@ -610,7 +609,6 @@
     </summary>
     <param name="text">The text value.</param>
     <param name="addIndent">Indicates if the element can be indented.</param>
-    <param name="allowNewLine">Indicates if a new line can be added.</param>
     <returns>The potentially indented and wrapped new text value.</returns>
     <remarks>
       GetText() is a "GetString" method. It creates and returns the potentially
@@ -689,9 +687,6 @@
     </summary>
     <param name="name">The element name.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="childIndent">
-      Indicates if the child elements should be indented.
-    </param>
     <param name="addChildIndent">Add the child indent.</param>
     <returns>The added element begin tag.</returns>
     <remarks>
@@ -737,9 +732,6 @@
     <param name="name">The element name.</param>
     <param name="text">The element content text.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="childIndent">
-      Indicates if the child elements should be indented.
-    </param>
     <param name="isEmpty">Indicates if an empty element.</param>
     <param name="close">Indicates if the element will be closed.</param>
     <param name="addChildIndent">Add the child indent.</param>
@@ -809,9 +801,6 @@
     </summary>
     <param name="name">The element name.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="childIndent">
-      Indicates if the child indent should be applied.
-    </param>"
     <param name="addChildIndent">Add the child indent.</param>
     <returns>The HTML element begin tag.</returns>
     <remarks>
@@ -879,9 +868,6 @@
     <param name="name">The element name.</param>
     <param name="text">The element content text.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="childIndent">
-      Indicates if the child indent should be applied.
-    </param>"
     <param name="isEmpty">Indicates if an empty element.</param>
     <param name="close">Indicates if the element will be closed.</param>
     <returns>The HTML element.</returns>

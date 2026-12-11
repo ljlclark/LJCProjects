@@ -324,7 +324,7 @@ namespace TestNetCommon5
 
       // Test Method
       var text = hb.GetLine("<!-- FileName.html -->");
-      hb.AddText(text);
+      hb.Text(text, false);
 
       var result = hb.ToString();
       var compare = "<html lang=\"en\">";
@@ -344,7 +344,7 @@ namespace TestNetCommon5
 
       // Test Method
       var text = hb.GetText("<!-- FileName.html -->");
-      hb.AddText(text);
+      hb.Text(text, false);
 
       var result = hb.ToString();
       var compare = "<html lang=\"en\">";
@@ -495,9 +495,7 @@ namespace TestNetCommon5
 
       // Do not use incremented indent for "head".
       hb.AddIndent(-1);
-      // Error: text does not include leading newline.
       text = hb.GetBegin("head");
-      //hb.AddText(text);
       hb.Text(text, false);
       result = hb.ToString();
       compare = "<html lang=\"en\">";
@@ -529,9 +527,7 @@ namespace TestNetCommon5
       hb.Begin("body");
 
       // Test Method
-      // Error: text does not include leading newline.
       var text = hb.GetCreate("div", "Some Text");
-      //hb.AddText(text);
       hb.Text(text, false);
 
       hb.End("body");
@@ -559,9 +555,7 @@ namespace TestNetCommon5
       hb.Begin("body");
 
       // Test Method
-      // Error: text does not include leading newline.
       var text = hb.GetCreate("div", "Some Text");
-      //hb.AddText(text);
       hb.Text(text, false);
 
       hb.End("body");
