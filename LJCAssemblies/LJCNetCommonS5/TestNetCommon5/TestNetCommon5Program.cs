@@ -19,6 +19,7 @@ namespace TestNetCommon5
       _ = new TestDataValue();
       _ = new TestDataValues();
       //_ = new TestHTMLBuilder();
+      _ = new TestHTMLBuilder2();
       //_ = new TestKeyItem();
       _ = new TestKeyItems();
       _ = new TestLJC();

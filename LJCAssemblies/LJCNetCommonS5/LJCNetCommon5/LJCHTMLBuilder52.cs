@@ -67,6 +67,14 @@ namespace LJCNetCommon5
       retAttribs.Add("cellpadding", cellPadding.ToString());
       return retAttribs;
     }
+
+    // Gets the standard viewport content.
+    /// <include file='Doc/LJCHTMLBuilder2.xml'
+    ///  path='members/ViewportContent/*'/>
+    public static string ViewportContent()
+    {
+      return "width=device-width initial-scale=1";
+    }
     #endregion
 
     #region Properties
@@ -154,6 +162,11 @@ namespace LJCNetCommon5
     ///  path='members/AddChildIndent/*'/>
     public void AddChildIndent(string createText, int childIndentCount = -1)
     {
+      if (-1 == childIndentCount)
+      {
+        childIndentCount = ChildIndentCount;
+      }
+
       if (TextLength(createText) > 0
         && childIndentCount > 0)
       {
@@ -168,10 +181,10 @@ namespace LJCNetCommon5
     public int AddIndent(int increment = 1)
     {
       IndentCount += increment;
-      //if (IndentCount < 0)
-      //{
-      //  IndentCount = 0;
-      //}
+      if (IndentCount < 0)
+      {
+        IndentCount = 0;
+      }
       return IndentCount;
     }
 
@@ -471,18 +484,10 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/Begin/*'/>
     public string Begin(string name, LJCAttributes? attribs = null
-      , bool addIndent = true, bool childIndent = true)
+      , bool childIndent = true, bool addChildIndent = true)
     {
-      var createText = GetBegin(name, attribs, addIndent
-        , childIndent);
-      var indent = false;
-      Text(createText, indent);
-
-      // Use AddChildIndent after beginning an element.
-      AddChildIndent(createText);
-
-      // Append Method
-      //UpdateState(textState);
+      var createText = GetBegin(name, attribs, childIndent, addChildIndent);
+      Text(createText, false);
       return createText;
     }
 
@@ -490,36 +495,30 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/Create/*'/>
     public string Create(string name, string? text
-      , LJCAttributes? attribs = null, bool addIndent = true
-      , bool childIndent = true, bool isEmpty = false, bool close = true)
+      , LJCAttributes? attribs = null, bool childIndent = true
+      , bool isEmpty = false, bool close = true, bool addChildIndent = true)
     {
       // Adds the indent string.
-      var createText = GetCreate(name, text, attribs, addIndent, childIndent
-        , isEmpty, close);
-      var indent = false;
-      Text(createText, indent);
+      var createText = GetCreate(name, text, attribs, childIndent, isEmpty
+        , close);
+      Text(createText, false);
       if (!close)
       {
-        // Use AddChildIndent after beginning an element.
-        AddChildIndent(createText);
+        if (addChildIndent)
+        {
+          AddChildIndent(createText);
+        }
       }
-
-      // Append Method
-      //UpdateState(textState);
       return createText;
     }
 
     // Appends the element end tag.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/End/*'/>
-    public string End(string name, bool addIndent = true)
+    public string End(string name)
     {
-      var createText = GetEnd(name, addIndent);
-      var indent = false;
-      Text(createText, indent);
-
-      // Append Method
-      //UpdateState(textState);
+      var createText = GetEnd(name);
+      Text(createText, false);
       return createText;
     }
     #endregion
@@ -530,16 +529,17 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetBegin/*'/>
     public string GetBegin(string name, LJCAttributes? attribs = null
-      , bool addIndent = true, bool childIndent = true)
+      , bool childIndent = true, bool addChildIndent = true)
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
-      var createText = GetCreate(name, null, attribs, addIndent, childIndent
+      var createText = GetCreate(name, null, attribs, childIndent
         , close: false);
-      var indent = false;
-      hb.Text(createText, indent);
-
-      // Only use AddChildIndent() if additional text is added in this method.
+      hb.Text(createText, false);
+      if (addChildIndent)
+      {
+        AddChildIndent(createText);
+      }
       var retValue = hb.ToString();
       return retValue;
     }
@@ -562,14 +562,15 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetCreate/*'/>
     public string GetCreate(string name, string? text
-      , LJCAttributes? attribs = null, bool addIndent = true
-      , bool childIndent = true, bool isEmpty = false, bool close = true)
+      , LJCAttributes? attribs = null, bool childIndent = true
+      , bool isEmpty = false, bool close = true)
     {
       ChildIndentCount = 0;
       var hb = new LJCHTMLBuilder2(IndentCount);
 
       // Start text with the opening tag.
-      hb.Text($"<{name}", addIndent);
+      //hb.Text($"<{name}", addIndent);
+      hb.Text($"<{name}");
       var getText = GetAttribs(attribs);
       hb.AddText(getText);
       if (isEmpty)
@@ -614,12 +615,13 @@ namespace LJCNetCommon5
     // Gets the element end tag.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetEnd/*'/>
-    public string GetEnd(string name, bool addIndent = true)
+    public string GetEnd(string name)
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
+      // Subtract 1 from indent.
       AddSyncIndent(hb, -1);
-      hb.Text($"</{name}>", addIndent);
+      hb.Text($"</{name}>");
 
       var retElement = hb.ToString();
       return retElement;
@@ -635,9 +637,6 @@ namespace LJCNetCommon5
     {
       var createText = GetLink(fileName);
       Text(createText, false);
-
-      // Append Method
-//      UpdateState(textState);
       return createText;
     }
 
@@ -648,9 +647,6 @@ namespace LJCNetCommon5
     {
       var createText = GetMeta(name, content);
       Text(createText, false);
-
-      // Append Method
-      //UpdateState(textState);
       return createText;
     }
 
@@ -663,9 +659,6 @@ namespace LJCNetCommon5
       var createText = GetMetas(author, description, keywords
         , charSet);
       Text(createText, false);
-
-      // Append Method
-      //UpdateState(textState);
       return createText;
     }
 
@@ -676,9 +669,6 @@ namespace LJCNetCommon5
     {
       var createText = GetScript(fileName);
       Text(createText, false);
-
-      // Append Method
-      //UpdateState(textState);
       return createText;
     }
 
@@ -780,14 +770,11 @@ namespace LJCNetCommon5
     // Creates the HTML beginning up to and including <head>.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/HTMLBegin/*'/>
-    public string HTMLBegin(string[]? copyright = null, string? fileName = null)
+    public string HTMLBegin(string[]? copyright = null, string? fileName = null
+      , bool addChildIndent = true)
     {
-      var retValue = GetHTMLBegin(copyright, fileName);
-      var indent = false;
-      Text(retValue, indent);
-
-      // Append Method
-      //UpdateState(textState);
+      var retValue = GetHTMLBegin(copyright, fileName, addChildIndent);
+      Text(retValue, false);
       return retValue;
     }
 
@@ -795,7 +782,7 @@ namespace LJCNetCommon5
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/GetHTMLBegin/*'/>
     public string GetHTMLBegin(string[]? copyright = null
-      , string? fileName = null)
+      , string? fileName = null, bool addChildIndent = true)
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
@@ -813,13 +800,17 @@ namespace LJCNetCommon5
       }
 
       var startAttribs = StartAttribs();
-      var createText = hb.GetBegin("html", startAttribs, false);
+      var addIndent = false;
+      var createText = hb.GetBegin("html", startAttribs, addIndent
+        , addChildIndent);
+      // Indent already added by "Get" method.
       hb.Text(createText, false);
+      UpdateIndents(addChildIndent, hb.IndentCount, hb.ChildIndentCount);
 
-      createText = hb.GetBegin("head", null, false);
+      createText = hb.GetBegin("head", null, false
+        , addChildIndent);
       hb.Text(createText, false);
-
-      // Only use AddChildIndent() if additional text is added in this method.
+      UpdateIndents(addChildIndent, hb.IndentCount, hb.ChildIndentCount);
       var retValue = hb.ToString();
       return retValue;
     }
@@ -831,10 +822,10 @@ namespace LJCNetCommon5
     {
       var hb = new LJCHTMLBuilder2(IndentCount);
 
-      var text = hb.GetEnd("body", false);
+      var text = hb.GetEnd("body");
       hb.Text(text, false);
 
-      text = hb.GetEnd("html", false);
+      text = hb.GetEnd("html");
       hb.Text(text, false);
       AddSyncIndent(hb);
 
@@ -922,12 +913,17 @@ namespace LJCNetCommon5
       return retLength;
     }
 
-    // Updates the text state values.
-    private void UpdateState(LJCTextState textState)
+    // Updates the indent values.
+    private void UpdateIndents(bool addChildIndent, int indentCount
+      , int childIndentCount)
     {
-      if (textState != null)
+      if (addChildIndent)
       {
-        IndentCount = textState.IndentCount;
+        IndentCount = indentCount;
+      }
+      else
+      {
+        ChildIndentCount = childIndentCount;
       }
     }
 

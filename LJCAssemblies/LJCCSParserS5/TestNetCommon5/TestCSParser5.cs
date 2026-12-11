@@ -63,13 +63,15 @@ namespace TestLJCCSParser5
       return retLines;
     }
 
+    // Creates the HTML.
     private static void OutputMethodHTML(string? name, string? syntax, string? summary
       , List<string>? parms = null, string? returns = null)
     {
       if (LJC.HasText(name))
       {
-        var attributes = new LJCAttributes();
-        string text;
+        var attribs = new LJCAttributes();
+        //string createText;
+        string getText;
 
         var hb = new LJCHTMLBuilder2(0);
         string[] copyright =
@@ -85,20 +87,20 @@ namespace TestLJCCSParser5
         hb.Begin("body");
 
         // Begin page.
-        Reset(attributes, "class", "page");
-        hb.Begin("div", attributes);
+        attribs.Reset("class", "page");
+        hb.Begin("div", attribs);
 
         // Namespace
         hb.Text("<br />");
-        Reset(attributes, "id", "Title");
-        hb.Create("div", $"Namespace - {name}", attributes);
+        attribs.Reset("id", "Title");
+        hb.Create("div", $"Namespace - {name}", attribs);
 
         // Header
         hb.Text("<br />");
-        Reset(attributes, "id", "Header");
-        hb.Begin("div", attributes);
-        Reset(attributes, "id", "Title");
-        hb.Create("div", $"Method {name}", attributes);
+        attribs.Reset("id", "Header");
+        hb.Begin("div", attribs);
+        attribs.Reset("id", "Title");
+        hb.Create("div", $"Method {name}", attribs);
         hb.End("div");
 
         // Params
@@ -106,12 +108,12 @@ namespace TestLJCCSParser5
         {
           hb.Line();
           hb.Text("<br />");
-          Reset(attributes, "id", "Title");
-          hb.Create("div", "Parameters", attributes);
-          Reset(attributes, "class", "Text");
+          attribs.Reset("id", "Title");
+          hb.Create("div", "Parameters", attribs);
+          attribs.Reset("class", "Text");
           foreach (var param in parms)
           {
-            hb.Create("div", $"{param} - ", attributes);
+            hb.Create("div", $"{param} - ", attribs);
           }
         }
 
@@ -120,10 +122,10 @@ namespace TestLJCCSParser5
         //{
         hb.Line();
         hb.Text("<br />");
-        Reset(attributes, "class", "Text");
-        hb.Create("div", "Returns", attributes);
+        attribs.Reset("class", "Text");
+        hb.Create("div", "Returns", attribs);
         hb.Text("<br />");
-        hb.Begin("div", attributes);
+        hb.Begin("div", attribs);
         hb.Text($"{returns}");
         hb.End("div");
         //}
@@ -133,32 +135,32 @@ namespace TestLJCCSParser5
         {
           hb.Line();
           hb.Text("<br />");
-          Reset(attributes, "class", "Text");
-          hb.Create("div", "Syntax", attributes);
+          attribs.Reset("class", "Text");
+          hb.Create("div", "Syntax", attribs);
 
           hb.Text("<br />");
           //<div class="SectionContainer">
-          Reset(attributes, "class", "SectionContainer");
+          attribs.Reset("class", "SectionContainer");
           hb.Begin("div");
           // <table class="CodeTable">
-          Reset(attributes, "class", "CodeTable");
-          hb.Begin("table", attributes);
+          attribs.Reset("class", "CodeTable");
+          hb.Begin("table", attribs);
           //   <tbody">
           hb.Begin("tbody");
 
           //     <tr><th class="CodeTable">C#</th></tr>
           hb.AddLine();
-          text = hb.GetBegin("tr");
-          hb.AddText(text);
-          text = hb.GetCreate("th", "C#", attributes, false);
-          hb.AddText(text);
-          text = hb.GetEnd("tr", addIndent: false);
-          hb.AddText(text);
+          getText = hb.GetBegin("tr");
+          hb.AddText(getText);
+          getText = hb.GetCreate("th", "C#", attribs, false);
+          hb.AddText(getText);
+          getText = hb.GetEnd("tr");
+          hb.AddText(getText);
 
           //     <tr class="CodeTable"> 
-          hb.Begin("tr", attributes);
+          hb.Begin("tr", attribs);
           //       <td class="CodeTable"> 
-          hb.Begin("td", attributes);
+          hb.Begin("td", attribs);
           //         Syntax()
           hb.Text(syntax);
           //       </td> 
@@ -175,16 +177,16 @@ namespace TestLJCCSParser5
         if (LJC.HasText(summary))
         {
           hb.Text("<br />");
-          Reset(attributes, "class", "Text");
-          hb.Begin("div", attributes);
+          attribs.Reset("class", "Text");
+          hb.Begin("div", attribs);
           hb.Text(summary);
           hb.End("div");
         }
 
         // Copyright
         hb.Text("<br />");
-        Reset(attributes, "class", "SmallText");
-        hb.Begin("div", attributes);
+        attribs.Reset("class", "SmallText");
+        hb.Begin("div", attribs);
         hb.Text("Copyright &copy Lester J.Clark and Contributors.<br />");
         hb.Text("Licensed under the MIT License.");
         hb.End("div");
@@ -193,20 +195,13 @@ namespace TestLJCCSParser5
         hb.End("div");
 
         //hb.AddLine(); //?
-        text = hb.GetHTMLEnd();
-        hb.AddText(text);
+        getText = hb.GetHTMLEnd();
+        hb.AddText(getText);
         if (LJC.HasListItems(parms))
         {
           File.WriteAllText("Test.html", hb.ToString());
         }
       }
-    }
-
-    private static void Reset(LJCAttributes attributes, string name
-      , string value)
-    {
-      attributes.Clear();
-      attributes.Add(name, value);
     }
 
     // Use the values to exclude warnings.

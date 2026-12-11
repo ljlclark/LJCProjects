@@ -9,6 +9,18 @@ namespace LJCNetCommon5
   ///  path='members/LJCAttributes/*'/>
   public class LJCAttributes : List<LJCAttribute>
   {
+    #region Constructor Methods
+
+    // Resets the items.
+    /// <include file='Doc/LJCAttributes.xml'
+    ///  path='members/Reset/*'/>
+    public void Reset(string name, string value)
+    {
+      Clear();
+      Add(name, value);
+    }
+    #endregion
+
     #region Collection Data Methods
 
     // Creates and adds an Attribute.

@@ -689,12 +689,10 @@
     </summary>
     <param name="name">The element name.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <param name="childIndent">
       Indicates if the child elements should be indented.
     </param>
+    <param name="addChildIndent">Add the child indent.</param>
     <returns>The added element begin tag.</returns>
     <remarks>
       Begin() is an "Append" method. It creates the element opening tag with
@@ -739,14 +737,12 @@
     <param name="name">The element name.</param>
     <param name="text">The element content text.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <param name="childIndent">
       Indicates if the child elements should be indented.
     </param>
     <param name="isEmpty">Indicates if an empty element.</param>
     <param name="close">Indicates if the element will be closed.</param>
+    <param name="addChildIndent">Add the child indent.</param>
     <returns>The added HTML element.</returns>
     <remarks>
       Create() is an "Append" method. It creates the element text with
@@ -780,9 +776,6 @@
       Appends the element end tag.
     </summary>
     <param name="name">The element name.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <returns>The added element end tag.</returns>
     <remarks>
       End() is an "Append" method. It creates the element text with GetEnd()
@@ -816,12 +809,10 @@
     </summary>
     <param name="name">The element name.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <param name="childIndent">
       Indicates if the child indent should be applied.
     </param>"
+    <param name="addChildIndent">Add the child indent.</param>
     <returns>The HTML element begin tag.</returns>
     <remarks>
       GetBegin() is an "GetText" method which creates the element opening tag
@@ -888,9 +879,6 @@
     <param name="name">The element name.</param>
     <param name="text">The element content text.</param>
     <param name="attribs">The element attributes.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <param name="childIndent">
       Indicates if the child indent should be applied.
     </param>"
@@ -934,9 +922,6 @@
       Gets the element end tag.
     </summary>
     <param name="name">The element name.</param>
-    <param name="addIndent">
-      Indicates if the element can be indented.
-    </param>
     <returns>The element end tag.</returns>
     <remarks>
       GetEnd() is a "GetText" method which creates the element closing tag
@@ -1166,6 +1151,7 @@
     </summary>
     <param name="copyright">The copyright array.</param>
     <param name="fileName">The HTML file name.</param>
+    <param name="addChildIndent">Add the child indent.</param>
     <returns>The added HTML beginning text.</returns>
     <example>
       <code xml:space="preserve">
@@ -1203,6 +1189,7 @@
     </summary>
     <param name="copyright">The copyright array.</param>
     <param name="fileName">The HTML file name.</param>
+    <param name="addChildIndent">Add the child indent.</param>
     <returns>The HTML beginning text.</returns>
     <example>
       <code xml:space="preserve">
