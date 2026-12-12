@@ -185,9 +185,9 @@
   </ToString>
   
   <!-- Methods -->
-  <AddChildIndent>
+  <ApplyChildIndent>
     <summary>
-      Adds the new (child) indents.
+      Applies the new (child) indents.
     </summary>
     <param name="createText">The previously created text.</param>
     <param name="childIndentCount">The new child indent count.</param>
@@ -227,7 +227,7 @@
         }
       </code>
     </example>
-  </AddChildIndent>
+  </ApplyChildIndent>
   <AddIndent>
     <summary>
       Changes the IndentCount by the provided value.

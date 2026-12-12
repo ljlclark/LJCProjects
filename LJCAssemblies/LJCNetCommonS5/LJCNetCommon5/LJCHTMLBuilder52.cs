@@ -156,11 +156,24 @@ namespace LJCNetCommon5
 
     #region Methods
 
+    // Changes the IndentCount by the provided value.
+    /// <include file='Doc/LJCHTMLBuilder2.xml'
+    ///  path='members/AddIndent/*'/>
+    public int AddIndent(int increment = 1)
+    {
+      IndentCount += increment;
+      if (IndentCount < 0)
+      {
+        IndentCount = 0;
+      }
+      return IndentCount;
+    }
+
     // Adds the new (child) indents.
     // Use AddChildIndent after beginning an element.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
-    ///  path='members/AddChildIndent/*'/>
-    public void AddChildIndent(string createText, int childIndentCount = -1)
+    ///  path='members/ApplyChildIndent/*'/>
+    public void ApplyChildIndent(string createText, int childIndentCount = -1)
     {
       if (-1 == childIndentCount)
       {
@@ -173,19 +186,6 @@ namespace LJCNetCommon5
         AddIndent(childIndentCount);
         ChildIndentCount = 0;
       }
-    }
-
-    // Changes the IndentCount by the provided value.
-    /// <include file='Doc/LJCHTMLBuilder2.xml'
-    ///  path='members/AddIndent/*'/>
-    public int AddIndent(int increment = 1)
-    {
-      IndentCount += increment;
-      if (IndentCount < 0)
-      {
-        IndentCount = 0;
-      }
-      return IndentCount;
     }
 
     // Indicates if the builder text ends with a newline.
@@ -500,7 +500,7 @@ namespace LJCNetCommon5
       {
         if (addChildIndent)
         {
-          AddChildIndent(createText);
+          ApplyChildIndent(createText);
         }
       }
       return createText;
@@ -531,7 +531,7 @@ namespace LJCNetCommon5
       hb.Text(createText, false);
       if (addChildIndent)
       {
-        AddChildIndent(createText);
+        ApplyChildIndent(createText);
       }
       var retValue = hb.ToString();
       return retValue;

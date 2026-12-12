@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 // TestHTMLBuilder52.cs
 using LJCNetCommon5;
-using System.Runtime.InteropServices;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 
 namespace TestNetCommon5
@@ -35,12 +34,12 @@ namespace TestNetCommon5
       ToStringMethod();
 
       // Methods Test Methods
-      AddChildIndent();
       AddIndent();
+      ApplyChildIndent();
       EndsWithNewLine();
       HasText();
       IndentLength();
-      StartsWithNewLine();
+      StartWithNewLine();
 
       // Text Methods Test Methods
       AddLine();
@@ -110,33 +109,74 @@ namespace TestNetCommon5
     }
     #endregion
 
-    // AddChildIndent()
-    // AddIndent()
-    // EndsWithNewLine()
-    // HasText()
-    // IndentLength()
-    // StartsWithNewLine()
-
     #region Methods Test Methods
-
-    // Adds the new (child) indents.
-    // Use AddChildIndent after beginning an element.
-    private void AddChildIndent()
-    {
-      var methodName = "AddChildIndent()";
-
-      var result = "";
-      var compare = "Not Implemented";
-      TestCommon.Show($"{methodName}", result, compare);
-    }
 
     // Changes the IndentCount by the provided value.
     private void AddIndent()
     {
       var methodName = "AddIndent()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+
+      // Test Method
+      // Prevent body from being indented.
+      hb.AddIndent(-1);
+
+      hb.Begin("body");
+      hb.Begin("p");
+      hb.Text("This is some paragraph text.");
+      hb.AddIndent();
+      hb.Text("A line of indented text.");
+      hb.AddIndent(-1);
+      hb.Text("Some regular text.");
+      hb.End("p");
+      hb.End("body");
+      hb.End("html");
+      var result = hb.ToString();
+
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <p>");
+      hb2.Text("    This is some paragraph text.");
+      hb2.Text("      A line of indented text.");
+      hb2.Text("    Some regular text.");
+      hb2.Text("  </p>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
+    // Applies the new (child) indents.
+    private void ApplyChildIndent()
+    {
+      var methodName = "ApplyChildIndent()";
+
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+
+      // Do not automatically apply the child indent.
+      var applyChildIndent = false;
+      var createText = hb.Begin("html", attribs, applyChildIndent);
+
+      // Add text before the child indent is applied.
+      hb.Text("<!-- Text -->");
+
+      // Test Method
+      hb.ApplyChildIndent(createText);
+
+      // Now the indent is applied.
+      hb.Begin("head");
+
+      var result = hb.ToString();
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<!-- Text -->");
+      hb2.Text("  <head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -145,8 +185,16 @@ namespace TestNetCommon5
     {
       var methodName = "EndsWithNewLine()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+      hb.Line("body");
+
+      // Test Method
+      var value = hb.EndsWithNewLine();
+
+      var result = value.ToString();
+      var compare = "True";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -155,9 +203,21 @@ namespace TestNetCommon5
     {
       var methodName = "HasText()";
 
-      var result = "";
-      var compare = "Not Implemented";
-      TestCommon.Show($"{methodName}", result, compare);
+      var hb = new Builder2(0);
+
+      // Test Method
+      var value = hb.HasText();
+
+      var result = value.ToString();
+      var compare = "False";
+      TestCommon.Show($"{methodName}-1", result, compare);
+
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+      value = hb.HasText();
+      result = value.ToString();
+      compare = "True";
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Gets the current indent length.
@@ -165,19 +225,44 @@ namespace TestNetCommon5
     {
       var methodName = "IndentLength()";
 
-      var result = "";
-      var compare = "Not Implemented";
-      TestCommon.Show($"{methodName}", result, compare);
+      var hb = new Builder2(0);
+
+      // Test Method
+      var value = hb.IndentLength();
+
+      var result = value.ToString();
+      var compare = "0";
+      TestCommon.Show($"{methodName}-1", result, compare);
+
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+      value = hb.IndentLength();
+      result = value.ToString();
+      compare = "2";
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Gets the current indent length.
-    private void StartsWithNewLine()
+    private void StartWithNewLine()
     {
-      var methodName = "StartsWithNewLine()";
+      var methodName = "StartWithNewLine()";
 
-      var result = "";
-      var compare = "Not Implemented";
-      TestCommon.Show($"{methodName}", result, compare);
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+
+      // Test Method
+      var value = hb.StartWithNewLine(true);
+
+      var result = value.ToString();
+      var compare = "True";
+      TestCommon.Show($"{methodName}-1", result, compare);
+
+      hb.Line("A text line.");
+      value = hb.StartWithNewLine(true);
+      result = value.ToString();
+      compare = "False";
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
     #endregion
 
@@ -196,8 +281,10 @@ namespace TestNetCommon5
       var attribs = Builder2.StartAttribs();
       hb.Begin("html", attribs);
       var result = hb.ToString();
-      var compare = "<!-- FileName.html -->";
-      compare += "\r\n<html lang=\"en\">";
+      var hb2 = new Builder2(0);
+      hb2.Text("<!-- FileName.html -->");
+      hb2.Text("<html lang=\"en\">");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -217,8 +304,10 @@ namespace TestNetCommon5
       var attribs = Builder2.StartAttribs();
       hb.Begin("html", attribs);
       var result = hb.ToString();
-      var compare = "<!-- FileName.html -->";
-      compare += "\r\n<html lang=\"en\">";
+      var hb2 = new Builder2(0);
+      hb2.Text("<!-- FileName.html -->");
+      hb2.Text("<html lang=\"en\">");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -235,8 +324,10 @@ namespace TestNetCommon5
       hb.Line("<!-- FileName.html -->");
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->\r\n";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Line("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -253,13 +344,14 @@ namespace TestNetCommon5
       hb.Text("<!-- FileName.html -->");
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
-    // GetAttribs()
     // GetWrapped()
 
     #region Get Text Methods Test Methods
@@ -269,8 +361,17 @@ namespace TestNetCommon5
     {
       var methodName = "GetAttribs()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      attribs.Add("another", "value");
+      hb.Begin("html", attribs);
+      attribs = Builder2.Attribs("className", "idName");
+
+      // Test Method
+      var text = hb.GetAttribs(attribs);
+
+      var result = text;
+      var compare = " id=\"idName\" class=\"className\"";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -288,8 +389,10 @@ namespace TestNetCommon5
       hb.Text(text, false);
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -308,8 +411,10 @@ namespace TestNetCommon5
       hb.AddText(text);
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -327,8 +432,10 @@ namespace TestNetCommon5
       hb.Text(text, false);
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->\r\n";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Line("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
 
     }
@@ -347,8 +454,10 @@ namespace TestNetCommon5
       hb.Text(text, false);
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n  <!-- FileName.html -->";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <!-- FileName.html -->");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -377,24 +486,25 @@ namespace TestNetCommon5
       hb.Begin("html", attribs);
 
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}-1", result, compare);
 
       // Do not use incremented indent for "head".
       hb.AddIndent(-1);
       hb.Begin("head");
       result = hb.ToString();
-      compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
+      hb2.Text("<head>");
+      compare = hb2.ToString();
       TestCommon.Show($"{methodName}-2", result, compare);
 
       hb.Meta("title", "The Title");
       hb.End("head");
       result = hb.ToString();
-      compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n</head>";
+      hb2.Text("  <meta name=\"title\" content=\"The Title\" />");
+      hb2.Text("</head>");
+      compare = hb2.ToString();
       TestCommon.Show($"{methodName}-3", result, compare);
 
       // Do not use incremented indent for "body".
@@ -406,15 +516,12 @@ namespace TestNetCommon5
       hb.End("body");
       hb.End("html");
       result = hb.ToString();
-      compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n</head>";
-      compare += "\r\n<body>";
-      compare += "\r\n  <div class=\"page\">";
-      compare += "\r\n  </div>";
-      compare += "\r\n</body>";
-      compare += "\r\n</html>";
+      hb2.Text("<body>");
+      hb2.Text("  <div class=\"page\">");
+      hb2.Text("  </div>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      compare = hb2.ToString();
       TestCommon.Show($"{methodName}-4", result, compare);
     }
 
@@ -437,11 +544,13 @@ namespace TestNetCommon5
       hb.End("body");
       hb.End("html");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<body>";
-      compare += "\r\n  <div>Some Text</div>";
-      compare += "\r\n</body>";
-      compare += "\r\n</html>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div>Some Text</div>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -464,16 +573,16 @@ namespace TestNetCommon5
       hb.End("body");
       hb.End("html");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<body>";
-      compare += "\r\n  <div>Some Text</div>";
-      compare += "\r\n</body>";
-      compare += "\r\n</html>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div>Some Text</div>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
-
-    // GetBeginSelector()
 
     #region Get Element Methods Test Methods
 
@@ -498,8 +607,10 @@ namespace TestNetCommon5
       text = hb.GetBegin("head");
       hb.Text(text, false);
       result = hb.ToString();
-      compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      compare = hb2.ToString();
       TestCommon.Show($"{methodName}-2", result, compare);
     }
 
@@ -508,8 +619,14 @@ namespace TestNetCommon5
     {
       var methodName = "GetBeginSelector()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+
+      // Test Method
+      var text = hb.GetBeginSelector(".className");
+
+      hb.Text(text, false);
+      var result = hb.ToString();
+      var compare = ".className {";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -533,11 +650,13 @@ namespace TestNetCommon5
       hb.End("body");
       hb.End("html");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<body>";
-      compare += "\r\n  <div>Some Text</div>";
-      compare += "\r\n</body>";
-      compare += "\r\n</html>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div>Some Text</div>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -561,11 +680,13 @@ namespace TestNetCommon5
       hb.End("body");
       hb.End("html");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<body>";
-      compare += "\r\n  <div>Some Text</div>";
-      compare += "\r\n</body>";
-      compare += "\r\n</html>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div>Some Text</div>");
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
@@ -593,13 +714,15 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
-      compare += "\r\n  <link rel=\"stylesheet\" type=\"text/css\"";
-      compare += " href=\"../../CSS/CodeDoc.css\" />";
-      compare += "\r\n</head>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta name=\"title\" content=\"The Title\" />");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      hb2.Text("  <link rel=\"stylesheet\" type=\"text/css\"");
+      hb2.AddText(" href=\"../../CSS/CodeDoc.css\" />");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -622,22 +745,21 @@ namespace TestNetCommon5
       attribs.Reset("charset", "utf-8");
       hb.Create("meta", "", attribs, isEmpty: true);
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta name=\"title\" content=\"The Title\" />");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}-1", result, compare);
 
       var content = Builder2.ViewportContent();
       hb.Meta("viewport", content);
       hb.End("head");
       result = hb.ToString();
-      compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
-      compare += $"\r\n  <meta name=\"viewport\" content=\"{content}\" />";
-      compare += "\r\n</head>";
+      hb2.Text($"  <meta name=\"viewport\" content=\"{content}\" />");
+      hb2.Text("</head>");
+      compare = hb2.ToString();
       TestCommon.Show($"{methodName}-2", result, compare);
     }
 
@@ -659,15 +781,17 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
-      compare += "\r\n  <meta name=\"description\" content=\"Description\" />";
-      compare += "\r\n  <meta name=\"keywords\" content=\"Keywords\" />";
-      compare += "\r\n  <meta name=\"author\" content=\"Author Name\" />";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      hb2.Text("  <meta name=\"description\" content=\"Description\" />");
+      hb2.Text("  <meta name=\"keywords\" content=\"Keywords\" />");
+      hb2.Text("  <meta name=\"author\" content=\"Author Name\" />");
       var content = Builder2.ViewportContent();
-      compare += $"\r\n  <meta name=\"viewport\" content=\"{content}\" />";
-      compare += "\r\n</head>";
+      hb2.Text($"  <meta name=\"viewport\" content=\"{content}\" />");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -689,10 +813,12 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <script src=\"../../Script/Script.js\"></script>";
-      compare += "\r\n</head>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <script src=\"../../Script/Script.js\"></script>");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -718,13 +844,15 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
-      compare += "\r\n  <link rel=\"stylesheet\" type=\"text/css\"";
-      compare += " href=\"../../CSS/CodeDoc.css\" />";
-      compare += "\r\n</head>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta name=\"title\" content=\"The Title\" />");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      hb2.Text("  <link rel=\"stylesheet\" type=\"text/css\"");
+      hb2.AddText(" href=\"../../CSS/CodeDoc.css\" />");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -748,10 +876,12 @@ namespace TestNetCommon5
       attribs.Reset("charset", "utf-8");
       hb.Create("meta", "", attribs, isEmpty: true);
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta name=\"title\" content=\"The Title\" />";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta name=\"title\" content=\"The Title\" />");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -774,15 +904,17 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <meta charset=\"utf-8\" />";
-      compare += "\r\n  <meta name=\"description\" content=\"Description\" />";
-      compare += "\r\n  <meta name=\"keywords\" content=\"Keywords\" />";
-      compare += "\r\n  <meta name=\"author\" content=\"Author Name\" />";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <meta charset=\"utf-8\" />");
+      hb2.Text("  <meta name=\"description\" content=\"Description\" />");
+      hb2.Text("  <meta name=\"keywords\" content=\"Keywords\" />");
+      hb2.Text("  <meta name=\"author\" content=\"Author Name\" />");
       var content = Builder2.ViewportContent();
-      compare += $"\r\n  <meta name=\"viewport\" content=\"{content}\" />";
-      compare += "\r\n</head>";
+      hb2.Text($"  <meta name=\"viewport\" content=\"{content}\" />");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -805,18 +937,15 @@ namespace TestNetCommon5
 
       hb.End("head");
       var result = hb.ToString();
-      var compare = "<html lang=\"en\">";
-      compare += "\r\n<head>";
-      compare += "\r\n  <script src=\"../../Script/Script.js\"></script>";
-      compare += "\r\n</head>";
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<head>");
+      hb2.Text("  <script src=\"../../Script/Script.js\"></script>");
+      hb2.Text("</head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
-
-    // HTMLBegin()
-    // GetHTMLBegin()
-    // GetHTMLEnd()
-    // Get HTMLHead()
 
     #region HTML Methods Test Methods
 
@@ -825,8 +954,26 @@ namespace TestNetCommon5
     {
       var methodName = "HTMLBegin()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+
+      string[] copyright =
+      [
+        "Copyright (c) Lester J. Clark and Contributors.",
+        "Licensed under the MIT License.",
+      ];
+
+      // Test Method
+      hb.HTMLBegin(copyright, "FileName.html");
+
+      var result = hb.ToString();
+      var hb2 = new Builder2();
+      hb2.Text("<!DOCTYPE html>");
+      hb2.Text("<!-- Copyright (c) Lester J. Clark and Contributors. -->");
+      hb2.Text("<!-- Licensed under the MIT License. -->");
+      hb2.Text("<!-- FileName.html -->");
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -835,8 +982,27 @@ namespace TestNetCommon5
     {
       var methodName = "GetHTMLBegin()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+
+      string[] copyright =
+      [
+        "Copyright (c) Lester J. Clark and Contributors.",
+        "Licensed under the MIT License.",
+      ];
+
+      // Test Method
+      var text = hb.GetHTMLBegin(copyright, "FileName.html");
+      hb.Text(text, false);
+
+      var result = hb.ToString();
+      var hb2 = new Builder2();
+      hb2.Text("<!DOCTYPE html>");
+      hb2.Text("<!-- Copyright (c) Lester J. Clark and Contributors. -->");
+      hb2.Text("<!-- Licensed under the MIT License. -->");
+      hb2.Text("<!-- FileName.html -->");
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("  <head>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -845,8 +1011,17 @@ namespace TestNetCommon5
     {
       var methodName = "GetHTMLEnd()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+
+      // Test Method
+      var text = hb.GetHTMLEnd();
+      hb.Text(text, false);
+
+      var result = hb.ToString();
+      var hb2 = new Builder2();
+      hb2.Text("</body>");
+      hb2.Text("</html>");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -855,16 +1030,23 @@ namespace TestNetCommon5
     {
       var methodName = "GetHTMLHead()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+
+      // Test Method
+      var text = hb.GetHTMLHead("Title", "Author", "Description");
+      hb.Text(text, false);
+
+      var result = hb.ToString();
+      var hb2 = new Builder2();
+      hb2.Text("<title>Title</title>");
+      hb2.Text("<meta charset=\"utf-8\" />");
+      hb2.Text("<meta name=\"description\" content=\"Description\" />");
+      hb2.Text("<meta name=\"author\" content=\"Author\" />");
+      hb2.Text("<meta name=\"viewport\" content=\"width=device-width initial-scale=1\" />");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
-
-    // Attribs()
-    // StartAttribs()
-    // StartXMLAttribs()
-    // TableAttribs()
 
     #region Get Attribs Methods Test Methods
 
@@ -873,8 +1055,22 @@ namespace TestNetCommon5
     {
       var methodName = "Attribs()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+      hb.AddIndent(-1);
+      hb.Begin("body");
+
+      // Test Method
+      attribs = Builder2.Attribs("className", "idName");
+
+      hb.Begin("div", attribs);
+      var result = hb.ToString();
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div id=\"idName\" class=\"className\">");
+      var compare = hb2.ToString();
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -883,8 +1079,11 @@ namespace TestNetCommon5
     {
       var methodName = "StartAttribs()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      // Test Method
+      var attribs = Builder2.StartAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "lang";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -893,8 +1092,11 @@ namespace TestNetCommon5
     {
       var methodName = "StartXMLAttribs()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      // Test Method
+      var attribs = Builder2.StartXMLAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "xmlns:xsd";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -903,8 +1105,11 @@ namespace TestNetCommon5
     {
       var methodName = "TableAttribs()";
 
-      var result = "";
-      var compare = "Not Implemented";
+      // Test Method
+      var attribs = Builder2.TableAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "border";
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
