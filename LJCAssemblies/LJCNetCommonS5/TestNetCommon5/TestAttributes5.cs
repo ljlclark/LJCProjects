@@ -39,6 +39,8 @@ namespace TestNetCommon5
     // Creates and adds an Attribute.
     private void Add()
     {
+      var methodName = "Add()";
+
       var attribs = new LJCAttributes();
       var name = "id";
       // Test Method
@@ -46,7 +48,7 @@ namespace TestNetCommon5
       var attrib = attribs[0];
       var result = attrib.Name;
       var compare = "id";
-      TestCommon.Write("Add()", result, compare);
+      TestCommon.Write($"{methodName}", result, compare);
     }
     #endregion
   }

@@ -21,7 +21,7 @@ namespace TestNetCommon5
     {
       TestCommon = new LJCTestCommon("TestDataColumn")
       {
-        ShowNotImplemented = false,
+        ShowNotImplemented = true,
       };
       Run();
     }

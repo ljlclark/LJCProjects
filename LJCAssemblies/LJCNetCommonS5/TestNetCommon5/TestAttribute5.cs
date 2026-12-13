@@ -39,14 +39,16 @@ namespace TestNetCommon5
     // Initializes an object instance.
     private void Constructor()
     {
+      var methodName = "Constructor()";
+
       var attrib = new LJCAttribute("Name", "Value");
       var result = attrib.Name;
       var compare = "Name";
-      TestCommon.Write("Constructor1", result, compare);
+      TestCommon.Write($"{methodName}-1", result, compare);
 
       result = attrib.Value;
       compare = "Value";
-      TestCommon.Write("Constructor2", result, compare);
+      TestCommon.Write($"{methodName}-2", result, compare);
     }
     #endregion
   }

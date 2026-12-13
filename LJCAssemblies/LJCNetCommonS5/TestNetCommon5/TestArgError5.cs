@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // TestArgError5.cs
 using LJCNetCommon5;
+using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 
 namespace TestNetCommon5
 {
@@ -87,23 +88,29 @@ namespace TestNetCommon5
 
       // Missing object argument.
       LJCDataColumn argObject = null;
+
       // Test Method
       argError.Add(argObject, nameof(argObject));
+
       var result = argError.ToString();
-      var compare = "ArgErrorProgram\r\n";
-      compare += "Add1()\r\n";
-      compare += "argObject is missing.\r\n";
-      TestCommon.Write("Add1()1", result, compare);
+      var hb = new Builder2();
+      hb.Text("ArgErrorProgram");
+      hb.Text("Add1()");
+      hb.Line("argObject is missing.");
+      var compare = hb.ToString();
+      TestCommon.Write("Add1()-1", result, compare);
 
       // Missing argObject and text arguments.
       var text = "  ";
       argError.Add(text, nameof(text));
       result = argError.ToString();
-      compare = "ArgErrorProgram\r\n";
-      compare += "Add1()\r\n";
-      compare += "argObject is missing.\r\n";
-      compare += "text is missing.\r\n";
-      TestCommon.Write("Add1()2", result, compare);
+      hb = new Builder2();
+      hb.Text("ArgErrorProgram");
+      hb.Text("Add1()");
+      hb.Text("argObject is missing.");
+      hb.Line("text is missing.");
+      compare = hb.ToString();
+      TestCommon.Write("Add1()-2", result, compare);
     }
 
     // Adds a message.
@@ -116,9 +123,11 @@ namespace TestNetCommon5
       // Test Method
       argError.Add(message);
       var result = argError.ToString();
-      var compare = "ArgErrorProgram\r\n";
-      compare += "Add2()\r\n";
-      compare += "valueArg is greater than 5.";
+      var hb = new Builder2();
+      hb.Text("ArgErrorProgram");
+      hb.Text("Add2()");
+      hb.Text("valueArg is greater than 5.");
+      var compare = hb.ToString();
       TestCommon.Write("Add1()", result, compare);
     }
     #endregion
