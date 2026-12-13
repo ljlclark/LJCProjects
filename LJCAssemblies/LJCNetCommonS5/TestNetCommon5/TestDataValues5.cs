@@ -47,18 +47,18 @@ namespace TestNetCommon5
       LJCSort();
 
       // Value Test Methods
-      LJCGetBoolean();
-      LJCGetByte();
-      LJCGetChar();
-      LJCGetDbDateTime();
-      LJCGetDecimal();
-      LJCGetDouble();
-      LJCGetInt16();
-      LJCGetInt32();
-      LJCGetInt64();
-      LJCGetSingle();
-      LJCGetString();
-      LJCGetValue();
+      LJCBoolean();
+      LJCByte();
+      LJCChar();
+      LJCDbDateTime();
+      LJCDecimal();
+      LJCDouble();
+      LJCInt16();
+      LJCInt32();
+      LJCInt64();
+      LJCFloat();
+      LJCString();
+      LJCValue();
       LJCSetValue();
     }
     #endregion
@@ -116,6 +116,8 @@ namespace TestNetCommon5
     // Checks if the collection has items.
     private static void HasItems()
     {
+      var methodName = "HasItems()";
+
       var dataValues = new LJCDataValues
       {
         { "ID", 1, LJC.TypeInt64 },
@@ -127,7 +129,7 @@ namespace TestNetCommon5
       // Check Result
       var result = value.ToString();
       var compare = "True";
-      TestCommon?.Show("HasItems()", result, compare);
+      TestCommon?.Show($"{methodName}", result, compare);
     }
 
     // Gets a collection of changed columns.
@@ -147,14 +149,14 @@ namespace TestNetCommon5
       var testDataColumns = dataValues.LJCChanged();
       var result = testDataColumns.Count.ToString();
       var compare = "0";
-      TestCommon?.Show($"{methodName}1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
 
       dataValues.LJCSetValue("Name", "Updated");
       testDataColumns = dataValues.LJCChanged();
       var dataColumn = testDataColumns[0];
       result = dataColumn.Value?.ToString();
       compare = "Updated";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
     }
 
     // Sets the IsChanged value to false for all elements in the collection.
@@ -174,14 +176,14 @@ namespace TestNetCommon5
       var testDataColumns = dataValues.LJCChanged();
       var result = testDataColumns.Count.ToString();
       var compare = "0";
-      TestCommon?.Show($"{methodName}1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
 
       dataValues.LJCSetValue("Name", "Updated");
       testDataColumns = dataValues.LJCChanged();
       var dataColumn = testDataColumns[0];
       result = dataColumn.Value?.ToString();
       compare = "Updated";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
 
       // Test Method
       dataValues.LJCClearChanged();
@@ -283,7 +285,7 @@ namespace TestNetCommon5
       // Check Result
       var result = dataColumn.DataTypeName;
       var compare = "Int64";
-      TestCommon?.Show($"{methodName}1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
 
       // Test Method
       dataValues.Add("Name");
@@ -291,7 +293,7 @@ namespace TestNetCommon5
       var value = dataValues[1];
       result = value.DataTypeName;
       compare = "string";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
     }
 
     // Gets the column that matches the key columns.
@@ -320,7 +322,7 @@ namespace TestNetCommon5
         result = $"{dataValue.PropertyName}";
       }
       var compare = "Name";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}", result, compare);
     }
 
     // Sorts on the current key columns.
@@ -350,9 +352,9 @@ namespace TestNetCommon5
     #region Value Test Methods
 
     // Gets the column object value as a bool.
-    private static void LJCGetBoolean()
+    private static void LJCBoolean()
     {
-      var methodName = "LJCGetBoolean()";
+      var methodName = "LJCBoolean()";
 
       var dataValues = new LJCDataValues
       {
@@ -371,9 +373,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a byte.
-    private static void LJCGetByte()
+    private static void LJCByte()
     {
-      var methodName = "LJCGetByte()";
+      string methodName = "LJCByte()";
 
       var test = "C";
       var testBytes = LJC.TextToBytes(test);
@@ -392,9 +394,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a char.
-    private static void LJCGetChar()
+    private static void LJCChar()
     {
-      var methodName = "LJCGetChar()";
+      var methodName = "LJCChar()";
 
       var test = 'C';
       var dataValues = new LJCDataValues()
@@ -411,9 +413,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a DateTime.
-    private static void LJCGetDbDateTime()
+    private static void LJCDbDateTime()
     {
-      var methodName = "LJCGetDbDateTime()";
+      var methodName = "LJCDbDateTime()";
 
       var test = new DateTime(2026, 1, 1);
       var dataValues = new LJCDataValues()
@@ -430,9 +432,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a decimal.
-    private static void LJCGetDecimal()
+    private static void LJCDecimal()
     {
-      var methodName = "LJCGetDecimal()";
+      var methodName = "LJCDecimal()";
 
       var test = 3.14m;
       var dataValues = new LJCDataValues()
@@ -449,9 +451,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a double.
-    private static void LJCGetDouble()
+    private static void LJCDouble()
     {
-      var methodName = "LJCGetDouble()";
+      var methodName = "LJCDouble()";
 
       var test = 3.14d;
       var dataValues = new LJCDataValues()
@@ -468,9 +470,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a short int.
-    private static void LJCGetInt16()
+    private static void LJCInt16()
     {
-      var methodName = "LJCGetInt16()";
+      var methodName = "LJCInt16()";
 
       var test = (short)3;
       var dataValues = new LJCDataValues()
@@ -487,9 +489,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as an int.
-    private static void LJCGetInt32()
+    private static void LJCInt32()
     {
-      var methodName = "LJCGetInt32()";
+      var methodName = "LJCInt32()";
 
       var test = 3;
       var dataValues = new LJCDataValues()
@@ -506,9 +508,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a long int.
-    private static void LJCGetInt64()
+    private static void LJCInt64()
     {
-      var methodName = "LJCGetInt64()";
+      var methodName = "LJCInt64()";
 
       var test = (long)3;
       var dataValues = new LJCDataValues()
@@ -525,9 +527,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as a single.
-    private static void LJCGetSingle()
+    private static void LJCFloat()
     {
-      var methodName = "LJCGetSingle()";
+      var methodName = "LJCFloat()";
 
       var test = 3.14f;
       var dataValues = new LJCDataValues()
@@ -544,9 +546,9 @@ namespace TestNetCommon5
     }
 
     // Gets the string value for the column with the specified name.
-    private static void LJCGetString()
+    private static void LJCString()
     {
-      var methodName = "LJCGetString()";
+      var methodName = "LJCString()";
 
       var test = "3.14";
       var dataValues = new LJCDataValues()
@@ -562,9 +564,9 @@ namespace TestNetCommon5
     }
 
     // Gets the column object value as an object.
-    private static void LJCGetValue()
+    private static void LJCValue()
     {
-      var methodName = "LJCGetValue()";
+      var methodName = "LJCValue()";
 
       var test = (object)3;
       var dataValues = new LJCDataValues()

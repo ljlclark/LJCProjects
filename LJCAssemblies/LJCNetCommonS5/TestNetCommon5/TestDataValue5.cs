@@ -10,9 +10,6 @@ namespace TestNetCommon5
   {
     #region Properties
 
-    // Indicates if "Not Implemented" methods should display a message.
-    private static bool ShowNotImplemented { get; set; }
-
     // Gets or sets the TestCommon object.
     private static LJCTestCommon? TestCommon { get; set; }
     #endregion
@@ -109,26 +106,26 @@ namespace TestNetCommon5
       // Test Method
       var result = dataColumn.FormatValue();
       var compare = "'3'";
-      TestCommon?.Show($"{methodName}1", result!, compare);
+      TestCommon?.Show($"{methodName}-1", result!, compare);
 
       dataColumn = new LJCDataValue("TestValue", "O'Brian");
       // Test Method
       result = dataColumn.FormatValue();
       compare = "'O''Brian'";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
 
       dataColumn = new LJCDataValue("TestValue", "true", LJC.TypeBoolean);
       // Test Method
       result = dataColumn.FormatValue();
       compare = "1";
-      TestCommon?.Show($"{methodName}3", result, compare);
+      TestCommon?.Show($"{methodName}-3", result, compare);
 
       var dateTime = new DateTime(2026, 1, 1);
       var dateTimeString = dateTime.ToString();
       dataColumn = new LJCDataValue("TestValue", dateTimeString, LJC.TypeDateTime);
       result = dataColumn.FormatValue();
       compare = "'2026/01/01 00:00:00'";
-      TestCommon?.Show($"{methodName}4", result, compare);
+      TestCommon?.Show($"{methodName}-4", result, compare);
     }
 
     // Returns the object string identifier.
@@ -140,7 +137,7 @@ namespace TestNetCommon5
       // Test Method
       var result = dataValue.ToString();
       var compare = "TestValue:3";
-      TestCommon?.Show($"{methodName}1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
 
       var dateTime = new DateTime(2026, 1, 1);
       var dateTimeString = dateTime.ToString();
@@ -148,12 +145,14 @@ namespace TestNetCommon5
       // Test Method
       result = dataValue.ToString();
       compare = "TestValue:1/1/2026 12:00:00 AM";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
     }
 
     // Creates a combined LJCDataColumn from an LJCDataValue and LJCDataColumn.
     private static void CreateColumn()
     {
+      var methodName = "CreateColumn()";
+
       var dataValue = new LJCDataValue("TestValue", 3);
       var dataColumn = new LJCDataColumn("TestValue");
       // Test Method
@@ -161,7 +160,7 @@ namespace TestNetCommon5
       var value = newDataColumn?.Value;
       var result = value?.ToString();
       var compare = "3";
-      TestCommon?.Show("CreateColumn()1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
 
       dataColumn = new LJCDataColumn("Test");
       // Test Method
@@ -169,7 +168,7 @@ namespace TestNetCommon5
       value = newDataColumn?.Value;
       result = value?.ToString();
       compare = "3";
-      TestCommon?.Show("CreateColumn()2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
     }
     #endregion
 
@@ -185,36 +184,36 @@ namespace TestNetCommon5
       var value = dataValue.Value;
       var result = value?.ToString();
       var compare = "3";
-      TestCommon?.Show($"{methodName}1", result, compare);
+      TestCommon?.Show($"{methodName}-1", result, compare);
       // Test Value
       value = dataValue.IsChanged;
       result = value.ToString();
       compare = "True";
-      TestCommon?.Show($"{methodName}2", result, compare);
+      TestCommon?.Show($"{methodName}-2", result, compare);
 
       // Test Value
       dataValue.Value = 3;
       value = dataValue.Value;
       result = value.ToString();
       compare = "3";
-      TestCommon?.Show($"{methodName}3", result, compare);
+      TestCommon?.Show($"{methodName}-3", result, compare);
       // Test Value
       value = dataValue.IsChanged;
       result = value.ToString();
       compare = "True";
-      TestCommon?.Show($"{methodName}4", result, compare);
+      TestCommon?.Show($"{methodName}-4", result, compare);
 
       // Test Value
       dataValue.Value = 4;
       value = dataValue.Value;
       result = value.ToString();
       compare = "4";
-      TestCommon?.Show($"{methodName}5", result, compare);
+      TestCommon?.Show($"{methodName}-5", result, compare);
       // Test Value
       value = dataValue.IsChanged;
       result = value.ToString();
       compare = "True";
-      TestCommon?.Show($"{methodName}6", result, compare);
+      TestCommon?.Show($"{methodName}-6", result, compare);
     }
     #endregion
   }
