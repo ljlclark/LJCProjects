@@ -22,7 +22,7 @@ namespace TestNetCommon5
     {
       TestCommon = new LJCTestCommon("TestHTMLBuilder")
       {
-        ShowNotImplemented = false,
+        ShowNotImplemented = true,
       };
       Run();
     }
@@ -30,6 +30,12 @@ namespace TestNetCommon5
     // Runs the test methods.
     private void Run()
     {
+      // Static Methods Test Methods
+      Attribs();
+      StartAttribs();
+      StartXMLAttribs();
+      TableAttribs();
+
       // Data Class Test Methods
       ToStringMethod();
 
@@ -81,12 +87,72 @@ namespace TestNetCommon5
       GetHTMLBegin();
       GetHTMLEnd();
       GetHTMLHead();
+    }
+    #endregion
 
-      // Get Attribs Methods Test Methods
-      Attribs();
-      StartAttribs();
-      StartXMLAttribs();
-      TableAttribs();
+    #region Static Methods Test Methods
+
+    // Gets common element attributes.
+    private void Attribs()
+    {
+      var methodName = "Attribs()";
+
+      var hb = new Builder2(0);
+      var attribs = Builder2.StartAttribs();
+      hb.Begin("html", attribs);
+      hb.AddIndent(-1);
+      hb.Begin("body");
+
+      // Test Method
+      attribs = Builder2.Attribs("className", "idName");
+
+      hb.Begin("div", attribs);
+      var result = hb.ToString();
+      var hb2 = new Builder2(0);
+      hb2.Text("<html lang=\"en\">");
+      hb2.Text("<body>");
+      hb2.Text("  <div id=\"idName\" class=\"className\">");
+      var compare = hb2.ToString();
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
+    // Creates the HTML element attributes.
+    private void StartAttribs()
+    {
+      var methodName = "StartAttribs()";
+
+      // Test Method
+      var attribs = Builder2.StartAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "lang";
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
+    // Creates the XML start attributes.
+    private void StartXMLAttribs()
+    {
+      var methodName = "StartXMLAttribs()";
+
+      // Test Method
+      var attribs = Builder2.StartXMLAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "xmlns:xsd";
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
+    // Gets common table attributes.
+    private void TableAttribs()
+    {
+      var methodName = "TableAttribs()";
+
+      // Test Method
+      var attribs = Builder2.TableAttribs();
+
+      var result = attribs[0].Name;
+      var compare = "border";
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -1090,72 +1156,6 @@ namespace TestNetCommon5
       hb2.Text("<meta name=\"author\" content=\"Author\" />");
       hb2.Text("<meta name=\"viewport\" content=\"width=device-width initial-scale=1\" />");
       var compare = hb2.ToString();
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-    #endregion
-
-    #region Get Attribs Methods Test Methods
-
-    // Gets common element attributes.
-    private void Attribs()
-    {
-      var methodName = "Attribs()";
-
-      var hb = new Builder2(0);
-      var attribs = Builder2.StartAttribs();
-      hb.Begin("html", attribs);
-      hb.AddIndent(-1);
-      hb.Begin("body");
-
-      // Test Method
-      attribs = Builder2.Attribs("className", "idName");
-
-      hb.Begin("div", attribs);
-      var result = hb.ToString();
-      var hb2 = new Builder2(0);
-      hb2.Text("<html lang=\"en\">");
-      hb2.Text("<body>");
-      hb2.Text("  <div id=\"idName\" class=\"className\">");
-      var compare = hb2.ToString();
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-
-    // Creates the HTML element attributes.
-    private void StartAttribs()
-    {
-      var methodName = "StartAttribs()";
-
-      // Test Method
-      var attribs = Builder2.StartAttribs();
-
-      var result = attribs[0].Name;
-      var compare = "lang";
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-
-    // Creates the XML start attributes.
-    private void StartXMLAttribs()
-    {
-      var methodName = "StartXMLAttribs()";
-
-      // Test Method
-      var attribs = Builder2.StartXMLAttribs();
-
-      var result = attribs[0].Name;
-      var compare = "xmlns:xsd";
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-
-    // Gets common table attributes.
-    private void TableAttribs()
-    {
-      var methodName = "TableAttribs()";
-
-      // Test Method
-      var attribs = Builder2.TableAttribs();
-
-      var result = attribs[0].Name;
-      var compare = "border";
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion

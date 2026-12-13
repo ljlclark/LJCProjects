@@ -185,49 +185,6 @@
   </ToString>
   
   <!-- Methods -->
-  <ApplyChildIndent>
-    <summary>
-      Applies the new (child) indents.
-    </summary>
-    <param name="createText">The previously created text.</param>
-    <param name="childIndentCount">The new child indent count.</param>
-    <remarks>
-      Adds an indent for following child elements.&lt;br /&gt;
-      The indent will only be added if the createText length > 0 and the
-      textState.ChildIndentCount > 0.
-    </remarks>
-    <example>
-      <code xml:space="preserve">
-        // Root Method Begin
-        var textState = new TextState();
-
-        var result = CustomBegin("body", textState);
-
-        // result:
-        // &amp;lt;body&amp;gt;
-
-        private static string CustomBegin(string name, TextState textState
-          , Attributes attribs = null, bool addIndent = true
-          , bool childIndent = true)
-        {
-          // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-          var hb = new HTMLBuilder(textState);
-
-          var createText = hb.GetBegin(name, textState, attribs, addIndent
-            , childIndent);
-          // Use NoIndent after a "GetText" method.
-          hb.Text(createText, NoIndent);
-          // Use AddChildIndent after beginning an element.
-          hb.AddChildIndent(createText, textState);
-          var result = hb.ToString();
-
-          // Append Method
-          //hb.UpdateState(textState);
-          return result;
-        }
-      </code>
-    </example>
-  </ApplyChildIndent>
   <AddIndent>
     <summary>
       Changes the IndentCount by the provided value.
@@ -273,6 +230,49 @@
       </code>
     </example>
   </AddIndent>
+  <ApplyChildIndent>
+    <summary>
+      Applies the new (child) indents.
+    </summary>
+    <param name="createText">The previously created text.</param>
+    <param name="childIndentCount">The new child indent count.</param>
+    <remarks>
+      Adds an indent for following child elements.&lt;br /&gt;
+      The indent will only be added if the createText length > 0 and the
+      textState.ChildIndentCount > 0.
+    </remarks>
+    <example>
+      <code xml:space="preserve">
+        // Root Method Begin
+        var textState = new TextState();
+
+        var result = CustomBegin("body", textState);
+
+        // result:
+        // &amp;lt;body&amp;gt;
+
+        private static string CustomBegin(string name, TextState textState
+          , Attributes attribs = null, bool addIndent = true
+          , bool childIndent = true)
+        {
+          // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
+          var hb = new HTMLBuilder(textState);
+
+          var createText = hb.GetBegin(name, textState, attribs, addIndent
+            , childIndent);
+          // Use NoIndent after a "GetText" method.
+          hb.Text(createText, NoIndent);
+          // Use AddChildIndent after beginning an element.
+          hb.AddChildIndent(createText, textState);
+          var result = hb.ToString();
+
+          // Append Method
+          //hb.UpdateState(textState);
+          return result;
+        }
+      </code>
+    </example>
+  </ApplyChildIndent>
   <EndsWithNewLine>
     <summary>
       Indicates if the builder text ends with a newline.
