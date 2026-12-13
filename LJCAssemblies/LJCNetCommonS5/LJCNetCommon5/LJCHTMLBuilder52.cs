@@ -953,7 +953,6 @@ namespace LJCNetCommon5
       }
       return retIndex;
     }
-    private const int NoWrap = -2;
 
     // Get next text up to LineLimit without leading space.
     private string WrapText(string text, int wrapIndex)
