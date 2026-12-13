@@ -55,9 +55,13 @@ namespace TestNetCommon5
       IsDbMinDate();
 
       // Console Test Methods
-      //ClearReadKey();
-      //ClearReadLine();
-      //KeyOption();
+      var flag = false;
+      if (flag)
+      {
+        ClearReadKey();
+        ClearReadLine();
+        KeyOption();
+      }
 
       // Object Value Test Methods
       GetBoolean();
@@ -125,7 +129,7 @@ namespace TestNetCommon5
       var result = LJC.DbDateTimeString(setup);
 
       var compare = "'2025/12/25 21:30:00'";
-      TestCommon?.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates the keys collection.
@@ -143,7 +147,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "SearchValue";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Get the minimum date value.
@@ -155,7 +159,7 @@ namespace TestNetCommon5
       var result = LJC.MinSqlDate();
 
       var compare = "1753/01/01 00:00:00";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a short from a text string.
@@ -172,7 +176,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "3";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets an int from a text string.
@@ -189,7 +193,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "3";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Format the date value for display.
@@ -202,7 +206,7 @@ namespace TestNetCommon5
       // Test Method
       var result = LJC.UIDateString(dateTime);
       var compare = "12/25/2025";
-      TestCommon?.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Format the date/time value for display.
@@ -215,7 +219,7 @@ namespace TestNetCommon5
       // Test Method
       var result = LJC.UIDateTimeString(dateTime);
       var compare = "12/25/2025 12:30:10";
-      TestCommon?.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Format the date/time to time for display.
@@ -228,7 +232,7 @@ namespace TestNetCommon5
       // Test Method
       var result = LJC.UITimeString(dateTime);
       var compare = "12:30 PM";
-      TestCommon?.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -244,29 +248,29 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       value = LJC.CheckArgument(3, "IntArg");
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
 
       value = LJC.CheckArgument(3.14, "FloatArg");
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}3", result, compare);
+      TestCommon.Show($"{methodName}-3", result, compare);
 
       List<string> list = [];
       value = LJC.CheckArgument(list, "ListArg");
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}4", result, compare);
+      TestCommon.Show($"{methodName}-4", result, compare);
 
       DataTable dataTable = new();
       value = LJC.CheckArgument(dataTable, "DataTableArg");
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}5", result, compare);
+      TestCommon.Show($"{methodName}-5", result, compare);
     }
 
     // Compare null values.
@@ -279,17 +283,17 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "-1";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       value = LJC.CompareNull(null, null);
       result = value.ToString();
       compare = "0";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
 
       value = LJC.CompareNull("", null);
       result = value.ToString();
       compare = "1";
-      TestCommon.Write($"{methodName}3", result, compare);
+      TestCommon.Show($"{methodName}-3", result, compare);
     }
 
     // Checks a DataColumnCollection for items.
@@ -304,13 +308,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       dataTable.Columns.Add("Name", typeof(string));
       value = LJC.HasTableColumns(dataTable.Columns);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks a table for data columns.
@@ -325,13 +329,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       dataTable.Columns.Add("Name", typeof(string));
       value = LJC.HasTableColumns(dataTable);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks a data table for rows.
@@ -347,13 +351,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       dataTable.Rows.Add(["NameValue"]);
       value = LJC.HasTableData(dataTable);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks an array for elements.
@@ -368,13 +372,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       array = ["Value1", "Value1"];
       value = LJC.HasArrayElements(array);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks an IList collection for items.
@@ -389,13 +393,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       list.Add("Value");
       value = LJC.HasListItems(list);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks a DataSet for tables.
@@ -410,13 +414,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       dataSet.Tables.Add(new DataTable("Name"));
       value = LJC.HasTables(dataSet);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks if a text value exists.
@@ -431,13 +435,13 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "False";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       text = "Text";
       value = LJC.HasText(text);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Checks if two values are equal.
@@ -453,25 +457,25 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       compareTo = "X";
       value = LJC.IsEqual(compareValue, compareTo);
       result = value.ToString();
       compare = "False";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
 
       compareValue = "x";
       value = LJC.IsEqual(compareValue, compareTo);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}3", result, compare);
+      TestCommon.Show($"{methodName}-3", result, compare);
 
       compareValue = "x";
       value = LJC.IsEqual(compareValue, compareTo, true);
       result = value.ToString();
       compare = "False";
-      TestCommon.Write($"{methodName}4", result, compare);
+      TestCommon.Show($"{methodName}-4", result, compare);
     }
 
     // Checks if two values are equal.
@@ -486,19 +490,19 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       dateTime = new DateTime(1753, 1, 1);
       value = LJC.IsDbMinDate(dateTime);
       result = value.ToString();
       compare = "True";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
 
       dateTime = new DateTime(1753, 1, 2);
       value = LJC.IsDbMinDate(dateTime);
       result = value.ToString();
       compare = "False";
-      TestCommon.Write($"{methodName}3", result, compare);
+      TestCommon.Show($"{methodName}-3", result, compare);
     }
     #endregion
 
@@ -590,12 +594,14 @@ namespace TestNetCommon5
       bool value = LJC.GetBoolean(obj);
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a byte value from an object.
     private void GetByte()
     {
+      var methodName = "GetByte()";
+
       // Simulates an Object value like that received from a DataTable.
       byte setup = Convert.ToByte('A');
       object obj = setup;
@@ -605,7 +611,7 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "65";
-      TestCommon.Write("GetByte()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets an array of bytes from an object.
@@ -625,12 +631,14 @@ namespace TestNetCommon5
       var resultValue = value[0];
       var result = resultValue.ToString();
       var compare = "65";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a char value from an object.
     private void GetChar()
     {
+      var methodName = "GetChar()";
+
       // Simulates an Object value like that received from a DataTable.
       char setup = Convert.ToChar('A');
       object obj = setup;
@@ -640,7 +648,7 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "A";
-      TestCommon.Write("GetChar()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a character array from an object.
@@ -658,12 +666,14 @@ namespace TestNetCommon5
       var resultValue = value[0];
       var result = resultValue.ToString();
       var compare = "A";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a DateTime value from an object.
     private void GetDateTime()
     {
+      var methodName = "GetDateTime()";
+
       // Simulates an Object value like that received from a DataTable.
       string setup = "2026/06/15 12:30:00 PM";
       object obj = setup;
@@ -676,13 +686,15 @@ namespace TestNetCommon5
         var result = $"{value:yyyy/MM/dd HH:mm:ss tt}";
         //result = value.ToString("yyyy/MM/dd HH:mm:ss tt");
         var compare = "2026/06/15 12:30:00 PM";
-        TestCommon.Write("GetDateTime()", result, compare);
+        TestCommon.Show($"{methodName}", result, compare);
       }
     }
 
     // Gets a decimal value from an object.
     private void GetDecimal()
     {
+      var methodName = "GetDecimal()";
+
       // Simulates an Object value like that received from a DataTable.
       decimal setup = 3.14m;
       object obj = setup;
@@ -691,12 +703,14 @@ namespace TestNetCommon5
       decimal value = LJC.GetDecimal(obj);
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetDecimal()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a double value from an object.
     private void GetDouble()
     {
+      var methodName = "GetDouble()";
+
       // Simulates an Object value like that received from a DataTable.
       double setup = 3.14d;
       object obj = setup;
@@ -705,12 +719,14 @@ namespace TestNetCommon5
       double value = LJC.GetDouble(obj);
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetDouble()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a float (single) value from an object.
     private void GetFloat()
     {
+      var methodName = "GetFloat()";
+
       // Simulates an Object value like that received from a DataTable.
       float setup = 3.14f;
       object obj = setup;
@@ -719,7 +735,7 @@ namespace TestNetCommon5
       float value = LJC.GetFloat(obj);
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetDouble()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a GUID value from an object.
@@ -735,12 +751,14 @@ namespace TestNetCommon5
       var value = LJC.GetGuid(obj);
       var result = value.ToString();
       var compare = result;
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a short value from an object.
     private void GetInt16()
     {
+      var methodName = "GetInt16()";
+
       // Simulates an Object value like that received from a DataTable.
       short setup = 3;
       object obj = setup;
@@ -749,12 +767,14 @@ namespace TestNetCommon5
       short value = LJC.GetInt16(obj);
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt16()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets an int value from an object.
     private void GetInt32()
     {
+      var methodName = "GetInt32()";
+
       // Simulates an Object value like that received from a DataTable.
       int setup = 3;
       object obj = setup;
@@ -763,12 +783,14 @@ namespace TestNetCommon5
       int value = LJC.GetInt32(obj);
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt32()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a long value from an object.
     private void GetInt64()
     {
+      var methodName = "GetInt64()";
+
       // Simulates an Object value like that received from a DataTable.
       long setup = 3;
       object obj = setup;
@@ -777,12 +799,14 @@ namespace TestNetCommon5
       long value = LJC.GetInt64(obj);
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt64()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a trimmed string value from an object.
     private void GetString()
     {
+      var methodName = "GetString()";
+
       // Simulates an Object value like that received from a DataTable.
       string setup = "3";
       object obj = setup;
@@ -791,7 +815,7 @@ namespace TestNetCommon5
       string? value = LJC.GetString(obj);
       var result = value;
       var compare = "3";
-      TestCommon.Write("GetString", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets an instantiated object value.
@@ -806,7 +830,7 @@ namespace TestNetCommon5
 
       var result = LJC.GetString(value);
       var compare = "A";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -825,7 +849,7 @@ namespace TestNetCommon5
       var result = LJC.GetDbDateString(obj);
 
       var compare = "'2026/10/01 00:00:00'";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a DateTime value from an object.
@@ -841,14 +865,14 @@ namespace TestNetCommon5
 
       var result = LJC.GetDbDateString(value);
       var compare = "'2026/10/01 00:00:00'";
-      TestCommon.Write($"{methodName}1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       setup = "2026/10/1 00:00:00";
       obj = setup;
       value = LJC.GetDbDateTime(obj);
       result = LJC.GetDbDateString(value);
       compare = "'2026/10/01 00:00:00'";
-      TestCommon.Write($"{methodName}2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
     #endregion
 
@@ -868,7 +892,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Retrieves the Config Color value.
@@ -885,7 +909,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Retrieves the Config string value.
@@ -902,7 +926,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Accept or Select the DataConfig.
@@ -919,7 +943,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -928,6 +952,8 @@ namespace TestNetCommon5
     // Deserialize an XML message file to an object.
     private void XmlDeserialize()
     {
+      var methodName = "XmlDeserialize()";
+
       // Setup
       var person = new Person()
       {
@@ -944,20 +970,22 @@ namespace TestNetCommon5
       newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
       if (null == newPerson)
       {
-        Console.WriteLine("XmlDeserialize()1 newPerson is null.");
+        Console.WriteLine($"{methodName}-1 newPerson is null.");
       }
       else
       {
         var result = $"{newPerson.Id}, {newPerson.Name}" +
             $", {newPerson.PrincipleFlag}";
         var compare = "1, Text, True";
-        TestCommon.Write("XmlDeserialize()2", result, compare);
+        TestCommon.Show($"{methodName}-2", result, compare);
       }
     }
 
     // Deserialize an XML message string to an object.
     private void XmlDeserializeMessage()
     {
+      var methodName = "XmlDeserializeMessage()";
+
       // Setup
       var person = new Person()
       {
@@ -976,20 +1004,22 @@ namespace TestNetCommon5
       newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
       if (null == newPerson)
       {
-        Console.WriteLine("XmlDeserializeMessage()1 newPerson is null.");
+        Console.WriteLine($"{methodName}-1 newPerson is null.");
       }
       else
       {
         var result = $"{newPerson.Id}, {newPerson.Name}" +
         $", {newPerson.PrincipleFlag}";
         var compare = "2, Text, True";
-        TestCommon.Write("XmlDeserializeMessage()2", result, compare);
+        TestCommon.Show($"{methodName}-2", result, compare);
       }
     }
 
     // Serialize an object to an XML message file.
     private void XmlSerialize()
     {
+      var methodName = "XmlSerialize()";
+
       // Setup
       var person = new Person()
       {
@@ -1007,20 +1037,22 @@ namespace TestNetCommon5
       newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
       if (null == newPerson)
       {
-        Console.WriteLine("XmlSerialize()1 newPerson is null.");
+        Console.WriteLine($"{methodName}-1 newPerson is null.");
       }
       else
       {
         var result = $"{newPerson.Id}, {newPerson.Name}" +
           $", {newPerson.PrincipleFlag}";
         var compare = "2, Text, True";
-        TestCommon.Write("XmlSerialize()2", result, compare);
+        TestCommon.Show($"{methodName}-2", result, compare);
       }
     }
 
     // Serialize an object to an XML message string.
     private void XmlSerializeToString()
     {
+      var methodName = "XmlSerializeToString()";
+
       // Serialize an object to an XML message string.
       var person = new Person()
       {
@@ -1039,14 +1071,14 @@ namespace TestNetCommon5
       newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
       if (null == newPerson)
       {
-        Console.WriteLine("XmlSerializeToString()1 newPerson is null.");
+        Console.WriteLine($"{methodName}-1 newPerson is null.");
       }
       else
       {
         var result = $"{newPerson.Id}, {newPerson.Name}" +
           $", {newPerson.PrincipleFlag}";
         var compare = "2, Text, True";
-        TestCommon.Write("XmlSerializeToString()2", result, compare);
+        TestCommon.Show($"{methodName}-2", result, compare);
       }
     }
     #endregion
@@ -1056,30 +1088,36 @@ namespace TestNetCommon5
     // Decodes a Base64 byte array to a Text value.
     private void Base64BytesToText()
     {
+      var methodName = "Base64BytesToText()";
+
       // Setup
       byte[] base64Bytes = [86, 71, 86, 52, 100, 65, 61, 61];
 
       // Create Text from Base64 byte array.
       var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
-      TestCommon.Write("Base64BytesToText()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Encodes a Text value to a Base64 byte array.
     private void TextToBase64Bytes()
     {
+      var methodName = "TextToBase64Bytes()";
+
       // Create Base64 byte array from text.
       byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
       // Check the text.
       var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
-      TestCommon.Write("TextToBase64Bytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Decodes a Base64 byte array to a Text byte array.
     private void Base64BytesToTextBytes()
     {
+      var methodName = "Base64BytesToTextBytes()";
+
       // Setup
       byte[] base64Bytes = [86, 71, 86, 52, 100, 65, 61, 61];
 
@@ -1089,12 +1127,14 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.BytesToText(textBytes);
       var compare = "Text";
-      TestCommon.Write("Base64BytesToTextBytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Encodes a Text byte array to a Base64 byte array.
     private void TextBytesToBase64Bytes()
     {
+      var methodName = "TextBytesToBase64Bytes()";
+
       // Setup
       byte[] textBytes = [84, 101, 120, 116];
 
@@ -1104,24 +1144,28 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
-      TestCommon.Write("TextBytesToBase64Bytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Decodes a Base64 value to a Text value.
     private void Base64ToText()
     {
+      var methodName = "Base64ToText()";
+
       // Setup
       var base64 = "VGV4dA==";
 
       // Decodes a Base64 string to Text.
       var result = LJC.Base64ToText(base64);
       var compare = "Text";
-      TestCommon.Write("Base64BytesToText()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Encodes a Text value to a Base64 value.
     private void TextToBase64()
     {
+      var methodName = "TextToBase64()";
+
       string text = "Text";
 
       // Encodes text to a Base64 string.
@@ -1129,12 +1173,14 @@ namespace TestNetCommon5
 
       // Check the text.
       var compare = "VGV4dA==";
-      TestCommon.Write("TextToBase64()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Decodes a Base64 value to a Text byte array.
     public void Base64ToTextBytes()
     {
+      var methodName = "Base64ToTextBytes()";
+
       // Setup
       //string base64 = LJC.TextToBase64("Text");
       var base64 = "VGV4dA==";
@@ -1145,12 +1191,14 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.BytesToText(textBytes);
       var compare = "Text";
-      TestCommon.Write("Base64ToTextBytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Encodes a Text byte array to a Base64 value.
     public void TextBytesToBase64()
     {
+      var methodName = "TextBytesToBase64()";
+
       // Setup
       byte[] textBytes = [84, 101, 120, 116];
 
@@ -1164,24 +1212,28 @@ namespace TestNetCommon5
         result = LJC.Base64ToText(base64);
       }
       var compare = "Text";
-      TestCommon.Write("TextBytesToBase64()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates text from a byte array.
     private void BytesToText()
     {
+      var methodName = "BytesToText()";
+
       // Setup
       byte[] textBytes = [84, 101, 120, 116];
 
       // Creates text from a byte array.
       var result = LJC.BytesToText(textBytes);
       var compare = "Text";
-      TestCommon.Write("BytesToText()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates a byte array from text.
     private void TextToBytes()
     {
+      var methodName = "TextToBytes()";
+
       // Setup
       string text = "Text";
 
@@ -1191,12 +1243,14 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.BytesToText(bytes);
       var compare = "Text";
-      TestCommon.Write("TextToBytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Copies a memory stream to a byte array.
     private void MemStreamToBytes()
     {
+      var methodName = "MemStreamToBytes()";
+
       // Setup
       byte[] textBytes;
       using (Stream stream = LJC.StringToMemStream("Text"))
@@ -1208,12 +1262,14 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.BytesToText(textBytes);
       var compare = "Text";
-      TestCommon.Write("MemStreamToBytes()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Copies a byte array to a memory stream.
     private void BytesToMemStream()
     {
+      var methodName = "BytesToMemStream()";
+
       // Setup
       byte[] bytes = LJC.TextToBytes("Text");
 
@@ -1222,47 +1278,55 @@ namespace TestNetCommon5
       // Check the text.
       var result = LJC.MemStreamToString(stream);
       var compare = "Text";
-      TestCommon.Write("BytesToMemStream()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates a string from a memory stream.
     private void MemStreamToString()
     {
+      var methodName = "MemStreamToString()";
+
       // Setup
       var text = "Text";
       using Stream stream = LJC.StringToMemStream(text);
       // Creates a string from a memory stream.
       var result = LJC.MemStreamToString(stream);
       var compare = "Text";
-      TestCommon.Write("MemStreamToString()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates a memory stream from a string.
     private void StringToMemStream()
     {
+      var methodName = "StringToMemStream()";
+
       var text = "Text";
       using Stream stream = LJC.StringToMemStream(text);
       // Check the text.
       var result = LJC.MemStreamToString(stream);
       var compare = "Text";
-      TestCommon.Write("StringToMemStream()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Decodes an encoded XML string.
     private void XmlDecode()
     {
+      var methodName = "XmlDecode()";
+
       // Setup
       string encoded = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
 
       // Decodes an encoded XML string.
       var result = LJC.XmlDecode(encoded);
       var compare = "<text>Here & There</text>";
-      TestCommon.Write("XmlDecode()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Encodes a string with XML escape values.
     private void XmlEncode()
     {
+      var methodName = "XmlEncode()";
+
       // Setup
       string? encoded = LJC.XmlEncode("<text>Here & There</text>");
 
@@ -1271,7 +1335,7 @@ namespace TestNetCommon5
       {
         var result = LJC.XmlDecode(encoded);
         var compare = "<text>Here & There</text>";
-        TestCommon.Write("XmlEncode()", result, compare);
+        TestCommon.Show($"{methodName}", result, compare);
       }
     }
     #endregion

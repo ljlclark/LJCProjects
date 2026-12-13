@@ -67,6 +67,8 @@ namespace TestNetCommon5
     // Instantiates an instance of the class.
     private void Constructor()
     {
+      var methodName = "Constructor()";
+
       var test = new { Name = "Name", Value = "Value" };
       var reflect = new LJCReflect(test);
       var count = 0;
@@ -77,12 +79,14 @@ namespace TestNetCommon5
       }
       var result = count.ToString();
       var compare = "2";
-      TestCommon.Write("Constructor()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Sets the source object and type values.
     private void SetSource()
     {
+      var methodName = "SetSource()";
+
       var test1 = new { Name = "Name", Value = "Value" };
       var reflect = new LJCReflect(test1);
       var test2 = new { Name = "John", Value = "Doe" };
@@ -94,7 +98,7 @@ namespace TestNetCommon5
       }
       var result = value?.ToString();
       var compare = "John";
-      TestCommon.Write("SetSource()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -103,6 +107,8 @@ namespace TestNetCommon5
     // Gets the cached PropertyInfo value.
     private void GetPropertyInfo()
     {
+      var methodName = "GetPropertyInfo()";
+
       var test = new { Name = "Name", Value = "Value" };
       var reflect = new LJCReflect(test);
       PropertyInfo info = null;
@@ -113,12 +119,14 @@ namespace TestNetCommon5
       var value = info?.PropertyType;
       var result = value?.Name;
       var compare = "String";
-      TestCommon.Write("GetPropertyInfo()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the cached PropertyInfo value.
     private void GetPropertyNames()
     {
+      var methodName = "GetPropertyNames()";
+
       var test = new { Name = "Name", Value = "Value" };
       var reflect = new LJCReflect(test);
       var names = reflect.GetPropertyNames();
@@ -128,12 +136,14 @@ namespace TestNetCommon5
         result = string.Join(", ", names);
       }
       var compare = "Name, Value";
-      TestCommon.Write("GetPropertyNames()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Get the property type.
     private void GetPropertyType()
     {
+      var methodName = "GetPropertyType()";
+
       var item = LJC.TextToBytes("C");
       var test = new { Value = item[0] };
       var reflect = new LJCReflect(test);
@@ -144,12 +154,14 @@ namespace TestNetCommon5
       }
       var result = value?.Name;
       var compare = "Byte";
-      TestCommon.Write("GetPropertyType()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Checks if a property exists.
     private void HasProperty()
     {
+      var methodName = "HasProperty()";
+
       var person = new ReflectPerson()
       {
         FirstName = "First",
@@ -159,7 +171,7 @@ namespace TestNetCommon5
       var value = reflect.HasProperty("FirstName");
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write("HasProperty()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -168,17 +180,21 @@ namespace TestNetCommon5
     // Gets the property value as a boolean.
     private void GetBoolean()
     {
+      var methodName = "GetBoolean()";
+
       var test = new { Value = true };
       var reflect = new LJCReflect(test);
       var value = reflect.GetBoolean("Value");
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write("GetBoolean()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a byte.
     private void GetByte()
     {
+      var methodName = "GetByte()";
+
       var item = LJC.TextToBytes("C");
       var test = new { Value = item[0] };
       var reflect = new LJCReflect(test);
@@ -189,23 +205,27 @@ namespace TestNetCommon5
       }
       var result = value.ToString();
       var compare = "67";
-      TestCommon.Write("GetByte()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a char.
     private void GetChar()
     {
+      var methodName = "GetChar()";
+
       var test = new { Value = 'C' };
       var reflect = new LJCReflect(test);
       var value = reflect.GetChar("Value");
       var result = value.ToString();
       var compare = "C";
-      TestCommon.Write("GetChar()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a DateTime value.
     private void GetDateTime()
     {
+      var methodName = "GetDateTime()";
+
       var dateValue = new TestDate
       {
         Holiday = new DateTime(2026, 12, 25)
@@ -214,12 +234,14 @@ namespace TestNetCommon5
       var value = reflect.GetDateTime("Holiday");
       var result = value.ToShortDateString();
       var compare = "12/25/2026";
-      TestCommon.Write("GetDateTime()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a DB date/time string.
     private void GetDbDateString()
     {
+      var methodName = "GetDbDateString()";
+
       var dateValue = new TestDate
       {
         Holiday = new DateTime(2026, 12, 25)
@@ -227,79 +249,93 @@ namespace TestNetCommon5
       var reflect = new LJCReflect(dateValue);
       var result = reflect.GetDbDateString("Holiday");
       var compare = "'2026/12/25 00:00:00'";
-      TestCommon.Write("GetDbDateString()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a decimal.
     private void GetDecimal()
     {
+      var methodName = "GetDecimal()";
+
       var test = new { Value = 3.14 };
       var reflect = new LJCReflect(test);
       var value = reflect.GetDouble("Value");
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetDecimal()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a double.
     private void GetDouble()
     {
+      var methodName = "GetDouble()";
+
       var test = new { Value = 3.14 };
       var reflect = new LJCReflect(test);
       var value = reflect.GetDouble("Value");
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetDouble()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a short.
     private void GetInt16()
     {
+      var methodName = "GetInt16()";
+
       var test = new { Value = (short)3 };
       var reflect = new LJCReflect(test);
       var value = reflect.GetInt16("Value");
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt16()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as an integer.
     private void GetInt32()
     {
+      var methodName = "GetInt32()";
+
       var test = new { Value = 3 };
       var reflect = new LJCReflect(test);
       var value = reflect.GetInt32("Value");
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt32()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a long.
     private void GetInt64()
     {
+      var methodName = "GetInt64()";
+
       var test = new { Value = (long)3 };
       var reflect = new LJCReflect(test);
       var value = reflect.GetInt64("Value");
       var result = value.ToString();
       var compare = "3";
-      TestCommon.Write("GetInt64()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a float.
     private void GetSingle()
     {
+      var methodName = "GetSingle()";
+
       // Must use "f" for float (single) or it defaults to double.
       var test = new { Value = 3.14f };
       var reflect = new LJCReflect(test);
       var value = reflect.GetFloat("Value");
       var result = value.ToString();
       var compare = "3.14";
-      TestCommon.Write("GetSingle()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as a string.
     private void GetString()
     {
+      var methodName = "GetString()";
+
       var persons = new Persons
       {
         { "FirstOne", "LastOne" },
@@ -320,12 +356,14 @@ namespace TestNetCommon5
 
       // Use only the last result.
       var compare = "LastTwo";
-      TestCommon.Write("GetString()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as an object using a delegate.
     private void GetValue()
     {
+      var methodName = "GetValue()";
+
       var persons = new Persons
       {
         { "FirstOne", "LastOne" },
@@ -348,12 +386,14 @@ namespace TestNetCommon5
 
       // Use only the last result.
       var compare = "LastTwo";
-      TestCommon.Write("GetValue()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the property value as an object using reflection.
     private void GetValueReflect()
     {
+      var methodName = "GetValueReflect()";
+
       var persons = new Persons
       {
         { "FirstOne", "LastOne" },
@@ -376,7 +416,7 @@ namespace TestNetCommon5
 
       // Use only the last result.
       var compare = "LastTwo";
-      TestCommon.Write("GetValueReflect()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -385,6 +425,8 @@ namespace TestNetCommon5
     // Sets the property value based on value type.
     private void SetPropertyValue()
     {
+      var methodName = "SetPropertyValue()";
+
       var persons = new Persons
       {
         { "FirstOne", "LastOne" },
@@ -397,12 +439,14 @@ namespace TestNetCommon5
       reflect.SetPropertyValue("FirstName", "FirstChanged");
       var result = reflect.GetString("FirstName");
       var compare = "FirstChanged";
-      TestCommon.Write("SetPropertyValue()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Sets the property value.
     private void SetValue()
     {
+      var methodName = "SetValue()";
+
       var persons = new Persons
       {
         { "FirstOne", "LastOne" },
@@ -415,7 +459,7 @@ namespace TestNetCommon5
       reflect.SetValue("FirstName", "FirstChanged");
       var result = reflect.GetString("FirstName");
       var compare = "FirstChanged";
-      TestCommon.Write("SetValue()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

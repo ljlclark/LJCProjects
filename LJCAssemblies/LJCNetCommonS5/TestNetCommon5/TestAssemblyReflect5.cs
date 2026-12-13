@@ -99,7 +99,7 @@ namespace TestNetCommon5
         }
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets parm method type names with parm names.
@@ -135,7 +135,7 @@ namespace TestNetCommon5
         }
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -163,7 +163,7 @@ namespace TestNetCommon5
         result = "True";
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a parameterless method info object.
@@ -188,7 +188,7 @@ namespace TestNetCommon5
         result = "True";
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets a parameterized method info object.
@@ -220,7 +220,7 @@ namespace TestNetCommon5
         result = "True";
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets parm method infos with method name and parm count.
@@ -247,7 +247,7 @@ namespace TestNetCommon5
         result = "True";
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets parm method info with parm names.
@@ -279,7 +279,7 @@ namespace TestNetCommon5
         result = "True";
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -305,7 +305,7 @@ namespace TestNetCommon5
         result = tokens[0];
       }
       var compare = "LJCNetCommon5";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Set the ConstructorInfo reference.
@@ -327,7 +327,7 @@ namespace TestNetCommon5
       var cstrInfo = reflect.SetConstructorInfo("LJCDataColumns", null);
       var result = cstrInfo?.DeclaringType?.Name;
       var compare = "LJCDataColumns";
-      TestCommon.Write($"{methodName}-1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       // Test Method
       // Get constructor with "items" parameter.
@@ -339,7 +339,7 @@ namespace TestNetCommon5
       cstrInfo = reflect.SetConstructorInfo("LJCDataColumns", parms);
       result = cstrInfo?.DeclaringType?.Name;
       compare = "LJCDataColumns";
-      TestCommon.Write($"{methodName}-2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Set the FieldInfo reference.
@@ -356,7 +356,7 @@ namespace TestNetCommon5
       var typeReference = reflect.SetTypeReference(typeName);
 
       string result = null;
-      string compare = null;
+      string compare = "";
       var fieldInfos = typeReference?.GetFields();
       if (LJC.HasArrayElements(fieldInfos)
         && fieldInfos.Any(x => x.Name == "mTestField"))
@@ -370,7 +370,7 @@ namespace TestNetCommon5
           compare = "mTestField";
         }
       }
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the Indexer Property info.
@@ -393,7 +393,7 @@ namespace TestNetCommon5
         , indexerSignature);
       var result = propertyInfo?.Name;
       var compare = "Item";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Set the MethodInfo reference.
@@ -413,7 +413,7 @@ namespace TestNetCommon5
       var methodInfo = reflect.SetMethodInfo("HasItems");
       var result = methodInfo?.Name;
       var compare = "HasItems";
-      TestCommon.Write($"{methodName}-1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       // Test Method
       string[] parms =
@@ -423,7 +423,7 @@ namespace TestNetCommon5
       methodInfo = reflect.SetMethodInfo("LJCGetBoolean", parms);
       result = methodInfo?.Name;
       compare = "LJCGetBoolean";
-      TestCommon.Write($"{methodName}-2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
 
     // Set the PropertyInfo reference.
@@ -443,7 +443,7 @@ namespace TestNetCommon5
       var propertyInfo = reflect.SetPropertyInfo("LJCDefaultFileName");
       var result = propertyInfo?.Name;
       var compare = "LJCDefaultFileName";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Set the Type reference.
@@ -462,7 +462,7 @@ namespace TestNetCommon5
       var typeReference = reflect.SetTypeReference(typeName);
       var result = typeReference?.Name;
       var compare = "LJCDataColumns";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -490,7 +490,7 @@ namespace TestNetCommon5
       // Test Method
       var result = reflect.GetConstructorSyntax();
       var compare = "public LJCDataColumns(LJCDataColumns items)";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the Field syntax string.
@@ -510,7 +510,7 @@ namespace TestNetCommon5
       // Test Method
       var result = reflect.GetFieldSyntax();
       var compare = "public Int32 mTestField";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the Generic Type syntax.
@@ -528,7 +528,7 @@ namespace TestNetCommon5
 
       var result = "";
       var compare = "Not Implemented";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the Method syntax.
@@ -552,7 +552,7 @@ namespace TestNetCommon5
       // Test Method
       var result = reflect.GetMethodSyntax();
       var compare = "public Boolean LJCGetBoolean(String propertyName)";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the Property syntax.
@@ -572,7 +572,7 @@ namespace TestNetCommon5
       // Test Method
       var result = reflect.GetPropertySyntax();
       var compare = "public static String LJCDefaultFileName";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the Type syntax.
@@ -591,7 +591,7 @@ namespace TestNetCommon5
       // Test Method
       var result = reflect.GetTypeSyntax();
       var compare = "public class LJCDataColumns : List<LJCDataColumn>";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -612,7 +612,7 @@ namespace TestNetCommon5
 
       var result = "";
       var compare = "Not Implemented";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Indicates if the method is "override".
@@ -639,7 +639,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Indicates if the method is "public".
@@ -666,7 +666,7 @@ namespace TestNetCommon5
         result = value.ToString();
       }
       var compare = "True";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

@@ -41,6 +41,8 @@ namespace TestNetCommon5
     // Creates and adds a PropertyDelegate object to the collection.
     private void Add()
     {
+      var methodName = "Add()";
+
       // The collection of delegate objects.
       var delegates = new LJCPropertyDelegates();
 
@@ -63,13 +65,15 @@ namespace TestNetCommon5
         }
       }
       var compare = "StringValue";
-      TestCommon.Write("Add()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
     // Returns the PropertyDelegate object if found in the list.
     private void LJCSearchName()
     {
+      var methodName = "LJCSearchName()";
+
       // The collection of delegate objects.
       var delegates = new LJCPropertyDelegates();
 
@@ -92,12 +96,14 @@ namespace TestNetCommon5
         }
       }
       var compare = "StringValue";
-      TestCommon.Write("Add()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns the delegate for the named property.
     private void LJCCreateDelegate()
     {
+      var methodName = "LJCCreateDelegate()";
+
       var result = "";
       var testData = new TestData
       {
@@ -117,7 +123,7 @@ namespace TestNetCommon5
         }
       }
       var compare = "Test";
-      TestCommon.Write("LJCCreateDelegate", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
   }
 

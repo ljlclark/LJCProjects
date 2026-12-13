@@ -46,12 +46,14 @@ namespace TestNetCommon5
     // Initializes an object instance.
     private void ParmConstructor()
     {
+      var methodName = "ParmConstructor()";
+
       // Test Method
       var keyItem = new LJCKeyItem("ID", 1, "The primary key.");
 
       var result = keyItem.PropertyName;
       var compare = "ID";
-      TestCommon.Write("ParmConstructor()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -60,22 +62,27 @@ namespace TestNetCommon5
     // Creates and returns a clone of this object.
     private void Clone()
     {
+      var methodName = "Clone()";
+
       var keyItem = new LJCKeyItem("ID", 1, "The primary key.");
 
       // Test Method
 
-
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write("Clone()", result, compare);
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // The object string identifier.
     private void ToStringMethod()
     {
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write("ToStringMethod()", result, compare);
+      var methodName = "ToStringMethod()";
+
+      // Test Method
+
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -84,9 +91,11 @@ namespace TestNetCommon5
     // Provides the default Sort functionality.
     private void CompareTo()
     {
-      var result = "Not Implemented";
-      var compare = "";
-      TestCommon.Write("CompareTo()", result, compare);
+      var methodName = "CompareTo()";
+
+      var result = "";
+      var compare = "Not Implemented";
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

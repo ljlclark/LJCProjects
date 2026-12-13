@@ -21,7 +21,7 @@ namespace TestNetCommon5
     {
       TestCommon = new LJCTestCommon("TestPropertyDelegate")
       {
-        ShowNotImplemented = false,
+        ShowNotImplemented = true,
       };
       Run();
     }

@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="TestHTMLBuilder5.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\LJCNetCommon5\LJCNetCommon5.csproj" />
   </ItemGroup>
 

@@ -48,7 +48,7 @@ namespace TestNetCommon5
       var attrib = attribs[0];
       var result = attrib.Name;
       var compare = "id";
-      TestCommon.Write($"{methodName}", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

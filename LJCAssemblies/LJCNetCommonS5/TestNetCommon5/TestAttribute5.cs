@@ -44,11 +44,11 @@ namespace TestNetCommon5
       var attrib = new LJCAttribute("Name", "Value");
       var result = attrib.Name;
       var compare = "Name";
-      TestCommon.Write($"{methodName}-1", result, compare);
+      TestCommon.Show($"{methodName}-1", result, compare);
 
       result = attrib.Value;
       compare = "Value";
-      TestCommon.Write($"{methodName}-2", result, compare);
+      TestCommon.Show($"{methodName}-2", result, compare);
     }
     #endregion
   }

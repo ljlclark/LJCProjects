@@ -72,12 +72,12 @@ namespace TestNetCommon5
       LJCDbDateTime();
       LJCDecimal();
       LJCDouble();
+      LJCFloat();
       LJCInt16();
       LJCInt32();
       LJCInt64();
-      LJCValue();
-      LJCFloat();
       LJCString();
+      LJCValue();
       LJCSetValue();
     }
     #endregion
@@ -856,6 +856,25 @@ namespace TestNetCommon5
       TestCommon.Show($"{methodName}", result, compare);
     }
 
+    // Gets the column object value as a single.
+    private void LJCFloat()
+    {
+      var methodName = "LJCFloat()";
+
+      var test = 3.14f;
+      var dataColumns = new LJCDataColumns()
+      {
+        { "TestValue", test, "Single" },
+      };
+
+      // Test Method
+      var value = dataColumns.LJCFloat("TestValue");
+
+      var result = value.ToString();
+      var compare = "3.14";
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
     // Gets the column object value as a short int.
     private void LJCInt16()
     {
@@ -913,6 +932,24 @@ namespace TestNetCommon5
       TestCommon.Show($"{methodName}", result, compare);
     }
 
+    // Gets the string value for the column with the specified name.
+    private void LJCString()
+    {
+      var methodName = "LJCString()";
+
+      var test = "3.14";
+      var dataColumns = new LJCDataColumns()
+      {
+        { "TestValue", (object)test },
+      };
+
+      // Test Method
+      var result = dataColumns.LJCString("TestValue");
+
+      var compare = "3.14";
+      TestCommon.Show($"{methodName}", result, compare);
+    }
+
     // Gets the column object value as an object.
     private void LJCValue()
     {
@@ -931,43 +968,6 @@ namespace TestNetCommon5
 
       var result = value?.ToString();
       var compare = "3";
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-
-    // Gets the column object value as a single.
-    private void LJCFloat()
-    {
-      var methodName = "LJCFloat()";
-
-      var test = 3.14f;
-      var dataColumns = new LJCDataColumns()
-      {
-        { "TestValue", test, "Single" },
-      };
-
-      // Test Method
-      var value = dataColumns.LJCFloat("TestValue");
-
-      var result = value.ToString();
-      var compare = "3.14";
-      TestCommon.Show($"{methodName}", result, compare);
-    }
-
-    // Gets the string value for the column with the specified name.
-    private void LJCString()
-    {
-      var methodName = "LJCString()";
-
-      var test = "3.14";
-      var dataColumns = new LJCDataColumns()
-      {
-        { "TestValue", (object)test },
-      };
-
-      // Test Method
-      var result = dataColumns.LJCString("TestValue");
-
-      var compare = "3.14";
       TestCommon.Show($"{methodName}", result, compare);
     }
 

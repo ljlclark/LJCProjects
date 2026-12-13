@@ -53,10 +53,10 @@ namespace TestNetCommon5
       LJCDbDateTime();
       LJCDecimal();
       LJCDouble();
+      LJCFloat();
       LJCInt16();
       LJCInt32();
       LJCInt64();
-      LJCFloat();
       LJCString();
       LJCValue();
       LJCSetValue();
@@ -190,13 +190,13 @@ namespace TestNetCommon5
       testDataColumns = dataValues.LJCChanged();
       result = testDataColumns.Count.ToString();
       compare = "0";
-      TestCommon?.Show($"{methodName}3", result, compare);
+      TestCommon?.Show($"{methodName}-3", result, compare);
     }
 
     // Gets a list of property names from the unique keys.
     private static void LJCKeyPropertyNames()
     {
-      var methodName = "LJCPropertyNames()";
+      var methodName = "LJCKeyPropertyNames()";
 
       var dataValues = new LJCDataValues()
       {
@@ -469,6 +469,25 @@ namespace TestNetCommon5
       TestCommon?.Show($"{methodName}", result, compare);
     }
 
+    // Gets the column object value as a single.
+    private static void LJCFloat()
+    {
+      var methodName = "LJCFloat()";
+
+      var test = 3.14f;
+      var dataValues = new LJCDataValues()
+      {
+        { "TestValue", test, "Single" },
+      };
+
+      // Test Method
+      var value = dataValues.LJCFloat("TestValue");
+
+      var result = value.ToString();
+      var compare = "3.14";
+      TestCommon?.Show($"{methodName}", result, compare);
+    }
+
     // Gets the column object value as a short int.
     private static void LJCInt16()
     {
@@ -523,25 +542,6 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "3";
-      TestCommon?.Show($"{methodName}", result, compare);
-    }
-
-    // Gets the column object value as a single.
-    private static void LJCFloat()
-    {
-      var methodName = "LJCFloat()";
-
-      var test = 3.14f;
-      var dataValues = new LJCDataValues()
-      {
-        { "TestValue", test, "Single" },
-      };
-
-      // Test Method
-      var value = dataValues.LJCFloat("TestValue");
-
-      var result = value.ToString();
-      var compare = "3.14";
       TestCommon?.Show($"{methodName}", result, compare);
     }
 

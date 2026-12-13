@@ -64,6 +64,8 @@ namespace TestNetCommon5
     // Get custom collection from List<T>.
     private void GetCollection()
     {
+      var methodName = "GetCollection()";
+
       // Create KeyItems list.
       var items = new List<LJCKeyItem>();
       items!.Add(new LJCKeyItem("ID", 1, "Primary Key"));
@@ -80,12 +82,14 @@ namespace TestNetCommon5
       var dataColumn = new LJCDataColumn("ID", "1", "Int64");
       var result = keyItems?.GetDescription(dataColumn);
       var compare = "Primary Key";
-      TestCommon.Write("GetCollection()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Checks if the collection has items.
     private void HasItems1()
     {
+      var methodName = "HasItems1()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -97,7 +101,7 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write("HasItems1()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -106,6 +110,8 @@ namespace TestNetCommon5
     // Adds the specified object.
     private void Add1()
     {
+      var methodName = "Add1()";
+
       var keyItems = new LJCKeyItems();
       var keyItem = new LJCKeyItem()
       {
@@ -120,12 +126,14 @@ namespace TestNetCommon5
       var findItem = keyItems.LJCRetrieve("ID");
       var result = findItem?.Description;
       var compare = "Primary Key";
-      TestCommon.Write("Add1()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and adds the object from the provided values.
     private void Add2()
     {
+      var methodName = "Add2()";
+
       var keyItems = new LJCKeyItems();
 
       // Test Method
@@ -134,12 +142,14 @@ namespace TestNetCommon5
       var findItem = keyItems.LJCRetrieve("ID");
       var result = findItem?.Description;
       var compare = "Primary Key";
-      TestCommon.Write("Add2()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Appends the supplied objects to the collection.
     private void Append()
     {
+      var methodName = "Append()";
+
       var addKeyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -153,12 +163,14 @@ namespace TestNetCommon5
       var findItem = keyItems.LJCRetrieve("Name");
       var result = findItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("Append()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Creates and returns a clone of the object.
     private void Clone()
     {
+      var methodName = "Clone()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -171,12 +183,14 @@ namespace TestNetCommon5
       var findItem = cloneKeyItems.LJCRetrieve("Name");
       var result = findItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("Clone()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Checks if the collection has items.
     private void HasItems2()
     {
+      var methodName = "HasItems2()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -188,7 +202,7 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "True";
-      TestCommon.Write("HasItems2()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -197,6 +211,8 @@ namespace TestNetCommon5
     // Gets the Item Description with Value as index within PropertyName.
     private void GetDescription()
     {
+      var methodName = "GetDescription()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -208,12 +224,14 @@ namespace TestNetCommon5
       var result = keyItems.GetDescription(dataColumn);
 
       var compare = "Primary Key";
-      TestCommon.Write("GetDescription()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Get index from Value.
     private void GetIndex()
     {
+      var methodName = "GetIndex()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -226,12 +244,14 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "1";
-      TestCommon.Write("GetIndex()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the KeyItem with Value as index within PropertyName.
     private void GetItem()
     {
+      var methodName = "GetItem()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -244,12 +264,14 @@ namespace TestNetCommon5
 
       var result = keyItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("GetItem()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the Items with the PropertyName.
     private void GetItems()
     {
+      var methodName = "GetItems()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -263,7 +285,7 @@ namespace TestNetCommon5
       var value = findItems?[0];
       var result = value?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("GetItems()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -272,6 +294,8 @@ namespace TestNetCommon5
     // Retrieve the collection element.
     private void SearchPropertyName()
     {
+      var methodName = "SearchPropertyName()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 1, "Primary Key" },
@@ -284,12 +308,14 @@ namespace TestNetCommon5
       var keyItem = findItems?[0];
       var result = keyItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("SearchPropertyName()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Sort on Name.
     private void SortPropertyName()
     {
+      var methodName = "SortPropertyName()";
+
       var keyItems = new LJCKeyItems()
       {
         { "Name", 1, "Unique Key" },
@@ -302,7 +328,7 @@ namespace TestNetCommon5
       var keyItem = keyItems[1];
       var result = keyItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("SortPropertyName()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -311,6 +337,8 @@ namespace TestNetCommon5
     // Gets the Collection Enumerator.
     private void GetEnumerator()
     {
+      var methodName = "GetEnumerator()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 2, "Primary Key" },
@@ -325,7 +353,7 @@ namespace TestNetCommon5
       }
 
       var compare = "Unique Key";
-      TestCommon.Write("GetEnumerator()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
 
@@ -334,6 +362,8 @@ namespace TestNetCommon5
     // The Collection count.
     private void Count()
     {
+      var methodName = "Count()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 2, "Primary Key" },
@@ -345,12 +375,14 @@ namespace TestNetCommon5
 
       var result = value.ToString();
       var compare = "2";
-      TestCommon.Write("Count()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
 
     // Gets the item by index value.
     private void Indexer()
     {
+      var methodName = "Indexer()";
+
       var keyItems = new LJCKeyItems()
       {
         { "ID", 2, "Primary Key" },
@@ -362,7 +394,7 @@ namespace TestNetCommon5
 
       var result = keyItem?.Description;
       var compare = "Unique Key";
-      TestCommon.Write("Indexer()", result, compare);
+      TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion
   }

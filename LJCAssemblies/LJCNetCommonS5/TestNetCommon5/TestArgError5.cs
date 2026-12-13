@@ -53,7 +53,7 @@ namespace TestNetCommon5
       // Test Method
       var result = argError.ToString();
       var compare = "No Result";
-      TestCommon.Write("ToStringMethod()1", result, compare);
+      TestCommon.Show("ToStringMethod()1", result, compare);
 
       // Missing object argument.
       argError.Clear();
@@ -64,7 +64,7 @@ namespace TestNetCommon5
       compare = "ArgErrorProgram\r\n";
       compare += "ToStringMethod()\r\n";
       compare += "argObject is missing.\r\n";
-      TestCommon.Write("ToStringMethod()2", result, compare);
+      TestCommon.Show("ToStringMethod()2", result, compare);
 
       argError.Clear();
       var text = " ";
@@ -74,7 +74,7 @@ namespace TestNetCommon5
       compare = "ArgErrorProgram\r\n";
       compare += "ToStringMethod()\r\n";
       compare += "text is missing.\r\n";
-      TestCommon.Write("ToStringMethod()3", result, compare);
+      TestCommon.Show("ToStringMethod()3", result, compare);
     }
     #endregion
 
@@ -98,7 +98,7 @@ namespace TestNetCommon5
       hb.Text("Add1()");
       hb.Line("argObject is missing.");
       var compare = hb.ToString();
-      TestCommon.Write("Add1()-1", result, compare);
+      TestCommon.Show("Add1()-1", result, compare);
 
       // Missing argObject and text arguments.
       var text = "  ";
@@ -110,7 +110,7 @@ namespace TestNetCommon5
       hb.Text("argObject is missing.");
       hb.Line("text is missing.");
       compare = hb.ToString();
-      TestCommon.Write("Add1()-2", result, compare);
+      TestCommon.Show("Add1()-2", result, compare);
     }
 
     // Adds a message.
@@ -128,7 +128,7 @@ namespace TestNetCommon5
       hb.Text("Add2()");
       hb.Text("valueArg is greater than 5.");
       var compare = hb.ToString();
-      TestCommon.Write("Add1()", result, compare);
+      TestCommon.Show("Add1()", result, compare);
     }
     #endregion
   }
