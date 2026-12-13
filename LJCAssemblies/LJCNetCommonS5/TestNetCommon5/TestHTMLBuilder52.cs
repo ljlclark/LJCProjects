@@ -352,8 +352,6 @@ namespace TestNetCommon5
     }
     #endregion
 
-    // GetWrapped()
-
     #region Get Text Methods Test Methods
 
     // Gets the attributes text.
@@ -466,9 +464,57 @@ namespace TestNetCommon5
     {
       var methodName = "GetWrapped()";
 
-      var result = "";
-      var compare = "Not Implemented";
-      TestCommon.Show($"{methodName}", result, compare);
+      var hb = new Builder2();
+
+      var text = "Now is the time for all good men to come to the aid of their";
+      text += " country. Now is the time for all good men to come to the aid of";
+      text += " their country. Now is the time for all good men to come to the";
+      text += " aid of their country.";
+
+      // Test Method
+      var result = hb.GetWrapped(text);
+
+      var hb2 = new Builder2(0);
+      hb2.Text("Now is the time for all good men to come to the aid of their");
+      hb2.AddText(" country. Now is the");
+      hb2.Text("time for all good men to come to the aid of their country.");
+      hb2.AddText(" Now is the time for");
+      hb2.Text("all good men to come to the aid of their country.");
+      var compare = hb2.ToString();
+      TestCommon.Show($"{methodName}-1", result, compare);
+
+      hb = new Builder2();
+      hb.AddIndent(2);
+      result = hb.GetWrapped(text);
+      hb2 = new Builder2(0);
+      hb2.AddText("    Now is the time for all good men to come to the aid of");
+      hb2.AddLine(" their country. Now is");
+      hb2.AddText("    the time for all good men to come to the aid of their");
+      hb2.AddLine(" country. Now is the");
+      hb2.AddText("    time for all good men to come to the aid of their country.");
+      compare = hb2.ToString();
+      TestCommon.Show($"{methodName}-2", result, compare);
+
+      hb = new Builder2();
+      hb.Begin("body");
+      hb.Begin("p");
+      var value = hb.GetWrapped(text);
+      hb.Text(value, false);
+      hb.End("p");
+      hb.End("body");
+      result = hb.ToString();
+      hb2 = new Builder2(0);
+      hb2.AddLine("<body>");
+      hb2.AddLine("  <p>");
+      hb2.AddText("    Now is the time for all good men to come to the aid of");
+      hb2.AddLine(" their country. Now is");
+      hb2.AddText("    the time for all good men to come to the aid of their");
+      hb2.AddLine(" country. Now is the");
+      hb2.AddLine("    time for all good men to come to the aid of their country.");
+      hb2.AddLine("  </p>");
+      hb2.AddText("</body>");
+      compare = hb2.ToString();
+      TestCommon.Show($"{methodName}-3", result, compare);
     }
     #endregion
 

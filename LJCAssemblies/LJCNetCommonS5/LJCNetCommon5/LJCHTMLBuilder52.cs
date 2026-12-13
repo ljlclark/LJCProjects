@@ -431,9 +431,21 @@ namespace LJCNetCommon5
         var wrapIndex = WrapIndex(workText);
         if (wrapIndex > -1)
         {
-          // Adds leading space if line exists and wrapIndex > 0.
+          // *** Begin ***
+          if (0 == LineLength)
+          {
+            wrapIndex = 0;
+          }
+          // *** End ***
+          // Adds leading space if line exists and valid wrapIndex.
           var addText = GetAddText(retText, wrapIndex);
-          buildText += $"{addText}\r\n";
+          buildText += $"{addText}";
+          // *** Begin ***
+          if (LineLength > 0)
+          {
+            buildText += "\r\n";
+          }
+          // *** End ***
 
           // Next text up to LineLimit - prepend length without leading space.
           string wrapText = WrapText(workText, wrapIndex);
@@ -929,7 +941,6 @@ namespace LJCNetCommon5
           currentLength = LineLimit;
         }
         var wrapLength = LineLimit - currentLength;
-
         // *** Different than TextBuilder ***
         // Get wrap point in allowed length.
         // Wrap on a space.
@@ -942,6 +953,7 @@ namespace LJCNetCommon5
       }
       return retIndex;
     }
+    private const int NoWrap = -2;
 
     // Get next text up to LineLimit without leading space.
     private string WrapText(string text, int wrapIndex)
