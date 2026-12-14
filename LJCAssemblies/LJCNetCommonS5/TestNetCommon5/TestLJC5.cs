@@ -19,11 +19,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestLJC()
+    public TestLJC(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("TestLJC")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }
@@ -885,13 +885,13 @@ namespace TestNetCommon5
 
       // Test Method
 
-      var value = "Not Implemented";
+      var value = "";
       var result = "";
       if (value != null)
       {
         result = value.ToString();
       }
-      var compare = "";
+      var compare = "Not Implemented";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -902,13 +902,13 @@ namespace TestNetCommon5
 
       // Test Method
 
-      var value = "Not Implemented";
+      var value = "";
       var result = "";
       if (value != null)
       {
         result = value.ToString();
       }
-      var compare = "";
+      var compare = "Not Implemented";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -919,13 +919,13 @@ namespace TestNetCommon5
 
       // Test Method
 
-      var value = "Not Implemented";
+      var value = "";
       var result = "";
       if (value != null)
       {
         result = value.ToString();
       }
-      var compare = "";
+      var compare = "Not Implemented";
       TestCommon.Show($"{methodName}", result, compare);
     }
 
@@ -936,13 +936,13 @@ namespace TestNetCommon5
 
       // Test Method
 
-      var value = "Not Implemented";
+      var value = "";
       var result = "";
       if (value != null)
       {
         result = value.ToString();
       }
-      var compare = "";
+      var compare = "Not Implemented";
       TestCommon.Show($"{methodName}", result, compare);
     }
     #endregion

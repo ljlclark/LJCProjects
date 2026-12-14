@@ -18,11 +18,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestArgError()
+    public TestArgError(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("LJCArgError")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       }
       ;
       Run();

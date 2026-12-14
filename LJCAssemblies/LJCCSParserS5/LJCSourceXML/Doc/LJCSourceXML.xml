@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCSourceXML5.xml -->
+<members>
+  <!-- Class -->
+  <LJCSourceXML>
+    <summary>
+      Provides methods for create XML comments from C# source.
+    </summary>
+    <group name="constructor">Constructor Methods</group>
+    <group name="methods">Methods</group>
+  </LJCSourceXML>
+  
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+    <parentGroup>constructor</parentGroup>
+  </Constructor>
+  
+  <!-- Methods -->
+  <CreateXML>
+    <summary>
+      Creates an XML comment file string.
+    </summary>
+    <param name="sourceFileSpec">The source file specification.</param>
+    <returns>The XML comment file string.</returns>
+  </CreateXML>
+</members>

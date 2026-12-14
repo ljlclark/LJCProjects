@@ -17,11 +17,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestDataColumn()
+    public TestDataColumn(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("TestDataColumn")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }
@@ -206,6 +206,8 @@ namespace TestNetCommon5
     {
       var methodName = "AllowDBNull()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -215,6 +217,8 @@ namespace TestNetCommon5
     private static void AutoIncrement()
     {
       var methodName = "AutoIncrement()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -226,6 +230,8 @@ namespace TestNetCommon5
     {
       var methodName = "Caption()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -235,6 +241,8 @@ namespace TestNetCommon5
     private static void ColumnName()
     {
       var methodName = "ColumnName()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -246,6 +254,8 @@ namespace TestNetCommon5
     {
       var methodName = "DataTypeName()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -255,6 +265,8 @@ namespace TestNetCommon5
     private static void MaxLength()
     {
       var methodName = "MaxLength()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -266,6 +278,8 @@ namespace TestNetCommon5
     {
       var methodName = "Position()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -275,6 +289,8 @@ namespace TestNetCommon5
     private static void PropertyName()
     {
       var methodName = "PropertyName()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -286,6 +302,8 @@ namespace TestNetCommon5
     {
       var methodName = "RenameAs()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -296,6 +314,8 @@ namespace TestNetCommon5
     {
       var methodName = "SQLTypeName()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -305,6 +325,8 @@ namespace TestNetCommon5
     private static void Value()
     {
       var methodName = "Value()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -319,6 +341,8 @@ namespace TestNetCommon5
     {
       var methodName = "AddOrderIndex()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -328,6 +352,8 @@ namespace TestNetCommon5
     private static void DefaultValue()
     {
       var methodName = "DefaultValue()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -339,6 +365,8 @@ namespace TestNetCommon5
     {
       var methodName = "IsChanged()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -349,6 +377,8 @@ namespace TestNetCommon5
     {
       var methodName = "IsPrimaryKey()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -358,6 +388,8 @@ namespace TestNetCommon5
     private static void IsUniqueKey()
     {
       var methodName = "IsUniqueKey()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -370,6 +402,8 @@ namespace TestNetCommon5
     {
       var methodName = "KeyType()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -379,6 +413,8 @@ namespace TestNetCommon5
     private static void OriginalValue()
     {
       var methodName = "KeyType()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -393,6 +429,8 @@ namespace TestNetCommon5
     {
       var methodName = "ID()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -402,6 +440,8 @@ namespace TestNetCommon5
     private static void Sequence()
     {
       var methodName = "Sequence()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";
@@ -413,6 +453,8 @@ namespace TestNetCommon5
     {
       var methodName = "ViewDataID()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -423,6 +465,8 @@ namespace TestNetCommon5
     {
       var methodName = "ViewJoinID()";
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon?.Show($"{methodName}", result, compare);
@@ -432,6 +476,8 @@ namespace TestNetCommon5
     private static void Width()
     {
       var methodName = "Width()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";

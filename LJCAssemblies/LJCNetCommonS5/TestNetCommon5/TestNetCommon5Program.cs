@@ -10,25 +10,26 @@ namespace TestNetCommon5
     // The entry method.
     static void Main()
     {
-      _ = new TestArgError();
-      //_ = new TestAssemblyReflect();
-      _ = new TestAttribute();
-      _ = new TestAttributes();
-      _ = new TestDataColumn();
-      _ = new TestDataColumns();
-      _ = new TestDataValue();
-      _ = new TestDataValues();
-      //_ = new TestHTMLBuilder();
-      _ = new TestHTMLBuilder2();
-      //_ = new TestKeyItem();
-      _ = new TestKeyItems();
-      _ = new TestLJC();
-      _ = new TestNetString();
-      _ = new TestPropertyDelegate();
-      _ = new TestPropertyDelegates();
-      _ = new TestReflect();
-      _ = new TestTextBuilder();
-      _ = new TestTextParser();
+      var showNotImplemented = true;
+
+      _ = new TestArgError(showNotImplemented);
+      _ = new TestAssemblyReflect(false);
+      _ = new TestAttribute(showNotImplemented);
+      _ = new TestAttributes(showNotImplemented);
+      _ = new TestDataColumn(false);
+      _ = new TestDataColumns(showNotImplemented);
+      _ = new TestDataValue(showNotImplemented);
+      _ = new TestDataValues(showNotImplemented);
+      _ = new TestHTMLBuilder2(showNotImplemented);
+      _ = new TestKeyItem(false);
+      _ = new TestKeyItems(showNotImplemented);
+      _ = new TestLJC(showNotImplemented);
+      _ = new TestNetString(showNotImplemented);
+      _ = new TestPropertyDelegate(showNotImplemented);
+      _ = new TestPropertyDelegates(showNotImplemented);
+      _ = new TestReflect(showNotImplemented);
+      _ = new TestTextBuilder(showNotImplemented);
+      _ = new TestTextParser(showNotImplemented);
     }
   }
 }

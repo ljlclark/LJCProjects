@@ -132,7 +132,8 @@ namespace LJCCSParser5
           }
           if (LJC.HasText(retSummary))
           {
-            retSummary += "&lt;br /&gt;\r\n";
+            //retSummary += "&lt;br /&gt;\r\n";
+            retSummary += " ";
           }
           //retSummary += line.Substring(2).Trim();
           retSummary += line[2..].Trim();

@@ -17,11 +17,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestAssemblyReflect()
+    public TestAssemblyReflect(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("LJCAssemblyReflect")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }
@@ -526,6 +526,8 @@ namespace TestNetCommon5
       reflect.SetAssembly(assemblyName);
       reflect.SetTypeReference(typeName);
 
+      // Test Method
+
       var result = "";
       var compare = "Not Implemented";
       TestCommon.Show($"{methodName}", result, compare);
@@ -609,6 +611,8 @@ namespace TestNetCommon5
       var reflect = new LJCAssemblyReflect();
       reflect.SetAssembly(assemblyName);
       reflect.SetTypeReference(typeName);
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";

@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\LJCCSParser5\LJCCSParser5.csproj" />
     <ProjectReference Include="..\LJCGenCommentXML5\LJCGenCommentXML5.csproj" />
+    <ProjectReference Include="..\LJCSourceXML\LJCSourceXML5.csproj" />
   </ItemGroup>
 
   <ItemGroup>

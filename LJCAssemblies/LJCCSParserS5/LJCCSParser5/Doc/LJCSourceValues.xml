@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCSourceValues.xml -->
+<members>
+  <!-- Class -->
+  <LJCSourceValue>
+    <summary>
+      // Represents a collection of source file declaration values.
+    </summary>
+    <group name="constructor">Constructor Methods</group>
+  </LJCSourceValue>
+  
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+    <parentGroup>constructor</parentGroup>
+  </Constructor>
+</members>

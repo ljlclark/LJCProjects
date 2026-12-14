@@ -17,11 +17,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestAttributes()
+    public TestAttributes(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("LJCAttributes")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }

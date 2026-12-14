@@ -18,11 +18,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestHTMLBuilder2()
+    public TestHTMLBuilder2(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("TestHTMLBuilder")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }

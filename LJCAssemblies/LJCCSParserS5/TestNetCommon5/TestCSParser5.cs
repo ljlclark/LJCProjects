@@ -1,9 +1,10 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
 // TestCSParser5.cs
+using LJCCSParser5;
 using LJCGenCommentXML5;
 using LJCNetCommon5;
-
+using LJCSourceXML5;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -20,8 +21,8 @@ namespace TestLJCCSParser5
       var retLines = new List<string>()
       {
         " ",
-        $"  // This is the {typeName} summary",
-        "  // and more text here.",
+        $"  // This is the {typeName} summary with lots of text to",
+        "  // demonstrate text wrapping within an element.",
         "  /// <include file='Doc/LJCCSParser.xml'",
         $"  ///  path='members/Some{typeName}/*'/>",
       };
@@ -205,33 +206,43 @@ namespace TestLJCCSParser5
     }
 
     // Use the values to exclude warnings.
-    private static void OutputXML(string? name, string? syntax, string? summary
-      , List<string>? parms = null)
+    private static void OutputXML(LJCSourceValue value)
     {
-      LJC.HasText(syntax);
-
-      if (LJC.HasText(name))
+      if (LJC.HasText(value.Name))
       {
         Console.WriteLine();
-        var tb = new LJCTextBuilder();
-        tb.Line($"<{name}>");
-        tb.AddIndent();
-        tb.Line($"<summary>");
-        tb.AddIndent();
-        tb.Line($"{summary}");
-        tb.AddIndent(-1);
-        tb.Line($"</summary>");
-        if (LJC.HasListItems(parms))
+        var hb = new LJCHTMLBuilder2();
+        hb.Begin(value.Name);
+
+        if (LJC.HasText(value.Summary))
         {
-          foreach (string param in parms)
+          hb.Begin("summary");
+          var wrapped = hb.GetWrapped(value.Summary);
+          hb.Text(wrapped);
+          hb.End("summary");
+        }
+
+        if (LJC.HasListItems(value.Parameters))
+        {
+          var attribs = new LJCAttributes();
+          foreach (string param in value.Parameters)
           {
-            tb.Line($"<param name=\"{param}\"></param>");
+            attribs.Reset("name", param);
+            hb.Create("param", null, attribs);
           }
         }
-        tb.Line("<returns></returns>");
-        tb.AddIndent(-1);
-        tb.Line($"</{name}>");
-        Console.WriteLine(tb.ToString());
+
+        if (LJC.HasText(value.Syntax))
+        {
+          hb.Begin("syntax");
+          hb.Text(value.Syntax);
+          hb.End("syntax");
+        }
+
+        hb.Create("returns", "");
+
+        hb.End(value.Name);
+        Console.WriteLine(hb.ToString());
       }
     }
     #endregion
@@ -241,7 +252,7 @@ namespace TestLJCCSParser5
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
 
-    public VarNames VarNames { get; set; } = null!;
+    public LJCVarNames VarNames { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -319,8 +330,11 @@ namespace TestLJCCSParser5
               , ref lineIndex);
             string? name = csParser.ClassName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
+            List<string> parameters = [];
             OutputMethodHTML(name, syntax, summary);
-            OutputXML(name, syntax, summary);
+            var sourceValue = new LJCSourceValue(name, summary, syntax
+              , parameters);
+            OutputXML(sourceValue);
 
             var result = name;
             var compare = "ClassName";
@@ -332,7 +346,9 @@ namespace TestLJCCSParser5
             // Get the name and syntax with Roslyn.
             name = CSParser.TreeClassName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            OutputXML(name, syntax, summary);
+            sourceValue = new LJCSourceValue(name, summary, syntax
+              , parameters);
+            OutputXML(sourceValue);
 
             result = name;
             compare = "ClassName";
@@ -392,7 +408,8 @@ namespace TestLJCCSParser5
             string? name = csParser.FieldName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
             OutputMethodHTML(name, syntax, summary);
-            OutputXML(name, syntax, summary);
+            var sourceValue = new LJCSourceValue(name, summary, syntax);
+            OutputXML(sourceValue);
 
             var result = name;
             var compare = "FieldName";
@@ -404,7 +421,8 @@ namespace TestLJCCSParser5
             // Get the name, syntax and summary with Roslyn.
             name = CSParser.TreeFieldName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            OutputXML(name, syntax, summary);
+            sourceValue = new LJCSourceValue(name, summary, syntax);
+            OutputXML(sourceValue);
 
             result = name;
             compare = "FieldName";
@@ -467,9 +485,15 @@ namespace TestLJCCSParser5
               , ref lineIndex);
             string? name = csParser.MethodName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
-            var paramNames = csParser.Params(syntax);
-            OutputMethodHTML(name, syntax, summary, paramNames);
-            OutputXML(name, syntax, summary, paramNames);
+            var parameters = csParser.Params(syntax);
+            OutputMethodHTML(name, syntax, summary, parameters);
+            var sourceValue = new LJCSourceValue(name, summary, syntax
+              , parameters);
+            var sourceXML = new LJCSourceXML();
+            //OutputXML(sourceValue);
+            var fileSpec = @"..\..\..\TestCSParser5.cs";
+            var xmlFileString = sourceXML.CreateXML(fileSpec);
+            Console.Write(xmlFileString);
 
             var result = name;
             var compare = "MethodName";
@@ -481,8 +505,10 @@ namespace TestLJCCSParser5
             // Get the name, syntax, summary and params with Roslyn.
             name = CSParser.TreeMethodName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            paramNames = csParser.Params(syntax);
-            OutputXML(name, syntax, summary, paramNames);
+            parameters = csParser.Params(syntax);
+            sourceValue = new LJCSourceValue(name, summary, syntax
+              , parameters);
+            OutputXML(sourceValue);
 
             result = name;
             compare = "MethodName";
@@ -543,7 +569,8 @@ namespace TestLJCCSParser5
             string? name = csParser.PropertyName(beginStatement, out string syntax);
             string? summary = CSParser.Summary(sourceLines, lineIndex);
             OutputMethodHTML(name, syntax, summary);
-            OutputXML(name, syntax, summary);
+            var sourceValue = new LJCSourceValue(name, summary, syntax);
+            OutputXML(sourceValue);
 
             var result = name;
             var compare = "PropertyName";
@@ -555,7 +582,8 @@ namespace TestLJCCSParser5
             // Get the name, syntax and summary with Roslyn.
             name = CSParser.TreePropertyName(beginStatement, out syntax);
             summary = CSParser.Summary(sourceLines, lineIndex);
-            OutputXML(name, syntax, summary);
+            sourceValue = new LJCSourceValue(name, summary, syntax);
+            OutputXML(sourceValue);
 
             result = name;
             compare = "PropertyName";
@@ -571,7 +599,7 @@ namespace TestLJCCSParser5
     // Sets mVarList.
     private void SetVarNames()
     {
-      VarNames = new VarNames()
+      VarNames = new LJCVarNames()
       {
         // TypeName, NameValue, ShortName, ParamText.
         { "LJCCSParser" },
@@ -584,7 +612,10 @@ namespace TestLJCCSParser5
     #endregion
   }
 
-  public class VarNames : List<LJCVarName>
+  // Represents a collection of name usage items.
+  /// <include file='Doc/TestCSParser.xml'
+  ///  path='members/LJCVarNames/*'/>
+  public class LJCVarNames : List<LJCVarName>
   {
     public LJCVarName? Add(string typeName, string? nameValue = null
       , string? shortName = null, string? paramText = null)

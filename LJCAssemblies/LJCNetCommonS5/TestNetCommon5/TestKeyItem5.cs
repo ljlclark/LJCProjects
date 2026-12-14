@@ -17,11 +17,11 @@ namespace TestNetCommon5
     #region Constructor Methods
 
     // Initializes an object instance.
-    public TestKeyItem()
+    public TestKeyItem(bool showNotImplemented)
     {
       TestCommon = new LJCTestCommon("TestKeyItem")
       {
-        ShowNotImplemented = true,
+        ShowNotImplemented = showNotImplemented,
       };
       Run();
     }
@@ -92,6 +92,8 @@ namespace TestNetCommon5
     private void CompareTo()
     {
       var methodName = "CompareTo()";
+
+      // Test Method
 
       var result = "";
       var compare = "Not Implemented";

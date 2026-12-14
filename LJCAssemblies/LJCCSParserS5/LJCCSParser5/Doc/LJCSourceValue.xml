@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCSourceValue.xml -->
+<members>
+  <!-- Class -->
+  <LJCSourceValue>
+    <summary>
+      Represents source file declaration values.
+    </summary>
+    <group name="properties">Properties</group>
+    <group name="constructor">Constructor Methods</group>
+  </LJCSourceValue>
+
+  <!-- Properties -->
+  <Name>
+    <summary>
+      Gets or sets the declaration name.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </Name>
+  <Parameters>
+    <summary>
+      Gets or sets the declaration parameters.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </Parameters>
+  <Summary>
+    <summary>
+      Gets or sets the declaration summary.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </Summary>
+  <Syntax>
+    <summary>
+      Gets or sets the declaration syntax.
+    </summary>
+    <parentGroup>properties</parentGroup>
+  </Syntax>
+  
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+    <parentGroup>constructor</parentGroup>
+  </Constructor>
+  <ParamConstructor>
+    <summary>
+      Initializes a new object instance with the supplied values.
+    </summary>
+    <param name="name">The declaration name.</param>
+    <param name="summary">The declaration summary.</param>
+    <param name="syntax">The declaration syntax.</param>
+    <param name="parameters">The declaration parameters.</param>
+    <parentGroup>constructor</parentGroup>
+  </ParamConstructor>
+</members>
