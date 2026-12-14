@@ -25,7 +25,6 @@ namespace LJCSourceXML5
 
       if (LJC.HasText(value.Name))
       {
-        Console.WriteLine();
         var hb = new Builder2(indent);
         hb.Begin(value.Name);
 
@@ -42,7 +41,8 @@ namespace LJCSourceXML5
           var attribs = new LJCAttributes();
           foreach (string param in value.Parameters)
           {
-            attribs.Reset("name", param);
+            var parameter = LJC.XmlEncode(param);
+            attribs.Reset("name", parameter!);
             hb.Create("param", null, attribs);
           }
         }
@@ -50,7 +50,8 @@ namespace LJCSourceXML5
         if (LJC.HasText(value.Syntax))
         {
           hb.Begin("syntax");
-          hb.Text(value.Syntax);
+          var syntaxValue = LJC.XmlEncode(value.Syntax);
+          hb.Text(syntaxValue!);
           hb.End("syntax");
         }
 
@@ -90,39 +91,6 @@ namespace LJCSourceXML5
 
     #region Methods
 
-    private static string GetXMLBegin(List<string>? copyright = null
-      , string? sourceFileSpec = null)
-    {
-      string? retText;
-
-      var hb = new Builder2();
-      var attribs = new LJCAttributes
-      {
-        { "version", "1.0" },
-        { "encoding", "utf-8" }
-      };
-      string text = hb.GetBegin("?xml", attribs);
-      text = text.Replace(">", " ?>");
-      // Remove child indent.
-      hb.AddIndent(-1);
-      hb.Text(text, false);
-
-      if (LJC.HasListItems(copyright))
-      {
-        foreach (var line in copyright)
-        {
-          hb.Line($"<!-- {line} -->");
-        }
-      }
-      if (LJC.HasText(sourceFileSpec))
-      {
-        var fileName = Path.GetFileNameWithoutExtension(sourceFileSpec);
-        hb.Line($"<!-- {fileName}.xml -->");
-      }
-      retText = hb.ToString();
-      return retText;
-    }
-
     // Creates an XML comment file string.
     /// <include file='Doc/LJCSourceXML.xml'
     ///  path='members/CreateXML/*'/>
@@ -145,7 +113,7 @@ namespace LJCSourceXML5
           "Copyright (c) Lester J. Clark and Contributors.",
           "Licensed under the MIT License.",
         ];
-        text = GetXMLBegin(copyright, sourceFileSpec);
+        text = Builder2.GetXMLBegin(copyright, sourceFileSpec);
         hb.Text(text, false);
 
         CurrentClass = "";
@@ -161,19 +129,19 @@ namespace LJCSourceXML5
             continue;
           }
 
-          Name = null;
-          GetClass(line, hb, out string? syntax);
+          //Name = null;
+          SetClass(line, hb, out string? syntax);
           if (!LJC.HasText(Name))
           {
-            GetProperty(line, hb, out syntax);
+            SetProperty(line, hb, out syntax);
           }
           if (!LJC.HasText(Name))
           {
-            GetField(line, hb, out syntax);
+            SetField(line, hb, out syntax);
           }
           if (!LJC.HasText(Name))
           {
-            GetMethod(line, hb, out syntax);
+            SetMethod(line, hb, out syntax);
           }
 
           // Create the member node.
@@ -203,7 +171,7 @@ namespace LJCSourceXML5
     }
 
     // Get the class declaration XML.
-    public void GetClass(string line, Builder2 hb, out string syntax)
+    public void SetClass(string line, Builder2 hb, out string syntax)
     {
       Name = CSParser.ClassName(line, out syntax);
       if (LJC.HasText(Name)
@@ -214,13 +182,13 @@ namespace LJCSourceXML5
         {
           hb.Line();
         }
-        hb.Text("<!-- Class -->");
         Section = "Class";
+        hb.Text("<!-- Class -->");
       }
     }
 
     // Get the property declaration XML.
-    public void GetProperty(string line, Builder2 hb, out string syntax)
+    public void SetProperty(string line, Builder2 hb, out string syntax)
     {
       Name = CSParser.PropertyName(line, out syntax);
       if (LJC.HasText(Name)
@@ -234,7 +202,7 @@ namespace LJCSourceXML5
     }
 
     // Get the field declaration XML.
-    public void GetField(string line, Builder2 hb, out string syntax)
+    public void SetField(string line, Builder2 hb, out string syntax)
     {
       Name = CSParser.FieldName(line, out syntax);
       if (LJC.HasText(Name)
@@ -248,7 +216,7 @@ namespace LJCSourceXML5
     }
 
     // Get the method declaration XML.
-    public void GetMethod(string line, Builder2 hb, out string syntax)
+    public void SetMethod(string line, Builder2 hb, out string syntax)
     {
       Name = CSParser.MethodName(line, out syntax);
       if (LJC.HasText(Name)
@@ -259,6 +227,133 @@ namespace LJCSourceXML5
         hb.Line();
         hb.Text("<!-- Methods -->");
       }
+    }
+    #endregion
+  }
+
+  // Represents a collection of name usage items.
+  /// <include file='Doc/TestCSParser.xml'
+  ///  path='members/LJCVarNames/*'/>
+  public class LJCVarNames : List<LJCVarName>
+  {
+    public LJCVarName? Add(string typeName, string? nameValue = null
+      , string? shortName = null, string? paramText = null)
+    {
+      LJCVarName? retName;
+
+      if (!LJC.HasText(shortName))
+      {
+        shortName = null;
+        if (typeName.StartsWith("LJC"))
+        {
+          shortName = typeName[3..];
+        }
+      }
+      if (!LJC.HasText(nameValue))
+      {
+        nameValue = "";
+        var remainderIndex = 0;
+        if (LJC.HasText(shortName))
+        {
+          for (int index = 0; index < shortName.Length; index++)
+          {
+            if (index < shortName.Length - 1)
+            {
+              if (!char.IsUpper(shortName[index + 1]))
+              {
+                remainderIndex = index;
+                break;
+              }
+              nameValue += shortName[index].ToString().ToLower();
+            }
+          }
+          nameValue += shortName[remainderIndex..];
+        }
+      }
+      if (!LJC.HasText(paramText))
+      {
+        paramText = $"The {shortName} value";
+      }
+
+      retName = new LJCVarName()
+      {
+        TypeName = typeName,
+        ShortName = shortName,
+        NameValue = nameValue,
+        ParamText = paramText,
+      };
+
+      var searchIndex = BinarySearch(retName);
+      if (searchIndex < 0)
+      {
+        searchIndex = ~searchIndex;
+        Insert(searchIndex, retName);
+      }
+      return retName;
+    }
+
+    // Sets mVarList.
+    private void SetVarNames()
+    {
+      Add("LJCCSParser");
+      Add("int", "index");
+      Add("string", "name");
+      Add("string", "text");
+      Sort();
+    }
+  }
+
+  // Represents variable name usage data.
+  /// <include file='Doc/TestCSParser.xml'
+  ///  path='members/LJCVarName/*'/>
+  public class LJCVarName : IComparable<LJCVarName>
+  {
+    #region Data Properties
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/NameValue/*'/>
+    public string? NameValue { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/ParamText/*'/>
+    public string? ParamText { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/ShortName/*'/>
+    public string? ShortName { get; set; }
+
+    // The variable name value.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/TypeName/*'/>
+    public string? TypeName { get; set; }
+    #endregion
+
+    #region Data Class Methods
+
+    // The default sort and search method.
+    /// <include file='Doc/TestCSParser.xml'
+    ///  path='members/CompareTo/*'/>
+    public int CompareTo(LJCVarName? other)
+    {
+      int retValue;
+
+      if (null == other)
+      {
+        retValue = LJCNetString.CompareGreater;
+      }
+      else
+      {
+        retValue = LJC.CompareNull(NameValue, other.NameValue);
+        if (LJCNetString.CompareNotNullFinal == retValue)
+        {
+          // Not case sensitive.
+          retValue = string.Compare(NameValue, other.NameValue, true);
+        }
+      }
+      return retValue;
     }
     #endregion
   }

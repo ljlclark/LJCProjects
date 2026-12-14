@@ -29,6 +29,42 @@ namespace LJCNetCommon5
       return retAttribs;
     }
 
+    // Gets the XML beginning.
+    /// <include file='Doc/LJCHTMLBuilder2.xml'
+    ///  path='members/GetXMLBegin/*'/>
+    public static string GetXMLBegin(List<string>? copyright = null
+      , string? sourceFileSpec = null)
+    {
+      string? retText;
+
+      var hb = new LJCHTMLBuilder2();
+      var attribs = new LJCAttributes
+      {
+        { "version", "1.0" },
+        { "encoding", "utf-8" }
+      };
+      string text = hb.GetBegin("?xml", attribs);
+      text = text.Replace(">", " ?>");
+      // Remove child indent.
+      hb.AddIndent(-1);
+      hb.Text(text, false);
+
+      if (LJC.HasListItems(copyright))
+      {
+        foreach (var line in copyright)
+        {
+          hb.Line($"<!-- {line} -->");
+        }
+      }
+      if (LJC.HasText(sourceFileSpec))
+      {
+        var fileName = Path.GetFileNameWithoutExtension(sourceFileSpec);
+        hb.Line($"<!-- {fileName}.xml -->");
+      }
+      retText = hb.ToString();
+      return retText;
+    }
+
     // Creates the HTML element attributes.
     /// <include file='Doc/LJCHTMLBuilder2.xml'
     ///  path='members/StartAttribs/*'/>

@@ -195,13 +195,8 @@ namespace TestLJCCSParser5
         // End page.
         hb.End("div");
 
-        //hb.AddLine(); //?
         getText = hb.GetHTMLEnd();
         hb.AddText(getText);
-        if (LJC.HasListItems(parms))
-        {
-          File.WriteAllText("Test.html", hb.ToString());
-        }
       }
     }
 
@@ -267,8 +262,6 @@ namespace TestLJCCSParser5
     // Runs the tests.
     private void Run()
     {
-      SetVarNames();
-
       //var sourceFileSpec = @"..\..\..\TestCSParser5.cs";
       var genCommentXML = new LJCGenCommentXML();
       //var commentXML = genCommentXML.GenXML(sourceFileSpec);
@@ -489,11 +482,14 @@ namespace TestLJCCSParser5
             OutputMethodHTML(name, syntax, summary, parameters);
             var sourceValue = new LJCSourceValue(name, summary, syntax
               , parameters);
+            OutputXML(sourceValue);
+
+            // *** Begin *** Other Testing
             var sourceXML = new LJCSourceXML();
-            //OutputXML(sourceValue);
-            var fileSpec = @"..\..\..\TestCSParser5.cs";
+            var fileSpec = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
             var xmlFileString = sourceXML.CreateXML(fileSpec);
-            Console.Write(xmlFileString);
+            File.WriteAllText("Test.xml", xmlFileString);
+            // *** End ***
 
             var result = name;
             var compare = "MethodName";
@@ -594,138 +590,6 @@ namespace TestLJCCSParser5
         }
         break;
       }
-    }
-
-    // Sets mVarList.
-    private void SetVarNames()
-    {
-      VarNames = new LJCVarNames()
-      {
-        // TypeName, NameValue, ShortName, ParamText.
-        { "LJCCSParser" },
-        { "int", "index" },
-        { "string", "name" },
-        { "string", "text" },
-      };
-      VarNames.Sort();
-    }
-    #endregion
-  }
-
-  // Represents a collection of name usage items.
-  /// <include file='Doc/TestCSParser.xml'
-  ///  path='members/LJCVarNames/*'/>
-  public class LJCVarNames : List<LJCVarName>
-  {
-    public LJCVarName? Add(string typeName, string? nameValue = null
-      , string? shortName = null, string? paramText = null)
-    {
-      LJCVarName? retName;
-
-      if (!LJC.HasText(shortName))
-      {
-        shortName = null;
-        if (typeName.StartsWith("LJC"))
-        {
-          shortName = typeName[3..];
-        }
-      }
-      if (!LJC.HasText(nameValue))
-      {
-        nameValue = "";
-        var remainderIndex = 0;
-        if (LJC.HasText(shortName))
-        {
-          for (int index = 0; index < shortName.Length; index++)
-          {
-            if (index < shortName.Length - 1)
-            {
-              if (!char.IsUpper(shortName[index + 1]))
-              {
-                remainderIndex = index;
-                break;
-              }
-              nameValue += shortName[index].ToString().ToLower();
-            }
-          }
-          nameValue += shortName[remainderIndex..];
-        }
-      }
-      if (!LJC.HasText(paramText))
-      {
-        paramText = $"The {shortName} value";
-      }
-
-      retName = new LJCVarName()
-      {
-        TypeName = typeName,
-        ShortName = shortName,
-        NameValue = nameValue,
-        ParamText = paramText,
-      };
-
-      var searchIndex = BinarySearch(retName);
-      if (searchIndex < 0)
-      {
-        searchIndex = ~searchIndex;
-        Insert(searchIndex, retName);
-      }
-      return retName;
-    }
-  }
-
-
-  // Represents variable name usage data.
-  /// <include file='Doc/TestCSParser.xml'
-  ///  path='members/LJCVarName/*'/>
-  public class LJCVarName : IComparable<LJCVarName>
-  {
-    #region Data Properties
-
-    // The variable name value.
-    /// <include file='Doc/TestCSParser.xml'
-    ///  path='members/NameValue/*'/>
-    public string? NameValue { get; set; }
-
-    // The variable name value.
-    /// <include file='Doc/TestCSParser.xml'
-    ///  path='members/ParamText/*'/>
-    public string? ParamText { get; set; }
-
-    // The variable name value.
-    /// <include file='Doc/TestCSParser.xml'
-    ///  path='members/ShortName/*'/>
-    public string? ShortName { get; set; }
-
-    // The variable name value.
-    /// <include file='Doc/TestCSParser.xml'
-    ///  path='members/TypeName/*'/>
-    public string? TypeName { get; set; }
-    #endregion
-
-    #region Data Class Methods
-
-    // The default sort and search method.
-    /// <include file='Doc/TestCSParser.xml'
-    ///  path='members/CompareTo/*'/>
-    public int CompareTo(LJCVarName? other)
-    {
-      int retValue;
-
-      if (null == other)
-      {
-        retValue = LJCNetString.CompareGreater;
-      }
-      else
-      {
-        retValue = LJC.CompareNull(NameValue, other.NameValue);
-        if (LJCNetString.CompareNotNullFinal == retValue)
-        {
-          // Not case sensitive.
-          retValue = string.Compare(NameValue, other.NameValue, true);
-        }
-      }
-      return retValue;
     }
     #endregion
   }
