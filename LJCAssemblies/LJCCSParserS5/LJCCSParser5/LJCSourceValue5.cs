@@ -30,7 +30,7 @@ namespace LJCCSParser5
     // Gets or sets the declaration syntax.
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/Syntax/*'/>
-    public string Syntax { get; set; } = null!;
+    public string? Syntax { get; set; }
     #endregion
 
     #region Constructor Methods
@@ -46,7 +46,7 @@ namespace LJCCSParser5
     // Initializes a new object instance with the supplied values.
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCSourceValue(string? name, string summary, string syntax
+    public LJCSourceValue(string? name, string summary, string? syntax
       , List<string>? parameters = null) : this()
     {
       Name = name;

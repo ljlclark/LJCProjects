@@ -3,8 +3,7 @@
 // LJCSourceXML5.cs
 using LJCCSParser5;
 using LJCNetCommon5;
-using System.Xml.Linq;
-using static System.Collections.Specialized.BitVector32;
+using static System.Net.Mime.MediaTypeNames;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
@@ -67,8 +66,16 @@ namespace LJCSourceXML5
 
     #region Properties
 
+    // Gets or sets the current class.
+    private string? CurrentClass { get; set; }
+
     // The C# source parser.
     private CSParser CSParser { get; set; }
+
+    // Gets or sets the declaration name.
+    private string? Name { get; set; }
+
+    private string? Section { get; set; }
     #endregion
 
     #region Constructor Methods
@@ -82,6 +89,39 @@ namespace LJCSourceXML5
     #endregion
 
     #region Methods
+
+    private static string GetXMLBegin(List<string>? copyright = null
+      , string? sourceFileSpec = null)
+    {
+      string? retText;
+
+      var hb = new Builder2();
+      var attribs = new LJCAttributes
+      {
+        { "version", "1.0" },
+        { "encoding", "utf-8" }
+      };
+      string text = hb.GetBegin("?xml", attribs);
+      text = text.Replace(">", " ?>");
+      // Remove child indent.
+      hb.AddIndent(-1);
+      hb.Text(text, false);
+
+      if (LJC.HasListItems(copyright))
+      {
+        foreach (var line in copyright)
+        {
+          hb.Line($"<!-- {line} -->");
+        }
+      }
+      if (LJC.HasText(sourceFileSpec))
+      {
+        var fileName = Path.GetFileNameWithoutExtension(sourceFileSpec);
+        hb.Line($"<!-- {fileName}.xml -->");
+      }
+      retText = hb.ToString();
+      return retText;
+    }
 
     // Creates an XML comment file string.
     /// <include file='Doc/LJCSourceXML.xml'
@@ -98,9 +138,18 @@ namespace LJCSourceXML5
           break;
         }
 
-        string? currentClass = "";
-        string? section = "";
         string text;
+
+        List<string> copyright =
+        [
+          "Copyright (c) Lester J. Clark and Contributors.",
+          "Licensed under the MIT License.",
+        ];
+        text = GetXMLBegin(copyright, sourceFileSpec);
+        hb.Text(text, false);
+
+        CurrentClass = "";
+        Section = "";
 
         hb.Begin("members");
         var lines = File.ReadAllLines(sourceFileSpec);
@@ -112,56 +161,34 @@ namespace LJCSourceXML5
             continue;
           }
 
-          string? name = "";
-          string xml;
-          string syntax = "";
-          if (!LJC.HasText(name))
+          Name = null;
+          GetClass(line, hb, out string? syntax);
+          if (!LJC.HasText(Name))
           {
-            GetClass(line, ref name, ref currentClass, ref section, out xml
-              , out syntax);
-            if (LJC.HasText(xml))
-            {
-              hb.Text(xml);
-            }
+            GetProperty(line, hb, out syntax);
+          }
+          if (!LJC.HasText(Name))
+          {
+            GetField(line, hb, out syntax);
+          }
+          if (!LJC.HasText(Name))
+          {
+            GetMethod(line, hb, out syntax);
           }
 
-          if (!LJC.HasText(name))
-          {
-            GetProperty(line, ref name, ref currentClass, ref section, out xml
-              , out syntax);
-            if (LJC.HasText(xml))
-            {
-              hb.Text(xml);
-            }
-          }
-
-          if (!LJC.HasText(name))
-          {
-            GetField(line, ref name, ref currentClass, ref section, out xml
-              , out syntax);
-            if (LJC.HasText(xml))
-            {
-              hb.Text(xml);
-            }
-          }
-
-          if (!LJC.HasText(name))
-          {
-            GetMethod(line, ref name, ref currentClass, ref section, out xml
-              , out syntax);
-            if (LJC.HasText(xml))
-            {
-              hb.Text(xml);
-            }
-          }
-
-          // Get the name, syntax, summary and params with CSParser.
-          if (LJC.HasText(name)
-              && LJC.HasText(currentClass))
+          // Create the member node.
+          if (LJC.HasText(Name)
+            && LJC.HasText(CurrentClass))
           {
             string? summary = CSParser.Summary(lines, index);
-            var parameters = CSParser.Params(syntax);
-            var sourceValue = new LJCSourceValue(name, summary, syntax
+
+            List<string> parameters = [];
+            if (LJC.HasText(syntax))
+            {
+              parameters = CSParser.Params(syntax);
+            }
+
+            var sourceValue = new LJCSourceValue(Name, summary, syntax
               , parameters);
             var indentCount = hb.IndentLength() / hb.IndentCharCount;
             text = MemberNode(sourceValue, indentCount);
@@ -176,77 +203,61 @@ namespace LJCSourceXML5
     }
 
     // Get the class declaration XML.
-    public void GetClass(string line, ref string? name, ref string currentClass
-      , ref string section, out string outXML, out string syntax)
+    public void GetClass(string line, Builder2 hb, out string syntax)
     {
-      outXML = "";
-      syntax = "";
-
-      name = CSParser.ClassName(line, out syntax);
-      if (LJC.HasText(name)
-        && section != "Class")
+      Name = CSParser.ClassName(line, out syntax);
+      if (LJC.HasText(Name)
+        && Section != "Class")
       {
-        currentClass = name;
-        if (LJC.HasText(section))
+        CurrentClass = Name;
+        if (LJC.HasText(Section))
         {
-          outXML = "\r\n";
+          hb.Line();
         }
-        section = "Class";
-        outXML += "<!-- Class -->";
+        hb.Text("<!-- Class -->");
+        Section = "Class";
       }
     }
 
     // Get the property declaration XML.
-    public void GetProperty(string line, ref string? name, ref string currentClass
-      , ref string section, out string outXML, out string syntax)
+    public void GetProperty(string line, Builder2 hb, out string syntax)
     {
-      outXML = "";
-      syntax = "";
-
-      name = CSParser.PropertyName(line, out syntax);
-      if (LJC.HasText(name)
-        && LJC.HasText(currentClass)
-        && section != "Properties")
+      Name = CSParser.PropertyName(line, out syntax);
+      if (LJC.HasText(Name)
+        && LJC.HasText(CurrentClass)
+        && Section != "Properties")
       {
-        section = "Properties";
-        outXML = "\r\n";
-        outXML += "<!-- Properties -->";
+        Section = "Properties";
+        hb.Line();
+        hb.Text("<!-- Properties -->");
       }
     }
 
     // Get the field declaration XML.
-    public void GetField(string line, ref string? name, ref string currentClass
-      , ref string section, out string outXML, out string syntax)
+    public void GetField(string line, Builder2 hb, out string syntax)
     {
-      outXML = "";
-      syntax = "";
-
-      name = CSParser.FieldName(line, out syntax);
-      if (LJC.HasText(name)
-        && LJC.HasText(currentClass)
-        && section != "Fields")
+      Name = CSParser.FieldName(line, out syntax);
+      if (LJC.HasText(Name)
+        && LJC.HasText(CurrentClass)
+        && Section != "Fields")
       {
-        section = "Fields";
-        outXML = "\r\n";
-        outXML += "<!-- Fields -->";
+        Section = "Fields";
+        hb.Line();
+        hb.Text("<!-- Fields -->");
       }
     }
 
     // Get the method declaration XML.
-    public void GetMethod(string line, ref string? name, ref string currentClass
-      , ref string section, out string outXML, out string syntax)
+    public void GetMethod(string line, Builder2 hb, out string syntax)
     {
-      outXML = "";
-      syntax = "";
-
-      name = CSParser.MethodName(line, out syntax);
-      if (LJC.HasText(name)
-        && LJC.HasText(currentClass)
-        && section != "Methods")
+      Name = CSParser.MethodName(line, out syntax);
+      if (LJC.HasText(Name)
+        && LJC.HasText(CurrentClass)
+        && Section != "Methods")
       {
-        section = "Methods";
-        outXML = "\r\n";
-        outXML += "<!-- Methods -->";
+        Section = "Methods";
+        hb.Line();
+        hb.Text("<!-- Methods -->");
       }
     }
     #endregion

@@ -502,15 +502,25 @@ namespace LJCCSParser5
     // Gets the param names.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Params/*'/>
-    public List<string> Params(string methodSyntax)
+    public List<string> Params(string? methodSyntax)
     {
       List<string> retNames = [];
 
-      var parser = new LJCParser();
-      var argString = parser.DelimitedString(methodSyntax, "(", ")");
-      var values = LJCNetString.Split(argString, " ");
-      if (LJC.HasArrayElements(values))
+      while (true)
       {
+        if (!LJC.HasText(methodSyntax))
+        {
+          break;
+        }
+
+        var parser = new LJCParser();
+        var argString = parser.DelimitedString(methodSyntax, "(", ")");
+        var values = LJCNetString.Split(argString, " ");
+        if (!LJC.HasArrayElements(values))
+        {
+          break;
+        }
+
         for (int index = 0; index < values.Length; index++)
         {
           if (IsType(values[index]))
@@ -520,6 +530,7 @@ namespace LJCCSParser5
             retNames.Add(value);
           }
         }
+        break;
       }
       return retNames;
     }
