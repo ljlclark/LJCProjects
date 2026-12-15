@@ -1,16 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright (c) Lester J. Clark and Contributors. -->
 <!-- Licensed under the MIT License. -->
-<!-- LJCSourceXML5.xml -->
+<!-- LJCCodeXML5.xml -->
 <members>
   <!-- Class -->
-  <LJCSourceXML>
+  <LJCCodeXML>
     <summary>
       Provides methods for create XML comments from C# source.
     </summary>
     <group name="constructor">Constructor Methods</group>
     <group name="methods">Methods</group>
-  </LJCSourceXML>
+  </LJCCodeXML>
   
   <!-- Constructor Methods -->
   <Constructor>

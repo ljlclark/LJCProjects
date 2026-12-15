@@ -1,23 +1,26 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// LJCSourceXML5.cs
+// LJCCodeXML5.cs
 using LJCCSParser5;
 using LJCNetCommon5;
-using static System.Net.Mime.MediaTypeNames;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
-namespace LJCSourceXML5
+// CodeXML - Include XML Comments
+// DocXML - Documentation XML
+// DataXML - Data XML
+// GenXML - Generator XML
+namespace LJCCodeXMLLib5
 {
   // Provides methods for create XML comments from C# source.
-  /// <include file='Doc/LJCSourceXML.xml'
-  ///  path='members/LJCSourceXML/*'/>
-  public class LJCSourceXML
+  /// <include file='Doc/LJCCodeXML.xml'
+  ///  path='members/LJCCodeXML/*'/>
+  public class LJCCodeXMLLib
   {
     #region Static Methods
 
     // Uses the XML comment values to create an XML member node.
-    /// <include file='Doc/LJCSourceXML.xml'
+    /// <include file='Doc/LJCCodeXML.xml'
     ///  path='members/MemberNode/*'/>
     private static string MemberNode(LJCSourceValue value, int indent)
     {
@@ -81,9 +84,9 @@ namespace LJCSourceXML5
 
     #region Constructor Methods
 
-    /// <include file='Doc/LJCSourceXML.xml'
+    /// <include file='Doc/LJCCodeXML.xml'
     ///  path='members/Constructor/*'/>
-    public LJCSourceXML()
+    public LJCCodeXMLLib()
     {
       CSParser = new CSParser();
     }
@@ -92,7 +95,7 @@ namespace LJCSourceXML5
     #region Methods
 
     // Creates an XML comment file string.
-    /// <include file='Doc/LJCSourceXML.xml'
+    /// <include file='Doc/LJCCodeXML.xml'
     ///  path='members/CreateXML/*'/>
     public string CreateXML(string sourceFileSpec)
     {
