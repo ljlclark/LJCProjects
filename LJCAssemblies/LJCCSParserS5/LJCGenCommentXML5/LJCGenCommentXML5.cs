@@ -60,7 +60,7 @@ namespace LJCGenCommentXML5
 
           string? name;
           string summary;
-          LJCVarNames parms = [];
+          LJCParamValues parms = [];
           LJC.HasListItems(parms); // Testing
           while (true)
           {

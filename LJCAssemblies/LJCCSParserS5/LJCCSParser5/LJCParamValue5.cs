@@ -1,34 +1,34 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// LJCVarName5.cs
+// LJCParamValue5.cs
 using LJCNetCommon5;
 
 namespace LJCCSParser5
 {
   // Represents variable name usage data.
-  /// <include file='Doc/LJCVarName5.xml'
-  ///  path='members/LJCVarName/*'/>
-  public class LJCVarName : IComparable<LJCVarName>
+  /// <include file='Doc/LJCParamValue5.xml'
+  ///  path='members/LJCParamValue/*'/>
+  public class LJCParamValue : IComparable<LJCParamValue>
   {
     #region Data Properties
 
     // The method parameter name value.
-    /// <include file='Doc/LJCVarName5.xml'
+    /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/ParamName/*'/>
     public string? ParamName { get; set; }
 
     // The method parameter description text.
-    /// <include file='Doc/LJCVarName5.xml'
+    /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/ParamText/*'/>
     public string? ParamText { get; set; }
 
     // The code short variable name value.
-    /// <include file='Doc/LJCVarName5.xml'
+    /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/ShortName/*'/>
     public string? ShortName { get; set; }
 
     // The full type name value.
-    /// <include file='Doc/LJCVarName5.xml'
+    /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/TypeName/*'/>
     public string? TypeName { get; set; }
     #endregion
@@ -36,9 +36,9 @@ namespace LJCCSParser5
     #region Data Class Methods
 
     // The default sort and search method.
-    /// <include file='Doc/LJCVarName5.xml'
+    /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/CompareTo/*'/>
-    public int CompareTo(LJCVarName? other)
+    public int CompareTo(LJCParamValue? other)
     {
       int retValue;
 

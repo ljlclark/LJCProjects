@@ -501,10 +501,10 @@ namespace LJCCSParser5
     // Gets the param names.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Params/*'/>
-    public LJCVarNames Params(string? methodSyntax
-      , LJCVarNames? findParams = null)
+    public LJCParamValues Params(string? methodSyntax
+      , LJCParamValues? findParams = null)
     {
-      var retParams = new LJCVarNames();
+      var retParams = new LJCParamValues();
 
       while (true)
       {
@@ -526,7 +526,7 @@ namespace LJCCSParser5
           var typeName = values[index];
           if (IsType(typeName))
           {
-            var retParam = new LJCVarName
+            var retParam = new LJCParamValue
             {
               TypeName = typeName
             };

@@ -1,20 +1,20 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// LJCVarNames5.cs
+// LJCParamValues5.cs
 using LJCNetCommon5;
 
 namespace LJCCSParser5
 {
   // Represents a collection of name usage items.
-  /// <include file='Doc/LJCVarNames5.xml'
-  ///  path='members/LJCVarNames/*'/>
-  public class LJCVarNames : List<LJCVarName>
+  /// <include file='Doc/LJCParamValues5.xml'
+  ///  path='members/LJCParamValues/*'/>
+  public class LJCParamValues : List<LJCParamValue>
   {
     #region Constructor Methods
 
-    /// <include file='Doc/LJCVarNames5.xml'
+    /// <include file='Doc/LJCParamValues5.xml'
     ///  path='members/Constructor/*'/>
-    public LJCVarNames()
+    public LJCParamValues()
     {
       SetVarNames();
     }
@@ -33,12 +33,12 @@ namespace LJCCSParser5
     #region Collection Data Methods
 
     // Creates and adds an item.
-    /// <include file='Doc/LJCVarNames5.xml'
+    /// <include file='Doc/LJCParamValues5.xml'
     ///  path='members/Add/*'/>
-    public LJCVarName? Add(string? paramName, string typeName
+    public LJCParamValue? Add(string? paramName, string typeName
       , string? paramText = null, string? shortName = null)
     {
-      LJCVarName? retName;
+      LJCParamValue? retName;
 
       if (!LJC.HasText(paramText))
       {
@@ -54,7 +54,7 @@ namespace LJCCSParser5
         }
       }
 
-      retName = new LJCVarName()
+      retName = new LJCParamValue()
       {
         ParamName = paramName,
         TypeName = typeName,
@@ -62,7 +62,7 @@ namespace LJCCSParser5
         ShortName = shortName,
       };
 
-      var searchName = new LJCVarName()
+      var searchName = new LJCParamValue()
       {
         ParamName = paramName,
       };
@@ -76,13 +76,13 @@ namespace LJCCSParser5
     }
 
     // Retrieves the matching item.
-    /// <include file='Doc/LJCVarNames5.xml'
+    /// <include file='Doc/LJCParamValues5.xml'
     ///  path='members/GetUnique/*'/>
-    public LJCVarName? GetUnique(string paramName)
+    public LJCParamValue? GetUnique(string paramName)
     {
-      LJCVarName? retVarName = null;
+      LJCParamValue? retVarName = null;
 
-      var searchName = new LJCVarName()
+      var searchName = new LJCParamValue()
       {
         ParamName = paramName,
       };

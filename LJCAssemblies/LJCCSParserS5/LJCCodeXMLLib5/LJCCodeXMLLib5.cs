@@ -41,7 +41,7 @@ namespace LJCCodeXMLLib5
         if (LJC.HasListItems(value.Parameters))
         {
           var attribs = new LJCAttributes();
-          foreach (LJCVarName param in value.Parameters)
+          foreach (LJCParamValue param in value.Parameters)
           {
             if (LJC.HasText(param.ParamName))
             {
@@ -83,7 +83,7 @@ namespace LJCCodeXMLLib5
 
     private string? Section { get; set; }
 
-    private LJCVarNames Parameters { get; set; }
+    private LJCParamValues ParamValues { get; set; }
     #endregion
 
     #region Constructor Methods
@@ -94,15 +94,15 @@ namespace LJCCodeXMLLib5
     public LJCCodeXMLLib()
     {
       CSParser = new CSParser();
-      Parameters = [];
+      ParamValues = [];
     }
 
     // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCCodeXMLLib(LJCVarNames varNames) : this()
+    public LJCCodeXMLLib(LJCParamValues varNames) : this()
     {
-      Parameters = varNames;
+      ParamValues = varNames;
     }
     #endregion
 
@@ -167,14 +167,14 @@ namespace LJCCodeXMLLib5
           {
             string? summary = CSParser.Summary(lines, index);
 
-            LJCVarNames parameters = [];
+            LJCParamValues paramValues = [];
             if (LJC.HasText(syntax))
             {
-              parameters = CSParser.Params(syntax, Parameters);
+              paramValues = CSParser.Params(syntax, ParamValues);
             }
 
             var sourceValue = new LJCSourceValue(Name, summary, syntax
-              , parameters);
+              , paramValues);
             var indentCount = hb.IndentLength() / hb.IndentCharCount;
             text = MemberNode(sourceValue, indentCount);
             hb.Text(text, false);
