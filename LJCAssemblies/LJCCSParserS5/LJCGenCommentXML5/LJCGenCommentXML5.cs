@@ -60,8 +60,8 @@ namespace LJCGenCommentXML5
 
           string? name;
           string summary;
-          List<string> parms = [];
-          LJC.HasArrayElements(parms); // Testing
+          LJCVarNames parms = [];
+          LJC.HasListItems(parms); // Testing
           while (true)
           {
             string beginStatement = LJCCSParser.BeginStatement(lines
@@ -82,7 +82,7 @@ namespace LJCGenCommentXML5
             if (LJC.HasText(name))
             {
               summary = LJCCSParser.Summary(lines, index);
-              parms = CSParser.Params(syntax);
+              parms = CSParser.Params(syntax, []);
               LJC.HasText(syntax); // Testing
               LJC.HasText(summary); // Testing
               LJC.HasListItems(parms); // Testing

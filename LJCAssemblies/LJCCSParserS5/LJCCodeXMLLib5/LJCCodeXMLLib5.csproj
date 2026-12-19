@@ -8,6 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="LJCCodeXML5.cmd" />
+    <None Remove="LJCCodeXMLLib5.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\LJCCSParser5\LJCCSParser5.csproj" />
   </ItemGroup>
 

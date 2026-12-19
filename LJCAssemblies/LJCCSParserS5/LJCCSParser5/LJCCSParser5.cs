@@ -5,7 +5,6 @@ using LJCNetCommon5;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System;
 
 namespace LJCCSParser5
 {
@@ -502,9 +501,10 @@ namespace LJCCSParser5
     // Gets the param names.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Params/*'/>
-    public List<string> Params(string? methodSyntax)
+    public LJCVarNames Params(string? methodSyntax
+      , LJCVarNames? findParams = null)
     {
-      List<string> retNames = [];
+      var retParams = new LJCVarNames();
 
       while (true)
       {
@@ -523,19 +523,34 @@ namespace LJCCSParser5
 
         for (int index = 0; index < values.Length; index++)
         {
-          if (IsType(values[index]))
+          var typeName = values[index];
+          if (IsType(typeName))
           {
+            var retParam = new LJCVarName
+            {
+              TypeName = typeName
+            };
             var value = values[index + 1];
             value = value.Replace(",", "");
-            retNames.Add(value);
+            retParam.ParamName = value;
+
+            if (LJC.HasListItems(findParams))
+            {
+              var foundParam = findParams.GetUnique(value);
+              if (foundParam != null)
+              {
+                retParam.ParamText = foundParam.ParamText;
+              }
+            }
+            retParams.Add(retParam);
           }
         }
         break;
       }
-      return retNames;
+      return retParams;
     }
 
-    // Attempts a simpler way to parse a property name.
+    // Attempts to parse a property name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/PropertyName/*'/>
     public string? PropertyName(string beginStatement, out string syntax)

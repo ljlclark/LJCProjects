@@ -20,7 +20,7 @@ namespace LJCCSParser5
     // Gets or sets the declaration parameters.
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/Parameters/*'/>
-    public List<string> Parameters { get; set; }
+    public LJCVarNames Parameters { get; set; }
 
     // Gets or sets the declaration summary.
     /// <include file='Doc/LJCSourceValue.xml'
@@ -47,7 +47,7 @@ namespace LJCCSParser5
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/ParamConstructor/*'/>
     public LJCSourceValue(string? name, string summary, string? syntax
-      , List<string>? parameters = null) : this()
+      , LJCVarNames? parameters = null) : this()
     {
       Name = name;
       Summary = summary;

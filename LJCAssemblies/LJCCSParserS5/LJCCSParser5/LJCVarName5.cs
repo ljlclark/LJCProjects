@@ -1,0 +1,62 @@
+﻿// Copyright (c) Lester J. Clark and Contributors.
+// Licensed under the MIT License.
+// LJCVarName5.cs
+using LJCNetCommon5;
+
+namespace LJCCSParser5
+{
+  // Represents variable name usage data.
+  /// <include file='Doc/LJCVarName5.xml'
+  ///  path='members/LJCVarName/*'/>
+  public class LJCVarName : IComparable<LJCVarName>
+  {
+    #region Data Properties
+
+    // The method parameter name value.
+    /// <include file='Doc/LJCVarName5.xml'
+    ///  path='members/ParamName/*'/>
+    public string? ParamName { get; set; }
+
+    // The method parameter description text.
+    /// <include file='Doc/LJCVarName5.xml'
+    ///  path='members/ParamText/*'/>
+    public string? ParamText { get; set; }
+
+    // The code short variable name value.
+    /// <include file='Doc/LJCVarName5.xml'
+    ///  path='members/ShortName/*'/>
+    public string? ShortName { get; set; }
+
+    // The full type name value.
+    /// <include file='Doc/LJCVarName5.xml'
+    ///  path='members/TypeName/*'/>
+    public string? TypeName { get; set; }
+    #endregion
+
+    #region Data Class Methods
+
+    // The default sort and search method.
+    /// <include file='Doc/LJCVarName5.xml'
+    ///  path='members/CompareTo/*'/>
+    public int CompareTo(LJCVarName? other)
+    {
+      int retValue;
+
+      if (null == other)
+      {
+        retValue = LJCNetString.CompareGreater;
+      }
+      else
+      {
+        retValue = LJC.CompareNull(ParamName, other.ParamName);
+        if (LJCNetString.CompareNotNullFinal == retValue)
+        {
+          // Not case sensitive.
+          retValue = string.Compare(ParamName, other.ParamName, true);
+        }
+      }
+      return retValue;
+    }
+    #endregion
+  }
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCVarName5.xml -->
+<members>
+  <!-- Class -->
+  <LJCVarName>
+    <summary>
+      Represents variable name usage data.
+    </summary>
+    <syntax>
+      public class LJCVarName
+    </syntax>
+    <returns></returns>
+  </LJCVarName>
+
+  <!-- Properties -->
+  <ParamName>
+    <summary>
+      The method parameter name value.
+    </summary>
+    <syntax>
+      public string? ParamName
+    </syntax>
+    <returns></returns>
+  </ParamName>
+  <ParamText>
+    <summary>
+      The method parameter description text.
+    </summary>
+    <syntax>
+      public string? ParamText
+    </syntax>
+    <returns></returns>
+  </ParamText>
+  <ShortName>
+    <summary>
+      The code short variable name value.
+    </summary>
+    <syntax>
+      public string? ShortName
+    </syntax>
+    <returns></returns>
+  </ShortName>
+  <TypeName>
+    <summary>
+      The full type name value.
+    </summary>
+    <syntax>
+      public string? TypeName
+    </syntax>
+    <returns></returns>
+  </TypeName>
+
+  <!-- Methods -->
+  <CompareTo>
+    <summary>
+      The default sort and search method.
+    </summary>
+    <syntax>
+      public int CompareTo(LJCVarName? other)
+    </syntax>
+    <returns></returns>
+  </CompareTo>
+</members>

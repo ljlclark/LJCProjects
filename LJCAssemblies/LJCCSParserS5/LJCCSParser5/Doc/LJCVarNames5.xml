@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCVarNames5.xml -->
+<members>
+  <!-- Class -->
+  <LJCVarNames>
+    <summary>
+      Represents a collection of name usage items.
+    </summary>
+    <syntax>
+      public class LJCVarNames : List&lt;LJCVarName&gt;
+    </syntax>
+    <returns></returns>
+  </LJCVarNames>
+
+  <!-- Methods -->
+  <Add>
+    <summary>
+      Creates and adds an item.
+    </summary>
+    <param name="paramName"></param>
+    <param name="typeName"></param>
+    <param name="paramText"></param>
+    <param name="shortName"></param>
+    <syntax>
+      public LJCVarName? Add(string? paramName, string typeName
+    </syntax>
+    <returns></returns>
+  </Add>
+  <GetUnique>
+    <summary>
+      Retrieves the matching item.
+    </summary>
+    <param name="paramName"></param>
+    <syntax>
+      public LJCVarName? GetUnique(string paramName)
+    </syntax>
+    <returns></returns>
+  </GetUnique>
+</members>

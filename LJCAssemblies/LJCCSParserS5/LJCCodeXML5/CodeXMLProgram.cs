@@ -1,12 +1,18 @@
-﻿using LJCCodeXMLLib5;
+﻿// Copyright (c) Lester J. Clark and Contributors.
+// Licensed under the MIT License.
+// CodeXMLProgram.cs
+using LJCCodeXMLLib5;
 using LJCNetCommon5;
 
 namespace LJCCodeXML5
 {
+  // Provides classes to create Code XML files.
   internal class CodeXMLProgram
   {
+    // The entry method.
     static void Main(string[] args)
     {
+      // Create default current folder.
       if (!LJC.HasArrayElements(args))
       {
         args = new string[1];
@@ -45,7 +51,6 @@ namespace LJCCodeXML5
         if (Directory.Exists(filePath))
         {
           var fileNames = Directory.GetFiles(filePath, pattern);
-          //files = fileNames.ToList();
           files = [.. fileNames];
         }
 
@@ -156,26 +161,20 @@ namespace LJCCodeXML5
         {
           filePath = path;
         }
-        else
+
+        if (!LJC.HasText(filePath)
+          && Directory.Exists(path))
         {
-          if (Directory.Exists(path))
+          filePath = path;
+          if (!filePath.EndsWith('\\'))
           {
-            filePath = path;
-            if (!filePath.EndsWith('\\'))
-            {
-              filePath += "\\";
-            }
+            filePath += "\\";
           }
         }
 
         if (args.Length > 1)
         {
           pattern = args[1];
-        }
-
-        if (!LJC.HasText(pattern))
-        {
-          pattern = "*.cs";
         }
 
         if (3 == args.Length
