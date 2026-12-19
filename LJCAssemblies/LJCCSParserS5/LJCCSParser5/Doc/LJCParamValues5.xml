@@ -22,7 +22,6 @@
     <param name="paramName"></param>
     <param name="typeName"></param>
     <param name="paramText"></param>
-    <param name="shortName"></param>
     <syntax>
       public LJCVarName? Add(string? paramName, string typeName
     </syntax>
@@ -33,6 +32,7 @@
       Retrieves the matching item.
     </summary>
     <param name="paramName"></param>
+    <param name="typeName"></param>
     <syntax>
       public LJCVarName? GetUnique(string paramName)
     </syntax>

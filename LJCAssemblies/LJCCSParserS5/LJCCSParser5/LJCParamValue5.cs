@@ -22,15 +22,31 @@ namespace LJCCSParser5
     ///  path='members/ParamText/*'/>
     public string? ParamText { get; set; }
 
-    // The code short variable name value.
-    /// <include file='Doc/LJCParamValue5.xml'
-    ///  path='members/ShortName/*'/>
-    public string? ShortName { get; set; }
-
     // The full type name value.
     /// <include file='Doc/LJCParamValue5.xml'
     ///  path='members/TypeName/*'/>
     public string? TypeName { get; set; }
+    #endregion
+
+    #region Constructor Methods
+
+    // Initializes an object instance
+    /// <include file='Doc/LJCParamValue5.xml'
+    ///  path='members/Constructor/*'/>
+    public LJCParamValue()
+    {
+    }
+
+    // Initializes an object instance with the supplied values.
+    /// <include file='Doc/LJCParamValue5.xml'
+    ///  path='members/ParamConstructor/*'/>
+    public LJCParamValue(string paramName, string typeName, string? paramText)
+      : this()
+    {
+      ParamName = paramName;
+      TypeName = typeName;
+      ParamText = paramText;
+    }
     #endregion
 
     #region Data Class Methods
@@ -53,6 +69,10 @@ namespace LJCCSParser5
         {
           // Not case sensitive.
           retValue = string.Compare(ParamName, other.ParamName, true);
+          if (LJCNetString.CompareEqual == retValue)
+          {
+            retValue = string.Compare(TypeName, other.TypeName, true);
+          }
         }
       }
       return retValue;

@@ -52,6 +52,15 @@
     <returns></returns>
   </TypeName>
 
+  <ParamConstructor>
+    <summary>
+      Initializes an object instance with the supplied values.
+    </summary>
+    <param name="paramName"></param>
+    <param name="typeName"></param>
+    <param name="paramText"></param>
+  </ParamConstructor>
+
   <!-- Methods -->
   <CompareTo>
     <summary>

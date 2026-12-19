@@ -3,6 +3,7 @@
 // LJCCodeXMLLib5.cs
 using LJCCSParser5;
 using LJCNetCommon5;
+using LJCTextDataReader5;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
@@ -83,7 +84,7 @@ namespace LJCCodeXMLLib5
 
     private string? Section { get; set; }
 
-    private LJCParamValues ParamValues { get; set; }
+    private LJCParamValues FindParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -94,15 +95,31 @@ namespace LJCCodeXMLLib5
     public LJCCodeXMLLib()
     {
       CSParser = new CSParser();
-      ParamValues = [];
+      SetFindParams();
     }
 
     // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCCodeXMLLib(LJCParamValues varNames) : this()
+    public LJCCodeXMLLib(LJCParamValues findParams) : this()
     {
-      ParamValues = varNames;
+      FindParams = findParams;
+    }
+
+    // Sets the default find values.
+    private void SetFindParams()
+    {
+      FindParams = [];
+      var dataReader = new LJCTextDataReader();
+      dataReader.LJCSetFile("FindParams.txt");
+      while (dataReader.Read())
+      {
+        var paramName = dataReader.GetString("ParamName");
+        var typeName = dataReader.GetString("TypeName");
+        var paramText = dataReader.GetString("ParamText");
+        FindParams.Add(paramName, typeName, paramText);
+      }
+      FindParams.Sort();
     }
     #endregion
 
@@ -170,7 +187,7 @@ namespace LJCCodeXMLLib5
             LJCParamValues paramValues = [];
             if (LJC.HasText(syntax))
             {
-              paramValues = CSParser.Params(syntax, ParamValues);
+              paramValues = CSParser.Params(syntax, FindParams);
             }
 
             var sourceValue = new LJCSourceValue(Name, summary, syntax

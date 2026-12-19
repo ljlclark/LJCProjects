@@ -16,17 +16,6 @@ namespace LJCCSParser5
     ///  path='members/Constructor/*'/>
     public LJCParamValues()
     {
-      SetVarNames();
-    }
-
-    // Sets the param object list.
-    private void SetVarNames()
-    {
-      Add("csParser", "LJCCSParser", "The CS parser object.");
-      Add("index", "int", "The index value.");
-      Add("name", "string", "The item name.");
-      Add("text", "string", "The text value.");
-      Sort();
     }
     #endregion
 
@@ -36,7 +25,7 @@ namespace LJCCSParser5
     /// <include file='Doc/LJCParamValues5.xml'
     ///  path='members/Add/*'/>
     public LJCParamValue? Add(string? paramName, string typeName
-      , string? paramText = null, string? shortName = null)
+      , string? paramText = null)
     {
       LJCParamValue? retName;
 
@@ -45,21 +34,11 @@ namespace LJCCSParser5
         paramText = $"The {typeName} value";
       }
 
-      if (!LJC.HasText(shortName))
-      {
-        shortName = null;
-        if (typeName.StartsWith("LJC"))
-        {
-          shortName = typeName[3..];
-        }
-      }
-
       retName = new LJCParamValue()
       {
         ParamName = paramName,
         TypeName = typeName,
         ParamText = paramText,
-        ShortName = shortName,
       };
 
       var searchName = new LJCParamValue()
@@ -78,13 +57,14 @@ namespace LJCCSParser5
     // Retrieves the matching item.
     /// <include file='Doc/LJCParamValues5.xml'
     ///  path='members/GetUnique/*'/>
-    public LJCParamValue? GetUnique(string paramName)
+    public LJCParamValue? GetUnique(string paramName, string typeName)
     {
       LJCParamValue? retVarName = null;
 
       var searchName = new LJCParamValue()
       {
         ParamName = paramName,
+        TypeName = typeName,
       };
       var searchIndex = BinarySearch(searchName);
       if (searchIndex > 0)

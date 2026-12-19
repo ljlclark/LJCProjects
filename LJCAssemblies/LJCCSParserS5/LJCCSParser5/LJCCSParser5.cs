@@ -530,13 +530,13 @@ namespace LJCCSParser5
             {
               TypeName = typeName
             };
-            var value = values[index + 1];
-            value = value.Replace(",", "");
-            retParam.ParamName = value;
+            var paramName = values[index + 1];
+            paramName = paramName.Replace(",", "");
+            retParam.ParamName = paramName;
 
             if (LJC.HasListItems(findParams))
             {
-              var foundParam = findParams.GetUnique(value);
+              var foundParam = findParams.GetUnique(paramName, typeName);
               if (foundParam != null)
               {
                 retParam.ParamText = foundParam.ParamText;

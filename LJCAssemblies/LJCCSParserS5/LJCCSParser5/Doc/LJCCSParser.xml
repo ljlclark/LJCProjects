@@ -133,7 +133,7 @@
       Gets the param names.
     </summary>
     <param name="methodSyntax">The method syntax.</param>
-    <param name="findParams">The param items.</param>
+    <param name="findParams">The find param items.</param>
     <returns>The collection of param names.</returns>
     <parentGroup>methods</parentGroup>
   </Params>
