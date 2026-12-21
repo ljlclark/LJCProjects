@@ -409,6 +409,14 @@ namespace LJCCSParser5
         //  break;
         //}
 
+        // A constructor has no return type.
+        // Must not be a constructor.
+        token = tokens[currentIndex];
+        if (token.Contains('('))
+        {
+          break;
+        }
+
         // Next token must be the field name.
         if (currentIndex < tokens.Length - 1)
         {
@@ -430,8 +438,9 @@ namespace LJCCSParser5
           currentIndex++;
           token = tokens[currentIndex];
 
-          // Must not be a property.
-          if (token.Contains('{'))
+          // Must not be a property or constructor.
+          if (token.Contains('{')
+            || token.Contains(':'))
           {
             syntax = "";
             retName = "";
@@ -482,6 +491,15 @@ namespace LJCCSParser5
         //  break;
         //}
 
+        // A constructor has no return type.
+        var isConstructor = false;
+        token = tokens[currentIndex];
+        if (token.Contains('('))
+        {
+          isConstructor = true;
+          currentIndex--;
+        }
+
         // Next token must be the method name.
         if (currentIndex < tokens.Length - 1)
         {
@@ -490,7 +508,22 @@ namespace LJCCSParser5
           if (token.Contains('('))
           {
             syntax = Syntax(beginStatement);
-            retName = ScrubMethodName(token);
+            var name = ScrubMethodName(token);
+            if (isConstructor)
+            {
+              var parms = Params(syntax);
+              name = "Constructor";
+              if (LJC.HasListItems(parms))
+              {
+                name = "ParamConstructor";
+                if ("item" == name
+                  || "items" == name)
+                {
+                  name = "CopyConstructor";
+                }
+              }
+            }
+            retName = name;
           }
         }
         break;
@@ -524,26 +557,30 @@ namespace LJCCSParser5
         for (int index = 0; index < values.Length; index++)
         {
           var typeName = values[index];
-          if (IsType(typeName))
+          var retParam = new LJCParamValue
           {
-            var retParam = new LJCParamValue
-            {
-              TypeName = typeName
-            };
-            var paramName = values[index + 1];
-            paramName = paramName.Replace(",", "");
-            retParam.ParamName = paramName;
+            TypeName = typeName
+          };
 
-            if (LJC.HasListItems(findParams))
-            {
-              var foundParam = findParams.GetUnique(paramName, typeName);
-              if (foundParam != null)
-              {
-                retParam.ParamText = foundParam.ParamText;
-              }
-            }
-            retParams.Add(retParam);
+          if (index + 1 >= values.Length)
+          {
+            break;
           }
+
+          index++;
+          var paramName = values[index];
+          paramName = paramName.Replace(",", "");
+          retParam.ParamName = paramName;
+
+          if (LJC.HasListItems(findParams))
+          {
+            var foundParam = findParams.GetUnique(paramName, typeName);
+            if (foundParam != null)
+            {
+              retParam.ParamText = foundParam.ParamText;
+            }
+          }
+          retParams.Add(retParam);
         }
         break;
       }

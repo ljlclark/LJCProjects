@@ -64,12 +64,11 @@ namespace LJCCodeXML5
           // Create the XML file name.
           var xmlFileName = Path.GetFileNameWithoutExtension(file);
           var xmlFileSpec = $@"{docFolder}\{xmlFileName}.xml";
-          //var xmlFileSpec = IncrementNameIndex(xmlFileName, docFolder);
 
           if (File.Exists(xmlFileSpec))
           {
-            Console.WriteLine($"File {xmlFileSpec} already exists.");
             exists = true;
+            Console.WriteLine($"File {xmlFileSpec} already exists.");
           }
           File.WriteAllText(xmlFileSpec, xml);
         }
@@ -79,20 +78,6 @@ namespace LJCCodeXML5
         }
         break;
       }
-    }
-
-    // Increments the file name index.
-    private static string IncrementNameIndex(string fileName, string docFolder)
-    {
-      var retFileSpec = $@"{docFolder}\{fileName}.xml";
-
-      var index = 0;
-      while (File.Exists(retFileSpec))
-      {
-        index++;
-        retFileSpec = $@"{docFolder}\{fileName}{index}.xml";
-      }
-      return retFileSpec;
     }
 
     // Checks the args syntax.
