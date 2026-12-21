@@ -52,6 +52,26 @@ namespace LJCNetCommon5
       return retValue;
     }
 
+    // Increments the file name index.
+    /// <include file='Doc/LJCNetFile.xml'
+    ///  path='members/IncrementFileIndex/*'/>
+    public static string IncrementFileIndex(string fileSpec)
+    {
+      var retFileSpec = fileSpec;
+
+      var folder = Path.GetDirectoryName(fileSpec);
+      var fileName = Path.GetFileNameWithoutExtension(fileSpec);
+      var extension = Path.GetExtension(fileSpec);
+
+      var index = 0;
+      while (File.Exists(retFileSpec))
+      {
+        index++;
+        retFileSpec = $@"{folder}\{fileName}{index}{extension}";
+      }
+      return retFileSpec;
+    }
+
     // Get all text lines from a file.
     /// <include file='Doc/LJCNetFile.xml'
     ///  path='members/ReadAllLines/*'/>
