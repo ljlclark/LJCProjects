@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J.Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- ColorSetting.xml -->
+<members>
+  <!-- Class -->
+  <ColorSetting>
+    <summary>
+      The ColorSetting data class.
+    </summary>
+    <remarks>
+      Contains the syntax Color for a line at LineIndex starting at BeginIndex
+      and going for TextLength.
+    </remarks>
+  </ColorSetting>
+  
+  <!-- Properties -->
+  <BeginIndex>
+    <summary>
+      Gets or sets the text begin index.
+    </summary>
+  </BeginIndex>
+  <Color>
+    <summary>
+      Gets or sets the text color.
+    </summary>
+  </Color>
+  <LineIndex>
+    <summary>
+      Gets or sets the line index value.
+    </summary>
+  </LineIndex>
+  <TextLength>
+    <summary>
+      Gets or sets the text length.
+    </summary>
+  </TextLength>
+  
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+  </Constructor>
+  <ParamConstructor>
+    <summary>
+      Initializes an object instance with the supplied values.
+    </summary>
+    <param name="lineIndex">The line index.</param>
+    <param name="beginIndex">The text begin index.</param>
+    <param name="textLength">The text length.</param>
+    <param name="color">The text syntax color.</param>
+  </ParamConstructor>
+</members>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J.Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- ControlCommon.xml -->
+<members>
+  <!-- Class -->
+  <ControlCommon>
+    <summary>
+      Provides common WinForm control methods.
+    </summary>
+  </ControlCommon>
+  
+  <!-- Static Methods -->
+  <AverageCharWidth1>
+    <summary>
+      Calculates using a supplied text and control font.
+    </summary>
+    <param name="control">The source control.</param>
+    <param name="text">The source text.</param>
+    <returns>The average character width.</returns>
+  </AverageCharWidth1>
+  <AverageCharWidth2>
+    <summary>
+      Calculates using text consisting of possible letters (A-Z) or (a-z).
+    </summary>
+    <param name="control">The source control.</param>
+    <param name="textLength">The text length.</param>
+    <param name="estimatedCapsCount">The potential number of capital letters.</param>
+  </AverageCharWidth2>
+  <TextUnitWidth1>
+    <summary>
+      The text length in page units.
+    </summary>
+    <param name="control">The source control.</param>
+    <param name="text">The source text.</param>
+    <returns>The text width.</returns>
+  </TextUnitWidth1>
+  <TextUnitWidth2>
+    <summary>
+      Calculates using text consisting of possible letters (A-Z) or (a-z).
+    </summary>
+    <param name="control">The source control.</param>
+    <param name="textLength">The text length.</param>
+    <param name="estimatedCapsCount">The potential number of capital letters.</param>
+    <returns>The calculated text width.</returns>
+  </TextUnitWidth2>
+</members>

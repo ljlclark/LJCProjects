@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J.Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- ControlValues.xml -->
+<members>
+  <!-- Class -->
+  <ColorSettings>
+    <summary>
+      A Collection of ColorSetting items.
+    </summary>
+  </ColorSettings>
+  
+  <!-- Collection Data Methods -->
+  <Add>
+    <summary>
+      Creates and adds the object from the provided values.
+    </summary>
+    <param name="controlName"></param>
+    <param name="left"></param>
+    <param name="top"></param>
+    <param name="width"></param>
+    <param name="height"></param>
+    <returns>A reference to the created object.</returns>
+  </Add>
+  
+  <!-- Search Methods -->
+  <LJCSearchName>
+    <summary>
+      Retrieve the collection element by name.
+    </summary>
+    <param name="name">The item control name.</param>
+    <returns>The matching item.</returns>
+  </LJCSearchName>
+</members>

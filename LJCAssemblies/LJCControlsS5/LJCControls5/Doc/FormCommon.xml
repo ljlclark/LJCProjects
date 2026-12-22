@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J.Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- FormCommon.xml -->
+<members>
+  <!-- Class -->
+  <FormCommon>
+    <summary>
+      Provides common WinForms methods.
+    </summary>
+  </FormCommon>
+  
+  <!-- General Methods -->
+  <CreateTablesPrompt>
+    <summary>
+      Verify create of missing tables.
+    </summary>
+    <param name="exceptionMessage">The exception message.</param>
+    <param name="fileSpecs">The file specs array.</param>
+    <returns>true if "yes"; otherwise, false.</returns>
+  </CreateTablesPrompt>
+  <DefaultMinusOne>
+    <summary>
+      Defaults a numeric value to negative one if null.
+    </summary>
+    <param name="value">The value object.</param>
+    <returns>The string value.</returns>
+  </DefaultMinusOne>
+  <DefaultZero>
+    <summary>
+      Defaults a numeric value to Zero if value is null.
+    </summary>
+    <param name="value">The value object.</param>
+    <returns>The string value.</returns>
+  </DefaultZero>
+  <NonSortable>
+    <summary>
+     Sets the grid columns to not sortable. 
+    </summary>
+    <param name="grid">The DataGridView control.</param>
+  </NonSortable>
+</members>

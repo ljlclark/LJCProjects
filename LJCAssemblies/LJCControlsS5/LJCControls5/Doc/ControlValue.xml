@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J.Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- ControlValue.xml -->
+<members>
+  <!-- Class -->
+  <ControlValue>
+    <summary>
+      Represents a controls position and size.
+    </summary>
+  </ControlValue>
+  
+  <!-- Properties -->
+  <ControlName>
+    <summary>
+      Gets or sets the controlName value.
+    </summary>
+  </ControlName>
+  <Height>
+    <summary>
+      Gets or sets the Height value.
+    </summary>
+  </Height>
+  <Left>
+    <summary>
+      Gets or sets the Left value.
+    </summary>
+  </Left>
+  <Top>
+    <summary>
+      Gets or sets the Top value.
+    </summary>
+  </Top>
+  <Width>
+    <summary>
+      Gets or sets the Width value.
+    </summary>
+  </Width>
+  
+  <!-- Data Class Methods -->
+  <ToString>
+    <summary>
+      The object identifier string.
+    </summary>
+    <returns>The string value.</returns>
+  </ToString>
+  <CompareTo>
+    <summary>
+      Provides the default IComparable Sort functionality.
+    </summary>
+    <param name="other">The "Compare To" object.</param>
+    <returns>The item order value.</returns>
+  </CompareTo>
+</members>

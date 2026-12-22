@@ -19,6 +19,9 @@
     <Reference Include="LJCNetCommon5">
       <HintPath>..\External\LJCNetCommon5.dll</HintPath>
     </Reference>
+    <Reference Include="LJCTextDataReader5">
+      <HintPath>..\External\LJCTextDataReader5.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

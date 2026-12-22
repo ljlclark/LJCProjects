@@ -83,8 +83,10 @@ namespace LJCCodeXMLLib5
     // Gets or sets the declaration name.
     private string? Name { get; set; }
 
+    // Gets or sets the declaration section.
     private string? Section { get; set; }
 
+    // Gets or sets the lookup params.
     private LJCParamValues FindParams { get; set; } = null!;
     #endregion
 
@@ -96,7 +98,6 @@ namespace LJCCodeXMLLib5
     public LJCCodeXMLLib()
     {
       CSParser = new CSParser();
-      SetFindParams();
     }
 
     // Initializes an object instance with the supplied values.
@@ -105,22 +106,6 @@ namespace LJCCodeXMLLib5
     public LJCCodeXMLLib(LJCParamValues findParams) : this()
     {
       FindParams = findParams;
-    }
-
-    // Sets the default find values.
-    private void SetFindParams()
-    {
-      FindParams = [];
-      var dataReader = new LJCTextDataReader();
-      dataReader.LJCSetFile("FindParams.txt");
-      while (dataReader.Read())
-      {
-        var paramName = dataReader.GetString("ParamName");
-        var typeName = dataReader.GetString("TypeName");
-        var paramText = dataReader.GetString("ParamText");
-        FindParams.Add(paramName, typeName, paramText);
-      }
-      FindParams.Sort();
     }
     #endregion
 

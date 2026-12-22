@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
 // CodeXMLProgram.cs
-using LJCCodeXMLLib5;
 using LJCNetCommon5;
+using CodeXML = LJCCodeXML5.LJCCodeXML;
 
 namespace LJCCodeXML5
 {
@@ -28,55 +28,23 @@ namespace LJCCodeXML5
       //  args[1] = "*.cs";
       //}
 
-      while (true)
+      if (!IsShowSyntax(args))
       {
-        if (IsShowSyntax(args))
-        {
-          break;
-        }
-        SetVars(args, out string? filePath, out string pattern
+        SetVars(args, out string filePath, out string pattern
           , out string docOutput);
 
-        // Create the folder.
+        // Create the doc folder.
         var docFolder = Path.GetDirectoryName(filePath);
         docFolder += $@"\{docOutput}\";
         LJCNetFile.CreateFolder(docFolder);
 
-        // Create the file list.
-        List<string> files = [];
-        if (File.Exists(filePath))
-        {
-          files.Add(filePath);
-        }
-        if (Directory.Exists(filePath))
-        {
-          var fileNames = Directory.GetFiles(filePath, pattern);
-          files = [.. fileNames];
-        }
-
-        // Process the files.
-        var exists = false;
-        var codeXML = new LJCCodeXMLLib();
-        foreach (var file in files)
-        {
-          var xml = codeXML.CreateXML(file);
-
-          // Create the XML file name.
-          var xmlFileName = Path.GetFileNameWithoutExtension(file);
-          var xmlFileSpec = $@"{docFolder}\{xmlFileName}.xml";
-
-          if (File.Exists(xmlFileSpec))
-          {
-            exists = true;
-            Console.WriteLine($"File {xmlFileSpec} already exists.");
-          }
-          File.WriteAllText(xmlFileSpec, xml);
-        }
-        if (exists)
+        // Write the XML file(s).
+        var codeXML = new CodeXML();
+        var files = CodeXML.FileList(filePath, pattern);
+        if (codeXML.CreateFiles(files, docFolder))
         {
           Console.ReadKey();
         }
-        break;
       }
     }
 
@@ -87,7 +55,7 @@ namespace LJCCodeXML5
 
       while (true)
       {
-        if (!SetVars(args, out string? _, out string _
+        if (!SetVars(args, out string _, out string _
           , out string docOutput))
         {
           retShow = true;
@@ -123,12 +91,12 @@ namespace LJCCodeXML5
     }
 
     // Sets the variable values.
-    private static bool SetVars(string[] args, out string? filePath
+    private static bool SetVars(string[] args, out string filePath
       , out string pattern, out string docFolder)
     {
       var retValue = false;
 
-      filePath = null;
+      filePath = "";
       pattern = "*.cs";
       docFolder = "DocOutput";
 
