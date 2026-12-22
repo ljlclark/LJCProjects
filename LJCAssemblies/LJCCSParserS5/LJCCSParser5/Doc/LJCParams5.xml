@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright (c) Lester J. Clark and Contributors. -->
 <!-- Licensed under the MIT License. -->
-<!-- LJCVarNames5.xml -->
+<!-- LJCParams5.xml -->
 <members>
   <!-- Class -->
-  <LJCVarNames>
+  <LJCParams>
     <summary>
       Represents a collection of name usage items.
     </summary>
     <syntax>
-      public class LJCVarNames : List&lt;LJCVarName&gt;
+      public class LJCParams : List&lt;LJCParam&gt;
     </syntax>
     <returns></returns>
-  </LJCVarNames>
+  </LJCParams>
 
   <!-- Methods -->
   <Add>
     <summary>
       Creates and adds an item.
     </summary>
-    <param name="paramName"></param>
+    <param name="name"></param>
     <param name="typeName"></param>
-    <param name="paramText"></param>
+    <param name="text"></param>
     <syntax>
-      public LJCVarName? Add(string? paramName, string typeName
+      public LJCParam? Add(string? name, string typeName
     </syntax>
     <returns></returns>
   </Add>
@@ -31,10 +31,10 @@
     <summary>
       Retrieves the matching item.
     </summary>
-    <param name="paramName"></param>
+    <param name="name"></param>
     <param name="typeName"></param>
     <syntax>
-      public LJCVarName? GetUnique(string paramName)
+      public LJCParam? GetUnique(string name)
     </syntax>
     <returns></returns>
   </GetUnique>

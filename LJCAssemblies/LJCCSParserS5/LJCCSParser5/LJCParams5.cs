@@ -1,20 +1,20 @@
 ﻿// Copyright (c) Lester J. Clark and Contributors.
 // Licensed under the MIT License.
-// LJCParamValues5.cs
+// LJCParams5.cs
 using LJCNetCommon5;
 
 namespace LJCCSParser5
 {
   // Represents a collection of name usage items.
-  /// <include file='Doc/LJCParamValues5.xml'
-  ///  path='members/LJCParamValues/*'/>
-  public class LJCParamValues : List<LJCParamValue>
+  /// <include file='Doc/LJCParams5.xml'
+  ///  path='members/LJCParams/*'/>
+  public class LJCParams : List<LJCParam>
   {
     #region Constructor Methods
 
-    /// <include file='Doc/LJCParamValues5.xml'
+    /// <include file='Doc/LJCParams5.xml'
     ///  path='members/Constructor/*'/>
-    public LJCParamValues()
+    public LJCParams()
     {
     }
     #endregion
@@ -22,28 +22,28 @@ namespace LJCCSParser5
     #region Collection Data Methods
 
     // Creates and adds an item.
-    /// <include file='Doc/LJCParamValues5.xml'
+    /// <include file='Doc/LJCParams5.xml'
     ///  path='members/Add/*'/>
-    public LJCParamValue? Add(string? paramName, string typeName
-      , string? paramText = null)
+    public LJCParam? Add(string? name, string typeName
+      , string? text = null)
     {
-      LJCParamValue? retName;
+      LJCParam? retName;
 
-      if (!LJC.HasText(paramText))
+      if (!LJC.HasText(text))
       {
-        paramText = $"The {typeName} value";
+        text = $"The {typeName} value";
       }
 
-      retName = new LJCParamValue()
+      retName = new LJCParam()
       {
-        ParamName = paramName,
+        Name = name,
         TypeName = typeName,
-        ParamText = paramText,
+        Text = text,
       };
 
-      var searchName = new LJCParamValue()
+      var searchName = new LJCParam()
       {
-        ParamName = paramName,
+        Name = name,
       };
       var searchIndex = BinarySearch(searchName);
       if (searchIndex < 0)
@@ -55,15 +55,16 @@ namespace LJCCSParser5
     }
 
     // Retrieves the matching item.
-    /// <include file='Doc/LJCParamValues5.xml'
+    /// <include file='Doc/LJCParams5.xml'
     ///  path='members/GetUnique/*'/>
-    public LJCParamValue? GetUnique(string paramName, string typeName)
+    public LJCParam? GetUnique(string name, string typeName)
     {
-      LJCParamValue? retVarName = null;
+      LJCParam? retVarName = null;
 
-      var searchName = new LJCParamValue()
+      typeName = typeName.Replace("?", "");
+      var searchName = new LJCParam()
       {
-        ParamName = paramName,
+        Name = name,
         TypeName = typeName,
       };
       var searchIndex = BinarySearch(searchName);

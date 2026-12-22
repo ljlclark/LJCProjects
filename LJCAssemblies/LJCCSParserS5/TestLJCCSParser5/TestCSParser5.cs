@@ -22,26 +22,25 @@ namespace TestLJCCSParser5
       if (LJC.HasText(value.Name))
       {
         var hb = new LJCHTMLBuilder2();
-        hb.Line();
         hb.Begin(value.Name);
 
         if (LJC.HasText(value.Summary))
         {
           hb.Begin("summary");
           var wrapped = hb.GetWrapped(value.Summary);
-          hb.Text(wrapped);
+          hb.Text(wrapped, false);
           hb.End("summary");
         }
 
         if (LJC.HasListItems(value.Parameters))
         {
           var attribs = new LJCAttributes();
-          foreach (LJCParamValue param in value.Parameters)
+          foreach (LJCParam param in value.Parameters)
           {
-            if (LJC.HasText(param.ParamName))
+            if (LJC.HasText(param.Name))
             {
-              attribs.Reset("name", param.ParamName);
-              hb.Create("param", null, attribs);
+              attribs.Reset("name", param.Name);
+              hb.Create("param", param.Text, attribs);
             }
           }
         }
@@ -63,7 +62,7 @@ namespace TestLJCCSParser5
 
     // Creates the HTML.
     private static string? MethodHTML(string? name, string? syntax, string? summary
-      , LJCParamValues? parms = null, string? returns = null)
+      , LJCParams? parms = null, string? returns = null)
     {
       string? retHTML = null;
 
@@ -113,7 +112,7 @@ namespace TestLJCCSParser5
           attribs.Reset("class", "Text");
           foreach (var parm in parms)
           {
-            hb.Create("div", $"{parm.ParamName} - ", attribs);
+            hb.Create("div", $"{parm.Name} - {parm.Text}", attribs);
           }
         }
 
@@ -238,10 +237,13 @@ namespace TestLJCCSParser5
 
     #region Properties
 
+    // Gets or sets the lookup params.
+    private LJCParams FindParams { get; set; }
+
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
 
-    public LJCParamValues VarNames { get; set; } = null!;
+    public LJCParams VarNames { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -250,6 +252,7 @@ namespace TestLJCCSParser5
     public TestCSParser()
     {
       TestCommon = new LJCTestCommon("LJCCSParser");
+      FindParams = CSParser.FindParams();
       Run();
     }
 
@@ -567,23 +570,21 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax);
+          var parameters = csParser.Params(syntax, FindParams);
 
-          MethodHTML(name, syntax, summary, parameters);
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , parameters);
           var xml = CreateXML(sourceValue);
           if (6 == declareIndex)
           {
+            MethodHTML(name, syntax, summary, parameters);
             Console.WriteLine(xml);
           }
 
-          // *** Begin *** Other Testing
-          var codeXML = new LJCCodeXMLLib();
-          var fileSpec = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
-          var xmlFileString = codeXML.CreateXML(fileSpec);
-          File.WriteAllText("LJCCSParser.xml", xmlFileString);
-          // *** End ***
+          //var codeXML = new LJCCodeXMLLib(FindParams);
+          //var fileSpec = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
+          //var xmlFileString = codeXML.CreateXML(fileSpec);
+          //File.WriteAllText("LJCCSParser.xml", xmlFileString);
 
           var result = name;
           var compare = "MethodName";
@@ -642,7 +643,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax);
+          var parameters = csParser.Params(syntax, FindParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , parameters);

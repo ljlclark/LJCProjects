@@ -2,9 +2,11 @@
 // Licensed under the MIT License.
 // LJCCSParser.cs
 using LJCNetCommon5;
+using LJCTextDataReader5;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
 
 namespace LJCCSParser5
 {
@@ -40,6 +42,25 @@ namespace LJCCSParser5
         }
       }
       return retStatement;
+    }
+
+    // Sets the default find values.
+    /// <include file='Doc/LJCCSParser.xml'
+    ///  path='members/GetFindParams/*'/>
+    public static LJCParams FindParams(string fileSpec = "FindParams.txt")
+    {
+      LJCParams retParams = [];
+      var dataReader = new LJCTextDataReader();
+      dataReader.LJCSetFile(fileSpec);
+      while (dataReader.Read())
+      {
+        var name = dataReader.GetString("Name");
+        var typeName = dataReader.GetString("TypeName");
+        var text = dataReader.GetString("Text");
+        retParams.Add(name, typeName, text);
+      }
+      retParams.Sort();
+      return retParams;
     }
 
     // Checks if Class, Method or Property declaration.
@@ -250,6 +271,19 @@ namespace LJCCSParser5
         retName = propertyNode.Identifier.ValueText;
       }
       return retName;
+    }
+
+    // Checks if the next token is available.
+    private static bool HasNextToken(string[] values, int index)
+    {
+      bool retValue = true;
+
+      // Next value is not available.
+      if (index + 1 >= values.Length)
+      {
+        retValue = false;
+      }
+      return retValue;
     }
 
     // Gets the method name.
@@ -534,10 +568,10 @@ namespace LJCCSParser5
     // Gets the param names.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/Params/*'/>
-    public LJCParamValues Params(string? methodSyntax
-      , LJCParamValues? findParams = null)
+    public LJCParams Params(string? methodSyntax
+      , LJCParams? findParams = null)
     {
-      var retParams = new LJCParamValues();
+      var retParams = new LJCParams();
 
       while (true)
       {
@@ -557,12 +591,23 @@ namespace LJCCSParser5
         for (int index = 0; index < values.Length; index++)
         {
           var typeName = values[index];
-          var retParam = new LJCParamValue
+          if ("ref" == typeName
+            || "out" == typeName)
+          {
+            if (!HasNextToken(values, index))
+            {
+              break;
+            }
+            index++;
+            typeName = values[index];
+          }
+          var retParam = new LJCParam
           {
             TypeName = typeName
           };
 
-          if (index + 1 >= values.Length)
+          //if (index + 1 >= values.Length)
+          if (!HasNextToken(values, index))
           {
             break;
           }
@@ -570,14 +615,14 @@ namespace LJCCSParser5
           index++;
           var paramName = values[index];
           paramName = paramName.Replace(",", "");
-          retParam.ParamName = paramName;
+          retParam.Name = paramName;
 
           if (LJC.HasListItems(findParams))
           {
             var foundParam = findParams.GetUnique(paramName, typeName);
             if (foundParam != null)
             {
-              retParam.ParamText = foundParam.ParamText;
+              retParam.Text = foundParam.Text;
             }
           }
           retParams.Add(retParam);

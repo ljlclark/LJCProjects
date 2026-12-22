@@ -4,7 +4,7 @@
 using LJCCodeXMLLib5;
 using LJCCSParser5;
 using LJCNetCommon5;
-using LJCTextDataReader5;
+using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace LJCCodeXML5
 {
@@ -42,7 +42,7 @@ namespace LJCCodeXML5
     private LJCCodeXMLLib CodeXMLLib { get; set; }
 
     // Gets or sets the lookup params.
-    private LJCParamValues FindParams { get; set; } = null!;
+    private LJCParams FindParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -52,24 +52,8 @@ namespace LJCCodeXML5
     ///  path='members/Constructor/*'/>
     public LJCCodeXML()
     {
-      SetFindParams();
+      FindParams = CSParser.FindParams();
       CodeXMLLib = new LJCCodeXMLLib(FindParams);
-    }
-
-    // Sets the default find values.
-    private void SetFindParams()
-    {
-      FindParams = [];
-      var dataReader = new LJCTextDataReader();
-      dataReader.LJCSetFile("FindParams.txt");
-      while (dataReader.Read())
-      {
-        var paramName = dataReader.GetString("ParamName");
-        var typeName = dataReader.GetString("TypeName");
-        var paramText = dataReader.GetString("ParamText");
-        FindParams.Add(paramName, typeName, paramText);
-      }
-      FindParams.Sort();
     }
     #endregion
 

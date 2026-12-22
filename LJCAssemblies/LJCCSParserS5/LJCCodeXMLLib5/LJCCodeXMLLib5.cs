@@ -43,13 +43,13 @@ namespace LJCCodeXMLLib5
         if (LJC.HasListItems(value.Parameters))
         {
           var attribs = new LJCAttributes();
-          foreach (LJCParamValue param in value.Parameters)
+          foreach (LJCParam param in value.Parameters)
           {
-            if (LJC.HasText(param.ParamName))
+            if (LJC.HasText(param.Name))
             {
-              var paramName = LJC.XmlEncode(param.ParamName);
+              var paramName = LJC.XmlEncode(param.Name);
               attribs.Reset("name", paramName!);
-              hb.Create("param", param.ParamText, attribs);
+              hb.Create("param", param.Text, attribs);
             }
           }
         }
@@ -87,7 +87,7 @@ namespace LJCCodeXMLLib5
     private string? Section { get; set; }
 
     // Gets or sets the lookup params.
-    private LJCParamValues FindParams { get; set; } = null!;
+    private LJCParams FindParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -103,7 +103,7 @@ namespace LJCCodeXMLLib5
     // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCCodeXMLLib(LJCParamValues findParams) : this()
+    public LJCCodeXMLLib(LJCParams findParams) : this()
     {
       FindParams = findParams;
     }
@@ -170,7 +170,7 @@ namespace LJCCodeXMLLib5
           {
             string? summary = CSParser.Summary(lines, index);
 
-            LJCParamValues paramValues = [];
+            LJCParams paramValues = [];
             if (LJC.HasText(syntax))
             {
               paramValues = CSParser.Params(syntax, FindParams);

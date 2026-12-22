@@ -1,47 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright (c) Lester J. Clark and Contributors. -->
 <!-- Licensed under the MIT License. -->
-<!-- LJCVarName5.xml -->
+<!-- LJCParam5.xml -->
 <members>
   <!-- Class -->
-  <LJCVarName>
+  <LJCParam>
     <summary>
       Represents variable name usage data.
     </summary>
     <syntax>
-      public class LJCVarName
+      public class LJCParam
     </syntax>
     <returns></returns>
-  </LJCVarName>
+  </LJCParam>
 
   <!-- Properties -->
-  <ParamName>
+  <Name>
     <summary>
       The method parameter name value.
     </summary>
     <syntax>
-      public string? ParamName
+      public string? Name
     </syntax>
     <returns></returns>
-  </ParamName>
-  <ParamText>
+  </Name>
+  <Text>
     <summary>
       The method parameter description text.
     </summary>
     <syntax>
-      public string? ParamText
+      public string? Text
     </syntax>
     <returns></returns>
-  </ParamText>
-  <ShortName>
-    <summary>
-      The code short variable name value.
-    </summary>
-    <syntax>
-      public string? ShortName
-    </syntax>
-    <returns></returns>
-  </ShortName>
+  </Text>
   <TypeName>
     <summary>
       The full type name value.
@@ -56,9 +47,9 @@
     <summary>
       Initializes an object instance with the supplied values.
     </summary>
-    <param name="paramName"></param>
+    <param name="name"></param>
     <param name="typeName"></param>
-    <param name="paramText"></param>
+    <param name="text"></param>
   </ParamConstructor>
 
   <!-- Methods -->
