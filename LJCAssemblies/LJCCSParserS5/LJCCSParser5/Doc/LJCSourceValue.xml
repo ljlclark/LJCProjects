@@ -52,6 +52,7 @@
     <param name="name">The declaration name.</param>
     <param name="summary">The declaration summary.</param>
     <param name="syntax">The declaration syntax.</param>
+    <param name="hasReturn">Indicates if the method has a return value.</param>
     <param name="parameters">The declaration parameters.</param>
     <parentGroup>constructor</parentGroup>
   </ParamConstructor>

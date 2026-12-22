@@ -52,7 +52,10 @@ namespace TestLJCCSParser5
           hb.End("syntax");
         }
 
-        hb.Create("returns", "");
+        if (value.HasReturn)
+        {
+          hb.Create("returns", "");
+        }
 
         hb.End(value.Name);
         retXML = hb.ToString();
@@ -564,7 +567,8 @@ namespace TestLJCCSParser5
 
           // Test Methods            
           // Get the name, syntax, summary and params with CSParser.
-          var name = csParser.MethodName(beginStatement, out string syntax);
+          var name = csParser.MethodName(beginStatement, out string syntax
+            , out bool hasReturn);
           if (!LJC.HasText(name))
           {
             continue;
@@ -573,7 +577,7 @@ namespace TestLJCCSParser5
           var parameters = csParser.Params(syntax, FindParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
-            , parameters);
+            , hasReturn, parameters);
           var xml = CreateXML(sourceValue);
           if (6 == declareIndex)
           {
@@ -637,7 +641,8 @@ namespace TestLJCCSParser5
 
           // Test Methods            
           // Get the name, syntax, summary and params with Roslyn.
-          var name = CSParser.TreeMethodName(beginStatement, out string syntax);
+          var name = CSParser.TreeMethodName(beginStatement, out string syntax
+            , out bool hasReturn);
           if (!LJC.HasText(name))
           {
             continue;
@@ -646,7 +651,7 @@ namespace TestLJCCSParser5
           var parameters = csParser.Params(syntax, FindParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
-            , parameters);
+            , hasReturn, parameters);
           var xml = CreateXML(sourceValue);
           if (6 == declareIndex)
           {

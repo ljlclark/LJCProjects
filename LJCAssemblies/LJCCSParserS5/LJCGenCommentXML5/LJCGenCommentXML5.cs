@@ -78,12 +78,14 @@ namespace LJCGenCommentXML5
             }
 
             // Get the name, syntax, summary and params with CSParser.
-            name = CSParser.MethodName(beginStatement, out syntax);
+            name = CSParser.MethodName(beginStatement, out syntax
+              , out bool hasReturn);
             if (LJC.HasText(name))
             {
               summary = LJCCSParser.Summary(lines, index);
               parms = CSParser.Params(syntax, []);
               LJC.HasText(syntax); // Testing
+              if (hasReturn) { }; // testing
               LJC.HasText(summary); // Testing
               LJC.HasListItems(parms); // Testing
               break;

@@ -12,6 +12,11 @@ namespace LJCCSParser5
   {
     #region Properties
 
+    // Gets or sets an indicator if the method has a return value.
+    /// <include file='Doc/LJCSourceValue.xml'
+    ///  path='members/HasReturn/*'/>
+    public bool HasReturn { get; set; }
+
     // Gets or sets the declaration name.
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/Name/*'/>
@@ -47,11 +52,12 @@ namespace LJCCSParser5
     /// <include file='Doc/LJCSourceValue.xml'
     ///  path='members/ParamConstructor/*'/>
     public LJCSourceValue(string? name, string summary, string? syntax
-      , LJCParams? parameters = null) : this()
+      , bool hasReturn = false, LJCParams? parameters = null) : this()
     {
       Name = name;
       Summary = summary;
       Syntax = syntax;
+      HasReturn = hasReturn;
       if (LJC.HasListItems(parameters))
       {
         Parameters = parameters;

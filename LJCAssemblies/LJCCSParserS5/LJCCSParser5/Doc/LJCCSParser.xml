@@ -61,6 +61,9 @@
     </summary>
     <param name="beginStatement">The source line.</param>
     <param name="syntax">The returned syntax text.</param>
+    <param name="hasReturn">
+      true if the method has a return value; otherwise, false.
+    </param>
     <returns>
       The method name if the line contains a method definition; otherwise null.
     </returns>
@@ -123,6 +126,9 @@
     </summary>
     <param name="beginStatement">The source line.</param>
     <param name="syntax">The returned syntax text.</param>
+    <param name="hasReturn">
+      true if the method has a return value; otherwise, false.
+    </param>
     <returns>
       The method name if the line contains a method definition; otherwise null.
     </returns>

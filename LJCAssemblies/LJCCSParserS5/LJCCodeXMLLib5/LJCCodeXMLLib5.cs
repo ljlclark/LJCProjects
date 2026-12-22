@@ -159,9 +159,10 @@ namespace LJCCodeXMLLib5
           {
             SetField(line, hb, out syntax);
           }
+          bool hasReturn = false;
           if (!LJC.HasText(Name))
           {
-            SetMethod(line, hb, out syntax);
+            SetMethod(line, hb, out syntax, out hasReturn);
           }
 
           // Create the member node.
@@ -177,7 +178,7 @@ namespace LJCCodeXMLLib5
             }
 
             var sourceValue = new LJCSourceValue(Name, summary, syntax
-              , paramValues);
+              , hasReturn, paramValues);
             var indentCount = hb.IndentLength() / hb.IndentCharCount;
             text = MemberNode(sourceValue, indentCount);
             hb.Text(text, false);
@@ -228,9 +229,10 @@ namespace LJCCodeXMLLib5
     // Get the method declaration XML.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/SetMethod/*'/>
-    public void SetMethod(string line, Builder2 hb, out string syntax)
+    public void SetMethod(string line, Builder2 hb, out string syntax
+      , out bool hasReturn)
     {
-      Name = CSParser.MethodName(line, out syntax);
+      Name = CSParser.MethodName(line, out syntax, out hasReturn);
       if (LJC.HasText(Name)
         && LJC.HasText(CurrentClass)
         && Section != "Methods")

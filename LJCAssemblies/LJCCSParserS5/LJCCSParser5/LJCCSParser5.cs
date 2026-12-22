@@ -231,13 +231,14 @@ namespace LJCCSParser5
 
     // Gets the class name and syntax with Roslyn.
     /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/TreeClassName/*'/>
+    ///  path='members/TreeMethodName/*'/>
     public static string? TreeMethodName(string beginStatement
-      , out string syntax)
+      , out string syntax, out bool hasReturn)
     {
       string? retName = null;
 
       syntax = "";
+      hasReturn = false;
 
       // Get the syntax and name with Roslyn.
       var node = SyntaxFactory.ParseMemberDeclaration(beginStatement);
@@ -246,6 +247,11 @@ namespace LJCCSParser5
       {
         var methodNode = (MethodDeclarationSyntax)node;
         syntax = Syntax(methodNode.ToString());
+        if (methodNode.ReturnType is PredefinedTypeSyntax predefinedType
+          && !predefinedType.Keyword.IsKind(SyntaxKind.VoidKeyword))
+        {
+          hasReturn = true;
+        }
         retName = methodNode.Identifier.ValueText;
       }
       return retName;
@@ -488,11 +494,13 @@ namespace LJCCSParser5
     // Attempts to parse a method name.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/MethodName/*'/>
-    public string? MethodName(string beginStatement, out string syntax)
+    public string? MethodName(string beginStatement, out string syntax
+      , out bool hasReturn)
     {
       string? retName = null;
 
       syntax = "";
+      hasReturn = false;
 
       string[]? tokens = LJCNetString.Split(beginStatement, " ");
       while (true)
@@ -519,12 +527,6 @@ namespace LJCCSParser5
           break;
         }
 
-        // Assume Next token is a type.
-        //if (!IsType(token))
-        //{
-        //  break;
-        //}
-
         // A constructor has no return type.
         var isConstructor = false;
         token = tokens[currentIndex];
@@ -532,6 +534,12 @@ namespace LJCCSParser5
         {
           isConstructor = true;
           currentIndex--;
+        }
+
+        if (!isConstructor
+          && token != "void")
+        {
+          hasReturn = true;
         }
 
         // Next token must be the method name.
