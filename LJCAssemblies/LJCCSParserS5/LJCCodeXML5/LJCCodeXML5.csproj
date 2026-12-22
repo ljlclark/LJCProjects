@@ -8,7 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="LJCCodeXML5.cmd" />
+    <None Remove="_CodeParams.txt" />
+    <None Remove="_CodeXML5.cmd" />
   </ItemGroup>
 
   <ItemGroup>

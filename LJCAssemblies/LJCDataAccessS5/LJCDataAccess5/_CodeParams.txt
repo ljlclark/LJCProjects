@@ -1,0 +1,9 @@
+Name, TypeName, Text
+csParser, LJCCSParser, The CS parser object.
+index, int, The index value.
+line, string, The current line.
+lines, string[], The lines to be processed.
+name, string, The item name.
+sourceFileSpec, string, The source file specification.
+syntax, string, The method syntax.
+text, string, The text value.

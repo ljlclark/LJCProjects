@@ -241,7 +241,7 @@ namespace TestLJCCSParser5
     #region Properties
 
     // Gets or sets the lookup params.
-    private LJCParams FindParams { get; set; }
+    private LJCParams CodeParams { get; set; }
 
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
@@ -255,7 +255,7 @@ namespace TestLJCCSParser5
     public TestCSParser()
     {
       TestCommon = new LJCTestCommon("LJCCSParser");
-      FindParams = CSParser.FindParams();
+      CodeParams = CSParser.CodeParams();
       Run();
     }
 
@@ -574,7 +574,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax, FindParams);
+          var parameters = csParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);
@@ -585,7 +585,7 @@ namespace TestLJCCSParser5
             Console.WriteLine(xml);
           }
 
-          //var codeXML = new LJCCodeXMLLib(FindParams);
+          //var codeXML = new LJCCodeXMLLib(CodeParams);
           //var fileSpec = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
           //var xmlFileString = codeXML.CreateXML(fileSpec);
           //File.WriteAllText("LJCCSParser.xml", xmlFileString);
@@ -648,7 +648,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax, FindParams);
+          var parameters = csParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);

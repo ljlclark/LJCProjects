@@ -42,7 +42,7 @@ namespace LJCCodeXML5
     private LJCCodeXMLLib CodeXMLLib { get; set; }
 
     // Gets or sets the lookup params.
-    private LJCParams FindParams { get; set; } = null!;
+    private LJCParams CodeParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -52,8 +52,8 @@ namespace LJCCodeXML5
     ///  path='members/Constructor/*'/>
     public LJCCodeXML()
     {
-      FindParams = CSParser.FindParams();
-      CodeXMLLib = new LJCCodeXMLLib(FindParams);
+      CodeParams = CSParser.CodeParams();
+      CodeXMLLib = new LJCCodeXMLLib(CodeParams);
     }
     #endregion
 

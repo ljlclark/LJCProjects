@@ -9,9 +9,9 @@ using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 // CodeXML - Include XML Comments
-// DocXML - Documentation XML
-// DataXML - Data XML
-// GenXML - Generator XML
+// DocXML - VS Documentation XML
+// DataXML - Data XML (The normalized DocXML)
+// GenXML - Generator XML (The template specific XML)
 
 namespace LJCCodeXMLLib5
 {
@@ -77,6 +77,9 @@ namespace LJCCodeXMLLib5
     // Gets or sets the current class.
     private string? CurrentClass { get; set; }
 
+    // Gets or sets the current region.
+    private string? CurrentRegion { get; set; }
+
     // The C# source parser.
     private CSParser CSParser { get; set; }
 
@@ -87,7 +90,7 @@ namespace LJCCodeXMLLib5
     private string? Section { get; set; }
 
     // Gets or sets the lookup params.
-    private LJCParams FindParams { get; set; } = null!;
+    private LJCParams CodeParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -103,9 +106,9 @@ namespace LJCCodeXMLLib5
     // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCCodeXMLLib(LJCParams findParams) : this()
+    public LJCCodeXMLLib(LJCParams codeParams) : this()
     {
-      FindParams = findParams;
+      CodeParams = codeParams;
     }
     #endregion
 
@@ -144,6 +147,13 @@ namespace LJCCodeXMLLib5
         for (int index = 0; index < lines.Length; index++)
         {
           var line = lines[index];
+
+          var regionText = RegionText(line);
+          if (LJC.HasText(regionText))
+          {
+            CurrentRegion = regionText;
+          }
+
           if (!CSParser.IsDeclaration(line))
           {
             continue;
@@ -174,7 +184,7 @@ namespace LJCCodeXMLLib5
             LJCParams paramValues = [];
             if (LJC.HasText(syntax))
             {
-              paramValues = CSParser.Params(syntax, FindParams);
+              paramValues = CSParser.Params(syntax, CodeParams);
             }
 
             var sourceValue = new LJCSourceValue(Name, summary, syntax
@@ -235,11 +245,11 @@ namespace LJCCodeXMLLib5
       Name = CSParser.MethodName(line, out syntax, out hasReturn);
       if (LJC.HasText(Name)
         && LJC.HasText(CurrentClass)
-        && Section != "Methods")
+        && Section != CurrentRegion)
       {
-        Section = "Methods";
+        Section = CurrentRegion;
         hb.Line();
-        hb.Text("<!-- Methods -->");
+        hb.Text($"<!-- {CurrentRegion} -->");
       }
     }
 
@@ -251,12 +261,38 @@ namespace LJCCodeXMLLib5
       Name = CSParser.PropertyName(line, out syntax);
       if (LJC.HasText(Name)
         && LJC.HasText(CurrentClass)
-        && Section != "Properties")
+        && Section != CurrentRegion)
       {
-        Section = "Properties";
+        Section = CurrentRegion;
         hb.Line();
-        hb.Text("<!-- Properties -->");
+        hb.Text($"<!-- {CurrentRegion} -->");
       }
+    }
+
+    // Gets the region text.
+    private string RegionText(string line)
+    {
+      var retText = "";
+
+      if (line.Trim().StartsWith("#region"))
+      {
+        var tokens = LJCNetString.Split(line, " ");
+        if (LJC.HasArrayElements(tokens)
+          && tokens.Length > 1)
+        {
+          for (int tokenIndex = 1; tokenIndex < tokens.Length; tokenIndex++)
+          {
+            var token = tokens[tokenIndex];
+            if (LJC.HasText(retText))
+            {
+              retText += " ";
+            }
+            retText += token;
+          }
+          CurrentRegion = retText;
+        }
+      }
+      return retText;
     }
     #endregion
   }
