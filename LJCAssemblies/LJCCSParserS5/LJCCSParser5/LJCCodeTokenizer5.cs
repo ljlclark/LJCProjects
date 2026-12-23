@@ -310,7 +310,7 @@ namespace LJCCSParser5
     // Clears all the remaining tokens; starting with the specified token index.
     /// <include file='Doc/LJCCodeTokenizer.xml'
     ///  path='members/ClearRemainingTokens/*'/>
-    public void ClearRemainingTokens(int tokenIndex)
+    public void ClearRemainingTokens(short tokenIndex)
     {
       for (int index = tokenIndex; index < Tokens.Length; index++)
       {
@@ -325,7 +325,7 @@ namespace LJCCSParser5
     {
       string comment = CombineTokens(Tokens);
       Tokens[tokenIndex] = comment;
-      ClearRemainingTokens(tokenIndex + 1);
+      ClearRemainingTokens(tokenIndex++);
     }
 
     // Sets the tokenIndex to the end of the tokens array.

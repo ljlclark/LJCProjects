@@ -62,7 +62,7 @@ namespace LJCCodeXML5
     // Creates the XML string.
     /// <include file='Doc/LJCCodeXML5.xml'
     ///  path='members/CreateFiles/*'/>
-    public bool CreateFiles(List<string> fileSpecs, string? docFolder)
+    public bool CreateFiles(List<string> fileSpecs, string? outputFolder)
     {
       var retValue = false;
 
@@ -73,9 +73,9 @@ namespace LJCCodeXML5
         // Create the XML file name.
         var xmlFileName = Path.GetFileNameWithoutExtension(fileSpec);
         string xmlFileSpec = "";
-        if (LJC.HasText(docFolder))
+        if (LJC.HasText(outputFolder))
         {
-          xmlFileSpec += $@"{docFolder}\";
+          xmlFileSpec += $@"{outputFolder}\";
         }
         xmlFileSpec += $"{xmlFileName}.xml";
 

@@ -1,0 +1,22 @@
+Name, TypeName, ShortTypeName, Text
+beginDelimiter, string,, The beginning delimiter.
+codeParam, LJCParam,, The method parameter definition.
+codeParams, LJCParams,, The method parameter definitions.
+csParser, LJCCSParser, CSParser, The CS parser object.
+endDelimiter, string,, The ending delimiter.
+filePath, string,, The fileSpec or folder to be processed.
+fileSpecs, List<string>,, The list of fileSpecs.
+hb, LJCHTMLBuilder2, Builder2, The HTML text builder.
+indent, int,, The indent value.
+index, int,, The index value.
+line, string,, The current line.
+lines, string[],, The lines to be processed.
+name, string,, The item name.
+outputFolder,, string, The created file output folder.
+pattern, string,, The file pattern with wild cards.
+sourceFileSpec,, string, The source file specification.
+syntax, string,, The method syntax.
+text, string,, The text value.
+token, string,, The split token value.
+tokens, string[],, The list of split tokens.
+tokenIndex, short,, The token index. 

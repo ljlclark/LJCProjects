@@ -46,7 +46,7 @@ namespace LJCCSParser5
     // Sets the default find values.
     /// <include file='Doc/LJCCSParser.xml'
     ///  path='members/CodeParams/*'/>
-    public static LJCParams CodeParams(string fileSpec = "_CodeParams.txt")
+    public static LJCParams CodeParams(string fileSpec = "_CodeParams5.txt")
     {
       LJCParams retParams = [];
       var dataReader = new LJCTextDataReader();

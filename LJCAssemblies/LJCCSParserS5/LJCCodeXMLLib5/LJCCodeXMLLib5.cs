@@ -3,8 +3,6 @@
 // LJCCodeXMLLib5.cs
 using LJCCSParser5;
 using LJCNetCommon5;
-using LJCTextDataReader5;
-using System.Diagnostics;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
@@ -23,27 +21,27 @@ namespace LJCCodeXMLLib5
     #region Static Methods
 
     // Uses the XML comment values to create an XML member node.
-    private static string MemberNode(LJCSourceValue value, int indent)
+    private static string MemberNode(LJCSourceValue sourceValue, int indent)
     {
       var retNode = "";
 
-      if (LJC.HasText(value.Name))
+      if (LJC.HasText(sourceValue.Name))
       {
         var hb = new Builder2(indent);
-        hb.Begin(value.Name);
+        hb.Begin(sourceValue.Name);
 
-        if (LJC.HasText(value.Summary))
+        if (LJC.HasText(sourceValue.Summary))
         {
           hb.Begin("summary");
-          var wrapped = hb.GetWrapped(value.Summary);
+          var wrapped = hb.GetWrapped(sourceValue.Summary);
           hb.Text(wrapped);
           hb.End("summary");
         }
 
-        if (LJC.HasListItems(value.Parameters))
+        if (LJC.HasListItems(sourceValue.Parameters))
         {
           var attribs = new LJCAttributes();
-          foreach (LJCParam param in value.Parameters)
+          foreach (LJCParam param in sourceValue.Parameters)
           {
             if (LJC.HasText(param.Name))
             {
@@ -54,17 +52,17 @@ namespace LJCCodeXMLLib5
           }
         }
 
-        if (LJC.HasText(value.Syntax))
+        if (LJC.HasText(sourceValue.Syntax))
         {
           hb.Begin("syntax");
-          var syntaxValue = LJC.XmlEncode(value.Syntax);
+          var syntaxValue = LJC.XmlEncode(sourceValue.Syntax);
           hb.Text(syntaxValue!);
           hb.End("syntax");
         }
 
         hb.Create("returns", "");
 
-        hb.End(value.Name);
+        hb.End(sourceValue.Name);
         hb.AddLine();
         retNode = hb.ToString();
       }

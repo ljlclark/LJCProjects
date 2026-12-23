@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <None Remove="_CodeParams.txt" />
+    <None Remove="_CodeParams5.txt" />
     <None Remove="_CodeXML5.cmd" />
   </ItemGroup>
 
