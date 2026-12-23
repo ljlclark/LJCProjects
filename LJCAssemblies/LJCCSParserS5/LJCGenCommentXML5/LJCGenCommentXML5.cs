@@ -83,7 +83,7 @@ namespace LJCGenCommentXML5
             if (LJC.HasText(name))
             {
               summary = LJCCSParser.Summary(lines, index);
-              parms = CSParser.Params(syntax, []);
+              parms = LJCCSParser.Params(syntax, []);
               LJC.HasText(syntax); // Testing
               if (hasReturn) { }; // testing
               LJC.HasText(summary); // Testing

@@ -11,14 +11,14 @@ namespace LJCCSParser5
 {
   // Provides methods to parse a source line for class, method, property and
   // field definitions.
-  /// <include file='Doc/LJCCSParser.xml'
+  /// <include file='Doc/LJCCSParser5.xml'
   ///  path='members/LJCCSParser/*'/>
   public class LJCCSParser
   {
     #region Static Methods
 
     // Creates a begin statement.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/BeginStatement/*'/>
     public static string BeginStatement(string[]? lines, ref int index)
     {
@@ -44,7 +44,7 @@ namespace LJCCSParser5
     }
 
     // Sets the default find values.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/CodeParams/*'/>
     public static LJCParams CodeParams(string fileSpec = "_CodeParams5.txt")
     {
@@ -63,7 +63,7 @@ namespace LJCCSParser5
     }
 
     // Checks if Class, Method or Property declaration.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/IsDeclare/*'/>
     public static bool IsDeclaration(string line)
     {
@@ -102,8 +102,75 @@ namespace LJCCSParser5
       return retValue;
     }
 
+    // Gets the param names.
+    /// <include file='Doc/LJCCSParser5.xml'
+    ///  path='members/Params/*'/>
+    public static LJCParams Params(string? methodSyntax
+      , LJCParams? codeParams = null)
+    {
+      var retParams = new LJCParams();
+
+      while (true)
+      {
+        if (!LJC.HasText(methodSyntax))
+        {
+          break;
+        }
+
+        var parser = new LJCParser();
+        var argString = parser.DelimitedString(methodSyntax, "(", ")");
+        var values = LJCNetString.Split(argString, " ");
+        if (!LJC.HasArrayElements(values))
+        {
+          break;
+        }
+
+        for (int index = 0; index < values.Length; index++)
+        {
+          var typeName = values[index];
+          if ("ref" == typeName
+            || "out" == typeName)
+          {
+            if (!HasNextToken(values, index))
+            {
+              break;
+            }
+            index++;
+            typeName = values[index];
+          }
+          var retParam = new LJCParam
+          {
+            TypeName = typeName
+          };
+
+          //if (index + 1 >= values.Length)
+          if (!HasNextToken(values, index))
+          {
+            break;
+          }
+
+          index++;
+          var paramName = values[index];
+          paramName = paramName.Replace(",", "");
+          retParam.Name = paramName;
+
+          if (LJC.HasListItems(codeParams))
+          {
+            var foundParam = codeParams.GetUnique(paramName, typeName);
+            if (foundParam != null)
+            {
+              retParam.Text = foundParam.Text;
+            }
+          }
+          retParams.Add(retParam);
+        }
+        break;
+      }
+      return retParams;
+    }
+
     // Gets the summary.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Summary/*'/>
     public static string Summary(string[]? lines, int index)
     {
@@ -162,7 +229,7 @@ namespace LJCCSParser5
     }
 
     // Creates a syntax string.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Syntax/*'/>
     public static string Syntax(string beginStatement)
     {
@@ -182,7 +249,7 @@ namespace LJCCSParser5
     }
 
     // Gets the class name and syntax with Roslyn.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/TreeClassName/*'/>
     public static string? TreeClassName(string beginStatement
       , out string syntax)
@@ -206,7 +273,7 @@ namespace LJCCSParser5
     }
 
     // Gets the field name and syntax with Roslyn.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/TreeFieldName/*'/>
     public static string? TreeFieldName(string beginStatement
       , out string syntax)
@@ -229,7 +296,7 @@ namespace LJCCSParser5
     }
 
     // Gets the class name and syntax with Roslyn.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/TreeMethodName/*'/>
     public static string? TreeMethodName(string beginStatement
       , out string syntax, out bool hasReturn)
@@ -257,7 +324,7 @@ namespace LJCCSParser5
     }
 
     // Gets the class name and syntax with Roslyn.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/TreePropertyName/*'/>
     public static string? TreePropertyName(string beginStatement
       , out string syntax)
@@ -332,12 +399,12 @@ namespace LJCCSParser5
     #region Properties
 
     // Gets or sets the data types.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/DataType/*'/>
     public string[]? DataTypes { get; set; }
 
     // Gets or sets the modifier values.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/AllModifiers/*'/>
     public string[]? Modifiers { get; private set; }
     #endregion
@@ -345,7 +412,7 @@ namespace LJCCSParser5
     #region Constructor Methods
 
     // Initializes an object instance.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Constructor/*'/>
     public LJCCSParser()
     {
@@ -356,7 +423,7 @@ namespace LJCCSParser5
     #region Public Methods
 
     // Attempts to parse a class name.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/ClassName/*'/>
     public string? ClassName(string beginStatement, out string syntax)
     {
@@ -409,7 +476,7 @@ namespace LJCCSParser5
     }
 
     // Attempts to parse a field name.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/FieldName/*'/>
     public string? FieldName(string beginStatement, out string syntax)
     {
@@ -491,7 +558,7 @@ namespace LJCCSParser5
     }
 
     // Attempts to parse a method name.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/MethodName/*'/>
     public string? MethodName(string beginStatement, out string syntax
       , out bool hasReturn)
@@ -572,75 +639,8 @@ namespace LJCCSParser5
       return retName;
     }
 
-    // Gets the param names.
-    /// <include file='Doc/LJCCSParser.xml'
-    ///  path='members/Params/*'/>
-    public LJCParams Params(string? methodSyntax
-      , LJCParams? codeParams = null)
-    {
-      var retParams = new LJCParams();
-
-      while (true)
-      {
-        if (!LJC.HasText(methodSyntax))
-        {
-          break;
-        }
-
-        var parser = new LJCParser();
-        var argString = parser.DelimitedString(methodSyntax, "(", ")");
-        var values = LJCNetString.Split(argString, " ");
-        if (!LJC.HasArrayElements(values))
-        {
-          break;
-        }
-
-        for (int index = 0; index < values.Length; index++)
-        {
-          var typeName = values[index];
-          if ("ref" == typeName
-            || "out" == typeName)
-          {
-            if (!HasNextToken(values, index))
-            {
-              break;
-            }
-            index++;
-            typeName = values[index];
-          }
-          var retParam = new LJCParam
-          {
-            TypeName = typeName
-          };
-
-          //if (index + 1 >= values.Length)
-          if (!HasNextToken(values, index))
-          {
-            break;
-          }
-
-          index++;
-          var paramName = values[index];
-          paramName = paramName.Replace(",", "");
-          retParam.Name = paramName;
-
-          if (LJC.HasListItems(codeParams))
-          {
-            var foundParam = codeParams.GetUnique(paramName, typeName);
-            if (foundParam != null)
-            {
-              retParam.Text = foundParam.Text;
-            }
-          }
-          retParams.Add(retParam);
-        }
-        break;
-      }
-      return retParams;
-    }
-
     // Attempts to parse a property name.
-    /// <include file='Doc/LJCCSParser.xml'
+    /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/PropertyName/*'/>
     public string? PropertyName(string beginStatement, out string syntax)
     {

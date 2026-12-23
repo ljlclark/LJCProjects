@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) Lester J. Clark and Contributors. -->
+<!-- Licensed under the MIT License. -->
+<!-- LJCCSParser5.xml -->
+<members>
+  <!-- Class -->
+  <LJCCSParser>
+    <summary>
+      Provides methods to parse a source line for class, method, property and
+      field definitions.
+    </summary>
+    <syntax>
+      public class LJCCSParser
+    </syntax>
+    <group name="static">Static</group>
+    <group name="properties">Properties</group>
+    <group name="constructor">Constructor Methods</group>
+    <group name="methods">Methods</group>
+    <remarks>
+      <p>
+        The LJCCSParser object parses C# source code lines for eligible
+        XMLComment information.
+      </p>
+      <p>
+        This information is intended to be used to create the initial include
+        XMLComment files.
+      </p>
+      <p>
+        One could use the built-in Visual Studio XMLComment template generation
+        by typing "///" at the beginning of a member definition and then copying
+        the result to the include XMLComment file.
+      </p>
+      <p>
+        This object can be used to create the whole file at one time and
+        initially includes more information.
+      </p>
+      <p>
+        The methods: ClassName(), PropertyName(), FieldName() and MethodName()
+        perform a custom parse of the associated declarations.
+      </p>
+      <p>
+        The methods: TreeClassName(), TreePropertyName(), TreeFieldName() and
+        TreeMethodName() perform a parse of the associated declarations using
+        Roslyn; which is Microsoft's parser.
+      </p>
+      <p>
+        The LJCCodeXML5 console program is an example of how the CS Parser
+        functionality can be used to create initial XMLComment files for all
+        *.cs files in a folder.
+      </p>
+      <p>
+        Copy the _CodeParams5.txt and _CodeXML5.cmd files from the
+        LJCAssemblies\LJCCSParserS5\LJCCodeXML5 project folder to the folder for
+        which you wish to generate initial XMLComment files.<br />
+        The command file will have to be modified for your system folder paths.
+        <br />
+        Then run the _CodeXML5.cmd command file and the files are generated to
+        folder DocOutput.
+      </p>
+    </remarks>
+  </LJCCSParser>
+
+  <!-- Static Methods -->
+  <BeginStatement>
+    <summary>
+      Creates a begin statement.
+    </summary>
+    <param name="lines">The lines to be processed.</param>
+    <param name="index">The current line index.</param>
+    <syntax>
+      public static string BeginStatement(string[]? lines, ref int index)
+    </syntax>
+    <returns>A combined begin statement.</returns>
+    <parentGroup>static</parentGroup>
+    <remarks>
+      <p>
+        The BeginStatement() method combines potential multiple member
+        declaration lines up to the semicolon or left brace.
+      </p>
+      <p>
+        This provides all the information needed to parse the declaration.
+      </p>
+    </remarks>
+  </BeginStatement>
+  <CodeParams>
+    <summary>
+      Sets the default find values.
+    </summary>
+    <param name="fileSpec">The lookup parameters file.</param>
+    <syntax>
+      public static LJCParams CodeParams(string fileSpec = "_CodeParams5.txt")
+    </syntax>
+    <returns>The LJCParams object.</returns>
+    <parentGroup>static</parentGroup>
+  </CodeParams>
+  <IsDeclaration>
+    <summary>
+      Checks if a Class, Property, Field or Method declaration.
+    </summary>
+    <param name="line">The current line.</param>
+    <syntax>
+      public static bool IsDeclaration(string line)
+    </syntax>
+    <returns>true if a declaration; otherwise, false.</returns>
+    <parentGroup>static</parentGroup>
+  </IsDeclaration>
+  <Summary>
+    <summary>
+      Gets the summary.
+    </summary>
+    <param name="lines">The lines to be processed.</param>
+    <param name="index">The index value.</param>
+    <syntax>
+      public static string Summary(string[]? lines, int index)
+    </syntax>
+    <returns>The summary value.</returns>
+    <parentGroup>static</parentGroup>
+  </Summary>
+  <Syntax>
+    <summary>
+      Creates a syntax string.
+    </summary>
+    <param name="beginStatement"></param>
+    <syntax>
+      public static string Syntax(string beginStatement)
+    </syntax>
+    <returns>The syntax value.</returns>
+    <parentGroup>static</parentGroup>
+  </Syntax>
+  <TreeClassName>
+    <summary>
+      Gets the class name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <syntax>
+      public static string? TreeClassName(string beginStatement, out string
+      syntax)
+    </syntax>
+    <returns>
+      The class name if the line contains a class definition; otherwise null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreeClassName>
+  <TreeFieldName>
+    <summary>
+      Gets the field name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <syntax>
+      public static string? TreeFieldName(string beginStatement, out string
+      syntax)
+    </syntax>
+    <returns>
+      The field name if the line contains a field definition; otherwise, null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreeFieldName>
+  <TreeMethodName>
+    <summary>
+      Gets the method name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <param name="hasReturn">
+      true if the method has a return value; otherwise, false.
+    </param>
+    <syntax>
+      public static string? TreeMethodName(string beginStatement, out string
+      syntax, out bool hasReturn)
+    </syntax>
+    <returns>
+      The method name if the line contains a method definition; otherwise, null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreeMethodName>
+  <TreePropertyName>
+    <summary>
+      Gets the class name and syntax with Roslyn.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The returned syntax text.</param>
+    <syntax>
+      public static string? TreePropertyName(string beginStatement, out string
+      syntax)
+    </syntax>
+    <returns>
+      The property name if the line contains a property definition; otherwise, null.
+    </returns>
+    <parentGroup>static</parentGroup>
+  </TreePropertyName>
+
+  <!-- Properties -->
+  <DataTypes>
+    <summary>
+      Gets or sets the data types.
+    </summary>
+    <syntax>
+      public string[]? DataTypes
+    </syntax>
+    <returns>The array of data type names.</returns>
+    <parentGroup>properties</parentGroup>
+  </DataTypes>
+  <Modifiers>
+    <summary>
+      Gets or sets the modifier values.
+    </summary>
+    <syntax>
+      public string[]? Modifiers
+    </syntax>
+    <returns>The array of modifier names.</returns>
+    <parentGroup>properties</parentGroup>
+  </Modifiers>
+
+  <!-- Constructor Methods -->
+  <Constructor>
+    <summary>
+      Initializes an object instance.
+    </summary>
+    <syntax>
+      public LJCCSParser()
+    </syntax>
+    <parentGroup>constructor</parentGroup>
+  </Constructor>
+
+  <!-- Methods -->
+  <ClassName>
+    <summary>
+      Attempts to parse a class name.
+    </summary>
+    <param name="beginStatement"></param>
+    <param name="syntax">The method syntax.</param>
+    <syntax>
+      public string? ClassName(string beginStatement, out string syntax)
+    </syntax>
+    <returns>
+      The class name if the line contains a class definition; otherwise null.
+    </returns>
+    <parentGroup>methods</parentGroup>
+  </ClassName>
+  <FieldName>
+    <summary>
+      Attempts to parse a field name.
+    </summary>
+    <param name="beginStatement"></param>
+    <param name="syntax">The method syntax.</param>
+    <syntax>
+      public string? FieldName(string beginStatement, out string syntax)
+    </syntax>
+    <returns>
+      The field name if the line contains a field definition; otherwise, null.
+    </returns>
+    <parentGroup>methods</parentGroup>
+  </FieldName>
+  <MethodName>
+    <summary>
+      Attempts to parse a method name.
+    </summary>
+    <param name="beginStatement"></param>
+    <param name="syntax">The method syntax.</param>
+    <param name="hasReturn">
+      true if the method has a return value; otherwise, false.
+    </param>
+    <syntax>
+      public string? MethodName(string beginStatement, out string syntax
+    </syntax>
+    <returns>
+      The method name if the line contains a method definition; otherwise, null.
+    </returns>
+    <parentGroup>methods</parentGroup>
+  </MethodName>
+  <Params>
+    <summary>
+      Gets the param names.
+    </summary>
+    <param name="methodSyntax"></param>
+    <param name="codeParams">The lookup param items.</param>
+    <syntax>
+      public LJCParams Params(string? methodSyntax, LJCParams? codeParams =
+      null)
+    </syntax>
+    <returns>The collection of param names.</returns>
+    <parentGroup>methods</parentGroup>
+  </Params>
+  <PropertyName>
+    <summary>
+      Attempts to parse a property name.
+    </summary>
+    <param name="beginStatement">The source line.</param>
+    <param name="syntax">The method syntax.</param>
+    <syntax>
+      public string? PropertyName(string beginStatement, out string syntax)
+    </syntax>
+    <returns>
+      The property name if the line contains a property definition; otherwise, null.
+    </returns>
+    <parentGroup>methods</parentGroup>
+  </PropertyName>
+</members>

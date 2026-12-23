@@ -574,7 +574,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax, CodeParams);
+          var parameters = CSParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);
@@ -628,7 +628,6 @@ namespace TestLJCCSParser5
 
         // Process source lines.
         // Similar to live code.
-        var csParser = new CSParser();
         for (int lineIndex = 0; lineIndex < sourceLines.Length; lineIndex++)
         {
           var sourceLine = sourceLines[lineIndex];
@@ -648,7 +647,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = csParser.Params(syntax, CodeParams);
+          var parameters = CSParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);
