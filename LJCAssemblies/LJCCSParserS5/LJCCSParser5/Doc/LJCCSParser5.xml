@@ -17,46 +17,46 @@
     <group name="constructor">Constructor Methods</group>
     <group name="methods">Methods</group>
     <remarks>
-      <p>
+      <para>
         The LJCCSParser object parses C# source code lines for eligible
         XMLComment information.
-      </p>
-      <p>
+      </para>
+      <para>
         This information is intended to be used to create the initial include
         XMLComment files.
-      </p>
-      <p>
+      </para>
+      <para>
         One could use the built-in Visual Studio XMLComment template generation
         by typing "///" at the beginning of a member definition and then copying
         the result to the include XMLComment file.
-      </p>
-      <p>
+      </para>
+      <para>
         This object can be used to create the whole file at one time and
         initially includes more information.
-      </p>
-      <p>
+      </para>
+      <para>
         The methods: ClassName(), PropertyName(), FieldName() and MethodName()
         perform a custom parse of the associated declarations.
-      </p>
-      <p>
+      </para>
+      <para>
         The methods: TreeClassName(), TreePropertyName(), TreeFieldName() and
         TreeMethodName() perform a parse of the associated declarations using
         Roslyn; which is Microsoft's parser.
-      </p>
-      <p>
+      </para>
+      <para>
         The LJCCodeXML5 console program is an example of how the CS Parser
         functionality can be used to create initial XMLComment files for all
         *.cs files in a folder.
-      </p>
-      <p>
+      </para>
+      <para>
         Copy the _CodeParams5.txt and _CodeXML5.cmd files from the
         LJCAssemblies\LJCCSParserS5\LJCCodeXML5 project folder to the folder for
-        which you wish to generate initial XMLComment files.<br />
+        which you wish to generate initial XMLComment files.&lt;br /&gt;
         The command file will have to be modified for your system folder paths.
         <br />
         Then run the _CodeXML5.cmd command file and the files are generated to
         folder DocOutput.
-      </p>
+      </para>
     </remarks>
   </LJCCSParser>
 
@@ -73,13 +73,13 @@
     <returns>A combined begin statement.</returns>
     <parentGroup>static</parentGroup>
     <remarks>
-      <p>
-        The BeginStatement() method combines potential multiple member
-        declaration lines up to the semicolon or left brace.
-      </p>
-      <p>
-        This provides all the information needed to parse the declaration.
-      </p>
+      &lt;p&gt;
+      The BeginStatement() method combines potential multiple member
+      declaration lines up to the semicolon or left brace.
+      &lt;/p&gt;
+      &lt;p&gt;
+      This provides all the information needed to parse the declaration.
+      &lt;/p&gt;
     </remarks>
   </BeginStatement>
   <CodeParams>
