@@ -60,7 +60,10 @@ namespace LJCCodeXMLLib5
           hb.End("syntax");
         }
 
-        hb.Create("returns", "");
+        if (sourceValue.HasReturn)
+        {
+          hb.Create("returns", "");
+        }
 
         hb.End(sourceValue.Name);
         hb.AddLine();
