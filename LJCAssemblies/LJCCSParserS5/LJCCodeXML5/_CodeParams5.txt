@@ -18,5 +18,5 @@ sourceFileSpec,, string, The source file specification.
 syntax, string,, The method syntax.
 text, string,, The text value.
 token, string,, The split token value.
-tokens, string[],, The list of split tokens.
+tokens, string[],, The list of split token values.
 tokenIndex, short,, The token index. 

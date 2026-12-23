@@ -105,27 +105,27 @@ namespace LJCCSParser5
     }
 
     // Gets the next type name.
-    private static string? NextTypeName(string[] values, ref int index)
+    private static string? NextTypeName(string[] tokens, ref int index)
     {
       string? retName = null;
 
       string[] invalid = [",", "ref", "out"];
       while (true)
       {
-        if (!LJC.HasArrayElements(values))
+        if (!LJC.HasArrayElements(tokens))
         {
           break;
         }
 
-        retName = values[index];
+        retName = tokens[index];
         while (invalid.Contains(retName))
         {
-          if (!HasNextToken(values, index))
+          if (!HasNextToken(tokens, index))
           {
             break;
           }
           index++;
-          retName = values[index];
+          retName = tokens[index];
         }
         break;
       }
@@ -368,12 +368,12 @@ namespace LJCCSParser5
     }
 
     // Checks if the next token is available.
-    private static bool HasNextToken(string[] values, int index)
+    private static bool HasNextToken(string[] tokens, int index)
     {
       bool retValue = true;
 
       // Next value is not available.
-      if (index + 1 >= values.Length)
+      if (index + 1 >= tokens.Length)
       {
         retValue = false;
       }

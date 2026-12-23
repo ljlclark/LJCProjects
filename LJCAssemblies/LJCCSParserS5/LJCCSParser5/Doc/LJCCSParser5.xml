@@ -104,6 +104,18 @@
     <returns>true if a declaration; otherwise, false.</returns>
     <parentGroup>static</parentGroup>
   </IsDeclaration>
+  <NextTypeName>
+    <summary>
+      Gets the next type name.
+    </summary>
+    <syntax>
+      private static string? NextTypeName(string[] values, ref int index)
+    </syntax>
+    <param name="tokens">The list of split token values.</param>
+    <param name="index">The index value.</param>
+    <returns>The next values type name.</returns>
+    <parentGroup>static</parentGroup>
+  </NextTypeName>
   <Summary>
     <summary>
       Gets the summary.
