@@ -51,7 +51,7 @@
       <para>
         Copy the _CodeParams5.txt and _CodeXML5.cmd files from the
         LJCAssemblies\LJCCSParserS5\LJCCodeXML5 project folder to the folder for
-        which you wish to generate initial XMLComment files.&lt;br /&gt;
+        which you wish to generate initial XMLComment files.<br />
         The command file will have to be modified for your system folder paths.
         <br />
         Then run the _CodeXML5.cmd command file and the files are generated to
@@ -73,13 +73,13 @@
     <returns>A combined begin statement.</returns>
     <parentGroup>static</parentGroup>
     <remarks>
-      &lt;p&gt;
-      The BeginStatement() method combines potential multiple member
-      declaration lines up to the semicolon or left brace.
-      &lt;/p&gt;
-      &lt;p&gt;
+      <p>
+      The BeginStatement() method combines multiple member declaration lines up
+      to the semicolon or left brace.
+      </p>
+      <p>
       This provides all the information needed to parse the declaration.
-      &lt;/p&gt;
+      </p>
     </remarks>
   </BeginStatement>
   <CodeParams>

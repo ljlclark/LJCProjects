@@ -6,6 +6,8 @@ using LJCTextDataReader5;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
+using System.Reflection.Metadata;
 
 namespace LJCCSParser5
 {
@@ -102,6 +104,34 @@ namespace LJCCSParser5
       return retValue;
     }
 
+    // Gets the next type name.
+    private static string? NextTypeName(string[] values, ref int index)
+    {
+      string? retName = null;
+
+      string[] invalid = [",", "ref", "out"];
+      while (true)
+      {
+        if (!LJC.HasArrayElements(values))
+        {
+          break;
+        }
+
+        retName = values[index];
+        while (invalid.Contains(retName))
+        {
+          if (!HasNextToken(values, index))
+          {
+            break;
+          }
+          index++;
+          retName = values[index];
+        }
+        break;
+      }
+      return retName;
+    }
+
     // Gets the param names.
     /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Params/*'/>
@@ -127,28 +157,20 @@ namespace LJCCSParser5
 
         for (int index = 0; index < values.Length; index++)
         {
-          var typeName = values[index];
-          if ("ref" == typeName
-            || "out" == typeName)
+          var typeName = NextTypeName(values, ref index);
+          if (!LJC.HasText(typeName))
           {
-            if (!HasNextToken(values, index))
-            {
-              break;
-            }
-            index++;
-            typeName = values[index];
+            break;
           }
           var retParam = new LJCParam
           {
             TypeName = typeName
           };
 
-          //if (index + 1 >= values.Length)
           if (!HasNextToken(values, index))
           {
             break;
           }
-
           index++;
           var paramName = values[index];
           paramName = paramName.Replace(",", "");

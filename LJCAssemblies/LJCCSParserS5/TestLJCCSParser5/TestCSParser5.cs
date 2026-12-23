@@ -5,6 +5,7 @@ using LJCCodeXMLLib5;
 using LJCCSParser5;
 using LJCGenCommentXML5;
 using LJCNetCommon5;
+using System.Diagnostics;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 namespace TestLJCCSParser5
@@ -64,18 +65,23 @@ namespace TestLJCCSParser5
     }
 
     // Creates the HTML.
-    private static string? MethodHTML(string? name, string? syntax, string? summary
-      , LJCParams? parms = null, string? returns = null)
+    private static string? MethodHTML(LJCSourceValue value)
     {
       string? retHTML = null;
 
-      if (LJC.HasText(name))
+      if (LJC.HasText(value.Name))
       {
-        var attribs = new LJCAttributes();
-        //string createText;
-        string getText;
+        var name = value.Name;
+        var summary = value.Summary;
+        var syntax = value.Syntax;
+        var parms = value.Parameters;
+        var hasReturn = value.HasReturn;
 
+        var attribs = new LJCAttributes();
+        string getText;
         var hb = new LJCHTMLBuilder2(0);
+
+        // Create up to <head>
         string[] copyright =
         [
           "Copyright (c) Lester J. Clark and Contributors",
@@ -83,9 +89,12 @@ namespace TestLJCCSParser5
         ];
         var fileName = $"{name}.html";
         hb.HTMLBegin(copyright, fileName);
+
+        // Metadata
         hb.Create("title", name);
         hb.Link("../../../CSS/CodeDoc.css");
         hb.End("head");
+
         hb.Begin("body");
 
         // Begin page.
@@ -98,6 +107,7 @@ namespace TestLJCCSParser5
         hb.Create("div", $"Namespace - {name}", attribs);
 
         // Header
+        hb.Line();
         hb.Text("<br />");
         attribs.Reset("id", "Header");
         hb.Begin("div", attribs);
@@ -120,17 +130,17 @@ namespace TestLJCCSParser5
         }
 
         // Returns
-        //if (LJC.HasText(returns))
-        //{
-        hb.Line();
-        hb.Text("<br />");
-        attribs.Reset("class", "Text");
-        hb.Create("div", "Returns", attribs);
-        hb.Text("<br />");
-        hb.Begin("div", attribs);
-        hb.Text($"{returns}");
-        hb.End("div");
-        //}
+        if (hasReturn)
+        {
+          hb.Line();
+          hb.Text("<br />");
+          attribs.Reset("class", "Text");
+          hb.Create("div", "Returns", attribs);
+          hb.Text("<br />");
+          hb.Begin("div", attribs);
+          hb.Text("A return value.");
+          hb.End("div");
+        }
 
         // Syntax
         if (LJC.HasText(syntax))
@@ -141,16 +151,12 @@ namespace TestLJCCSParser5
           hb.Create("div", "Syntax", attribs);
 
           hb.Text("<br />");
-          //<div class="SectionContainer">
           attribs.Reset("class", "SectionContainer");
           hb.Begin("div");
-          // <table class="CodeTable">
           attribs.Reset("class", "CodeTable");
           hb.Begin("table", attribs);
-          //   <tbody">
           hb.Begin("tbody");
 
-          //     <tr><th class="CodeTable">C#</th></tr>
           hb.AddLine();
           getText = hb.GetBegin("tr");
           hb.AddText(getText);
@@ -159,17 +165,11 @@ namespace TestLJCCSParser5
           getText = hb.GetEnd("tr");
           hb.AddText(getText);
 
-          //     <tr class="CodeTable"> 
           hb.Begin("tr", attribs);
-          //       <td class="CodeTable"> 
           hb.Begin("td", attribs);
-          //         Syntax()
           hb.Text(syntax);
-          //       </td> 
           hb.End("td");
-          //   </tr> 
           hb.End("tr");
-          // </tbody> 
           hb.End("tbody");
           hb.End("table");
           hb.End("div");
@@ -178,6 +178,7 @@ namespace TestLJCCSParser5
         // Summary
         if (LJC.HasText(summary))
         {
+          hb.Line();
           hb.Text("<br />");
           attribs.Reset("class", "Text");
           hb.Begin("div", attribs);
@@ -186,6 +187,7 @@ namespace TestLJCCSParser5
         }
 
         // Copyright
+        hb.Line();
         hb.Text("<br />");
         attribs.Reset("class", "SmallText");
         hb.Begin("div", attribs);
@@ -199,6 +201,8 @@ namespace TestLJCCSParser5
         getText = hb.GetHTMLEnd();
         hb.AddText(getText);
         retHTML = hb.ToString();
+
+        // Output with parms for testing.
         if (LJC.HasListItems(parms))
         {
           LJCNetFile.CreateFolder(@"HTML\");
@@ -539,7 +543,7 @@ namespace TestLJCCSParser5
         "public string[] MethodName()\r\n{",
         "public string[]? MethodName()\r\n{",
         "public string MethodName()\r\n{\r\n  var x = null;",
-        "public string\r\n MethodName(string name, int index)\r\n{",
+        "public string\r\n MethodName(string name\r\n, out int index)\r\n{",
         "public static string MethodName()\r\n{",
         "public override sealed string MethodName()\r\n{",
       };
@@ -551,7 +555,7 @@ namespace TestLJCCSParser5
         // Add test declaration lines.
         var declaration = methodList[declareIndex];
         var sourceLines = SourceLines(declaration, "Method");
-        
+
         // Process source lines.
         // Similar to live code.
         var csParser = new CSParser();
@@ -574,6 +578,11 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
+          // Testing
+          if (6 == declareIndex)
+          {
+            Debugger.Break();
+          }
           var parameters = CSParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
@@ -581,7 +590,7 @@ namespace TestLJCCSParser5
           var xml = CreateXML(sourceValue);
           if (6 == declareIndex)
           {
-            MethodHTML(name, syntax, summary, parameters);
+            MethodHTML(sourceValue);
             Console.WriteLine(xml);
           }
 

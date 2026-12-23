@@ -7,13 +7,14 @@ using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 // CodeXML - Include XML Comments
-// DocXML - VS Documentation XML
-// DataXML - Data XML (The normalized DocXML)
-// GenXML - Generator XML (The template specific XML)
+// DocXML - VS Documentation XML (member/name: N, T, M, P, F, E)
+// DocData - Data XML (DocDataFile/DocDataClass/DocDataMethod
+//             DocDataParam/DocDataProperty)
+// GenData - Generator XML (Section/ReplacementItem/Replacement)
 
 namespace LJCCodeXMLLib5
 {
-  // Provides methods for create XML comments from C# source.
+  // Provides methods for creating "include" CodeXML comments from C# source.
   /// <include file='Doc/LJCCodeXMLLib5.xml'
   ///  path='members/LJCCodeXMLLib/*'/>
   public class LJCCodeXMLLib
@@ -115,6 +116,7 @@ namespace LJCCodeXMLLib5
 
     #region Methods
 
+    // The entry method.
     // Creates an XML comment file string.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/CreateXML/*'/>
