@@ -161,21 +161,21 @@ namespace LJCCodeXMLLib5
           {
             continue;
           }
+          string beginStatement = CSParser.BeginStatement(lines, ref index);
 
-          //Name = null;
-          SetClass(line, hb, out string? syntax);
+          SetClass(beginStatement, hb, out string? syntax);
           if (!LJC.HasText(Name))
           {
-            SetProperty(line, hb, out syntax);
+            SetProperty(beginStatement, hb, out syntax);
           }
           if (!LJC.HasText(Name))
           {
-            SetField(line, hb, out syntax);
+            SetField(beginStatement, hb, out syntax);
           }
           bool hasReturn = false;
           if (!LJC.HasText(Name))
           {
-            SetMethod(line, hb, out syntax, out hasReturn);
+            SetMethod(beginStatement, hb, out syntax, out hasReturn);
           }
 
           // Create the member node.

@@ -31,8 +31,13 @@ namespace LJCCSParser5
         // Process each line until block begin or end of statement.
         for (int lineIndex = index; lineIndex < lines.Length; lineIndex++)
         {
-          var line = lines[lineIndex];
-          retStatement += $"{line} ";
+          var line = lines[lineIndex].Trim();
+          if (LJC.HasText(retStatement)
+            && !line.StartsWith(','))
+          {
+            retStatement += " ";
+          }
+          retStatement += line;
           if (line.Contains('{')
             || line.Contains(';'))
           {
