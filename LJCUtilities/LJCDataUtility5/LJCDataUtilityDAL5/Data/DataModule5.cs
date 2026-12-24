@@ -279,13 +279,13 @@ namespace LJCDataUtilityDAL5
       while (true)
       {
         retValue = LJC.CompareNull(x, y);
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
 
         retValue = LJC.CompareNull(x?.Name, y?.Name);
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

@@ -62,7 +62,7 @@ namespace LJCBackupCommonLib5
       else
       {
         retValue = LJC.CompareNull(Name, other.Name);
-        if (LJCNetString.CompareNotNullOrEqual == retValue)
+        if (LJCNetString.CompareNotNullFinal == retValue)
         {
           // Not case sensitive.
           retValue = string.Compare(Name, other.Name, true);

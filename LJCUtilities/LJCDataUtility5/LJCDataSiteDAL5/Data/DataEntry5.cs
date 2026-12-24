@@ -216,7 +216,7 @@ namespace LJCDataSiteDAL5
       while (true)
       {
         retValue = LJC.CompareNull(x, y);
-        if (retValue != LJCNetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

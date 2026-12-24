@@ -36,21 +36,21 @@ namespace TestBackupChanges5
     {
       var methodName = "CreateTargetFilespec()";
 
-      // Test Setup
-      var sourceRoot = @"C:\Users\User\SourceRoot";
-      var sourceCodeline = "CodeLineDev";
-      var sourceFilespec = $@"{sourceRoot}\{sourceCodeline}\File.cs";
-      var targetRoot = @"C:\Users\User\TargetRoot";
-      var targetCodeline = "CodeLine";
-      var targetPath = $@"{targetRoot}\{targetCodeline}\";
+      // Example Setup
+      //var sourceRoot = @"C:\Users\User\SourceRoot";
+      //var sourceCodeline = "CodeLineDev";
+      //var sourceFilespec = $@"{sourceRoot}\{sourceCodeline}\File.cs";
+      //var targetRoot = @"C:\Users\User\TargetRoot";
+      //var targetCodeline = "CodeLine";
+      //var targetPath = $@"{targetRoot}\{targetCodeline}\";
 
       // Live Test Setup
-      sourceRoot = @"C:\Users\Les\Documents\Visual Studio 2022";
-      sourceCodeline = "LJCProjectsDev";
-      sourceFilespec = $@"{sourceRoot}\{sourceCodeline}\1BuildAll.cmd";
-      targetRoot = @"C:\Users\Les\Documents\Visual Studio 2022";
-      targetCodeline = "LJCProjects";
-      targetPath = $@"{targetRoot}\{targetCodeline}\";
+      var sourceRoot = @"C:\Users\Les\Documents\Visual Studio 2022";
+      var sourceCodeline = "LJCProjectsDev";
+      var sourceFilespec = $@"{sourceRoot}\{sourceCodeline}\1BuildAll.cmd";
+      var targetRoot = @"C:\Users\Les\Documents\Visual Studio 2022";
+      var targetCodeline = "LJCProjects";
+      var targetPath = $@"{targetRoot}\{targetCodeline}\";
 
       // Test Method
       // Source file must exist.
@@ -58,10 +58,11 @@ namespace TestBackupChanges5
         (sourceFilespec, sourceCodeline, targetPath);
 
       var result = targetFilespec;
-      var compare = @"C:\Users\User\TargetRoot";
+      // Example Compare
+      //var compare = @"C:\Users\User\TargetRoot";
 
       // Live Compare
-      compare = @"C:\Users\Les\Documents\Visual Studio 2022";
+      var compare = @"C:\Users\Les\Documents\Visual Studio 2022";
 
       compare += @"\LJCProjects\1BuildAll.cmd";
       TestCommon?.Write($"{methodName}", result, compare);
@@ -80,11 +81,12 @@ namespace TestBackupChanges5
 
       var profilesFilespec = "BackupProfiles.txt";
       var profiles = new LJCBackupProfiles(profilesFilespec);
-      var profile = profiles[0];
-      // or
-      profile = profiles["LocalLJCProjects"];
-      // or
-      profile = profiles.LJCRetrieve("LocalLJCProjects");
+      // Example
+      //var profile = profiles[0];
+      //// or
+      //profile = profiles.LJCRetrieve("LocalLJCProjects");
+      //// or
+      var profile = profiles["LocalLJCProjects"];
 
       string? result = null;
       if (profile != null)
@@ -115,11 +117,12 @@ namespace TestBackupChanges5
 
       var profilesFilespec = "BackupProfiles.txt";
       var profiles = new LJCBackupProfiles(profilesFilespec);
-      var profile = profiles[0];
-      // or
-      profile = profiles["LocalLJCProjects"];
-      // or
-      profile = profiles.LJCRetrieve("LocalLJCProjects");
+      // Example
+      //var profile = profiles[0];
+      //// or
+      //profile = profiles.LJCRetrieve("LocalLJCProjects");
+      //// or
+      var profile = profiles["LocalLJCProjects"];
 
       if (profile != null)
       {
@@ -138,10 +141,11 @@ namespace TestBackupChanges5
 
         var result = backupChanges.TargetPath;
 
-        var compare = @"C:\Users\User\Documents\Visual Studio 2022\LJCProjects";
+        // Example
+        //var compare = @"C:\Users\User\Documents\Visual Studio 2022\LJCProjects";
 
         // Live Test
-        compare = @"C:\Users\Les\Documents\Visual Studio 2022\LJCProjects";
+        var compare = @"C:\Users\Les\Documents\Visual Studio 2022\LJCProjects";
 
         TestCommon?.Write($"{methodName}", result, compare);
       }

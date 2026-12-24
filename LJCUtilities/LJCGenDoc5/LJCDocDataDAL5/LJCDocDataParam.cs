@@ -19,7 +19,7 @@ namespace LJCDocDataDAL5
 
       if (LJC.HasText(line))
       {
-        var parser = new LJCTextParser();
+        var parser = new LJCParser();
         var name = parser.DelimitedString(line, "name=\"", "\">");
         parser.StartIndex = 0;
         string? summary = parser.DelimitedString(line, ">", "</");
