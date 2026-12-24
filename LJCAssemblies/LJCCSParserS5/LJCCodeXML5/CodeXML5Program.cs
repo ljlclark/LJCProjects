@@ -20,13 +20,10 @@ namespace LJCCodeXML5
       }
 
       // Testing
-      //if (!LJC.HasArrayElements(args))
-      //{
-      //  args = new string[3];
-      //  args[0] = @"..\..\..\..\LJCCSParser5";
-      //  //args[0] = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
-      //  args[1] = "*.cs";
-      //}
+      //args = new string[3];
+      ////args[0] = @"..\..\..\..\LJCCSParser5";
+      //args[0] = @"..\..\..\..\LJCCSParser5\LJCCSParser5.cs";
+      //args[1] = "*.cs";
 
       if (!IsShowSyntax(args))
       {
