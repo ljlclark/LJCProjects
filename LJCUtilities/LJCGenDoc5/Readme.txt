@@ -16,7 +16,7 @@ The original .NET Framework program, LJCGenDoc, functionality was:
 
 A New LJCGenDoc3 Program
 
-The database editing interface was considered to clumsy for grouping so the new
+The database editing interface was considered too clumsy for grouping so the new
 tags will be experimented with as they appear in the C# XML Documentation files.
 
 New tags TBD will be experimented with to eliminate the database Assembly

@@ -20,7 +20,7 @@ namespace LJCGenDocLib
       // *** Next Statement *** Delete // GenText
       //string dataFileSpec = "XMLFiles\\Root.xml";
       //File.WriteAllText(dataFileSpec, dataXml);  // Testing
-      Sections sections = NetCommon.XmlDeserializeMessage(typeof(Sections)
+      Sections sections = LJC.XmlDeserializeMessage(typeof(Sections)
         , dataXml) as Sections;
 
       // *** Begin *** Delete // GenText

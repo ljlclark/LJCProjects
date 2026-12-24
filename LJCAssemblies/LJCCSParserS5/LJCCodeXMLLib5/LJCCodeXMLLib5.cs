@@ -7,7 +7,7 @@ using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
 // CodeXML - Include XML Comments
-// DocXML - VS Documentation XML (member/name: N, T, M, P, F, E)
+// DocXML - VS Documentation XML (member name=: N, T, M, P, F, E)
 // DocData - Data XML (DocDataFile/DocDataClass/DocDataMethod
 //             DocDataParam/DocDataProperty)
 // GenData - Generator XML (Section/ReplacementItem/Replacement)

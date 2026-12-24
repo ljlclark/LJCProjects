@@ -64,16 +64,16 @@ namespace GenDocScript
       var retValue = new AssemblyValues();
 
       var values = row.Values;
-      var description = values.LJCGetString("Description");
-      if (NetString.HasValue(description))
+      var description = values.LJCString("Description");
+      if (LJC.HasText(description))
       {
         retValue.Description = description.Replace("\n", "");
       }
-      retValue.FileSpec = values.LJCGetString("FileSpec");
-      retValue.GroupName = values.LJCGetString("GroupName");
-      retValue.MainImage = values.LJCGetString("MainImage");
-      retValue.Name = values.LJCGetString("Name");
-      retValue.Sequence = values.LJCGetInt32("Sequence");
+      retValue.FileSpec = values.LJCString("FileSpec");
+      retValue.GroupName = values.LJCString("GroupName");
+      retValue.MainImage = values.LJCString("MainImage");
+      retValue.Name = values.LJCString("Name");
+      retValue.Sequence = values.LJCInt32("Sequence");
       return retValue;
     }
 

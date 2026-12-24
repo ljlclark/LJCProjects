@@ -80,11 +80,11 @@ namespace GenDocScript
       var retValue = new MethodGroupValues();
 
       var values = row.Values;
-      retValue.ActiveFlag = values.LJCGetBoolean("ActiveFlag");
-      retValue.ClassName = values.LJCGetString("ClassName");
-      retValue.HeadingName = values.LJCGetString("HeadingName");
-      retValue.HeadingTextCustom = values.LJCGetString("HeadingTextCustom");
-      retValue.Sequence = values.LJCGetInt32("Sequence");
+      retValue.ActiveFlag = values.LJCBoolean("ActiveFlag");
+      retValue.ClassName = values.LJCString("ClassName");
+      retValue.HeadingName = values.LJCString("HeadingName");
+      retValue.HeadingTextCustom = values.LJCString("HeadingTextCustom");
+      retValue.Sequence = values.LJCInt32("Sequence");
       return retValue;
     }
 

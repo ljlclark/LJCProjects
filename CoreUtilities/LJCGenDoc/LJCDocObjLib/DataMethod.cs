@@ -142,8 +142,8 @@ namespace LJCDocObjLib
       get { return mName; }
       set
       {
-        mName = NetString.InitString(value);
-        if (!NetString.HasValue(mOverloadName))
+        mName = LJCNetString.InitString(value);
+        if (!LJC.HasText(mOverloadName))
         {
           mOverloadName = mName;
         }
@@ -155,7 +155,7 @@ namespace LJCDocObjLib
     public string OverloadName
     {
       get { return mOverloadName; }
-      set { mOverloadName = NetString.InitString(value); }
+      set { mOverloadName = LJCNetString.InitString(value); }
     }
     private string mOverloadName;
 

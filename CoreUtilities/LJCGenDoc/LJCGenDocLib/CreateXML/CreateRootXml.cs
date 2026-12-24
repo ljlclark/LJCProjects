@@ -61,7 +61,7 @@ namespace LJCGenDocLib
           replacements.Add("_AssemblyDescription_", docAssembly.Description);
         }
       }
-      retValue = NetCommon.XmlSerializeToString(sections.GetType()
+      retValue = LJC.XmlSerializeToString(sections.GetType()
         , sections, null);
       return retValue;
     }

@@ -17,7 +17,7 @@ namespace LJCGenDocDAL
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public DocClass()
     {
-      ArgError = new ArgError("LJCGenDocDAL.DocClass");
+      ArgError = new LJCArgError("LJCGenDocDAL.DocClass");
       ChangedNames = new ChangedNames();
     }
 
@@ -31,7 +31,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("item.ID must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       ChangedNames = new ChangedNames();
       ID = item.ID;
@@ -127,7 +127,7 @@ namespace LJCGenDocDAL
       get { return mName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mName = ChangedNames.Add(ColumnName, mName, value);
       }
     }
@@ -141,7 +141,7 @@ namespace LJCGenDocDAL
       get { return mDescription; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
       }
     }
@@ -180,7 +180,7 @@ namespace LJCGenDocDAL
     public ChangedNames ChangedNames { get; private set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data
@@ -228,10 +228,10 @@ namespace LJCGenDocDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
-        retValue = NetCommon.CompareNull(x.Name, y.Name);
+        retValue = LJC.CompareNull(x.Name, y.Name);
         if (-2 == retValue)
         {
           // Not case sensitive.

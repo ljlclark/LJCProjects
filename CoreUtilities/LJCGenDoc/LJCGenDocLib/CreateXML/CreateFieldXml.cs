@@ -5,7 +5,6 @@ using System;
 using LJCNetCommon;
 using LJCGenTextLib;
 using LJCDocObjLib;
-using LJC = LJCNetCommon.NetCommon;
 using Section = LJCGenTextLib.Section;
 
 namespace LJCGenDocLib
@@ -58,7 +57,7 @@ namespace LJCGenDocLib
 
       // Syntax
       AddSyntax(replacements);
-      if (!NetString.HasValue(DataField.Summary))
+      if (!LJC.HasText(DataField.Summary))
       {
         string text = $"{DataType.NamespaceValue}.{DataType.Name}";
         GenRoot.LogMissing("Field Summary", text, DataField.Name);
@@ -90,7 +89,7 @@ namespace LJCGenDocLib
       var copyRight = "Copyright &copy Lester J. Clark and Contributors.<br />\r\n";
       copyRight += "Licensed under the MIT License.";
       replacements.Add("_Copyright_", copyRight);
-      retValue = NetCommon.XmlSerializeToString(sections.GetType()
+      retValue = LJC.XmlSerializeToString(sections.GetType()
         , sections, null);
       return retValue;
     }
@@ -113,7 +112,7 @@ namespace LJCGenDocLib
           SetFieldInfo();
           syntax = AssemblyReflect.GetFieldSyntax();
         }
-        if (!NetString.HasValue(syntax))
+        if (!LJC.HasText(syntax))
         {
           string text = $"{DataType.NamespaceValue}.{DataType.Name}";
           GenRoot.LogMissing("Field Syntax", text, DataField.Name);
@@ -162,7 +161,7 @@ namespace LJCGenDocLib
           {
             // This line is different from Type.
             if (!para.Text.Trim().StartsWith("Syntax:")
-              && NetString.HasValue(para.Text))
+              && LJC.HasText(para.Text))
             {
               retValue = true;
               if (null == section)

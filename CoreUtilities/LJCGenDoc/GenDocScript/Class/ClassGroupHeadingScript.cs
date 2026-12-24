@@ -54,9 +54,9 @@ namespace GenDocScript
       var retValue = new ClassGroupHeadingValues();
 
       var values = row.Values;
-      retValue.Heading = values.LJCGetString("Heading");
-      retValue.Name = values.LJCGetString("Name");
-      retValue.Sequence = values.LJCGetInt16("Sequence");
+      retValue.Heading = values.LJCString("Heading");
+      retValue.Name = values.LJCString("Name");
+      retValue.Sequence = values.LJCInt16("Sequence");
       return retValue;
     }
 

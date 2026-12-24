@@ -80,7 +80,7 @@ namespace LJCDocObjLib
       get { return mName; }
       set
       {
-        mName = NetString.InitString(value);
+        mName = LJCNetString.InitString(value);
       }
     }
     private string mName;

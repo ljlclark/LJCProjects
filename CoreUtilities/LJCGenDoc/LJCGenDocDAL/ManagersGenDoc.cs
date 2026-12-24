@@ -15,7 +15,7 @@ namespace LJCGenDocDAL
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public ManagersGenDoc()
     {
-      ArgError = new ArgError("LJCGenDocDAL.ManagersGenDoc");
+      ArgError = new LJCArgError("LJCGenDocDAL.ManagersGenDoc");
     }
 
     /// <summary>
@@ -29,7 +29,7 @@ namespace LJCGenDocDAL
       ArgError.MethodName = "SetDBProperties(dbServiceRef, dataConfigName)";
       ArgError.Add(DbServiceRef.ItemValues(dbServiceRef));
       ArgError.Add(dataConfigName, "dataConfigName");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       mDbServiceRef = dbServiceRef;
       mDataConfigName = dataConfigName;
@@ -226,7 +226,7 @@ namespace LJCGenDocDAL
     #region Class Properties
 
     // Represents Argument errors.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     private string FilePath { get; set; }
     #endregion

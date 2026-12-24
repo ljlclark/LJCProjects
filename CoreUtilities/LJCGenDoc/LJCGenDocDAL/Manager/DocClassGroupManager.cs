@@ -51,13 +51,13 @@ namespace LJCGenDocDAL
     //  Initialize argument error handline.
     private void InitArgError(DbServiceRef dbServiceRef, string dataConfigName)
     {
-      ArgError = new ArgError("LJCGenDocDAL.DocClassGroupManager")
+      ArgError = new LJCArgError("LJCGenDocDAL.DocClassGroupManager")
       {
         MethodName = "DocClassGroupManager(dbServiceRef, dataConfigName)"
       };
       ArgError.Add(DbServiceRef.ItemValues(dbServiceRef));
       ArgError.Add(dataConfigName, "dataConfigName");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
     }
     #endregion
 
@@ -70,7 +70,7 @@ namespace LJCGenDocDAL
     {
       ArgError.MethodName = "Add(dataObject)";
       ArgError.Add(dataObject, "dataObject");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       ChangeSequence(0, TargetSequence);
       var dbResult = Manager.Add(dataObject, propertyNames);
@@ -92,7 +92,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("Must have keyColumns or filters.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       ChangeSequence(-1, TargetSequence);
       Manager.Delete(keyColumns, filters);
@@ -138,7 +138,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("Must have keyColumns or filters.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var dbResult = Manager.Retrieve(keyColumns, propertyNames, filters, joins);
       var retValue = ResultConverter.CreateData(dbResult);
@@ -157,7 +157,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("Must have keyColumns or filters.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       ChangeSequence(SourceSequence, TargetSequence);
       Manager.Update(dataObject, keyColumns, propertyNames, filters);
@@ -176,7 +176,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("parentID must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var keyColumns = GetParentIDKey(parentID);
       var joins = GetJoins();
@@ -195,7 +195,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("id must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var keyColumns = GetIDKey(id);
       var joins = GetJoins();
@@ -211,7 +211,7 @@ namespace LJCGenDocDAL
     {
       ArgError.MethodName = "RetrieveWithUnique(name)";
       ArgError.Add(name, "name");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var keyColumns = GetUniqueKey(parentID, name);
       var joins = GetJoins();
@@ -392,7 +392,7 @@ namespace LJCGenDocDAL
     public int TargetSequence { get; set; }
 
     // Represents Argument errors.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
   }
 }

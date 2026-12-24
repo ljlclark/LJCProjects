@@ -118,15 +118,15 @@ namespace GenDocScript
       var retValue = new ClassValues();
 
       var values = row.Values;
-      retValue.AssemblyName = values.LJCGetString("AssemblyName");
-      retValue.HeadingName = values.LJCGetString("HeadingName");
-      var description = values.LJCGetString("Description");
-      if (NetString.HasValue(description))
+      retValue.AssemblyName = values.LJCString("AssemblyName");
+      retValue.HeadingName = values.LJCString("HeadingName");
+      var description = values.LJCString("Description");
+      if (LJC.HasText(description))
       {
         retValue.Description = description.Replace("\n", "");
       }
-      retValue.Name = values.LJCGetString("Name");
-      retValue.Sequence = values.LJCGetInt32("Sequence");
+      retValue.Name = values.LJCString("Name");
+      retValue.Sequence = values.LJCInt32("Sequence");
       return retValue;
     }
 

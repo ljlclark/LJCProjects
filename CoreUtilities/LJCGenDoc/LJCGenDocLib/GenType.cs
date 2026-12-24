@@ -90,7 +90,7 @@ namespace LJCGenDocLib
       // *** Next Statement *** Delete // GenText
       //string dataFileSpec = $"XMLFiles\\{DataType.Name}.xml";
       string dataXml = createTypeXml.GetXmlData();
-      if (!NetString.HasValue(dataXml))
+      if (!LJC.HasText(dataXml))
       {
         Console.WriteLine("Missing Type/Class XML Data.");
       }
@@ -104,7 +104,7 @@ namespace LJCGenDocLib
         //  File.WriteAllText(dataFileSpec, dataXml);
         //}
 
-        Sections sections = NetCommon.XmlDeserializeMessage(typeof(Sections)
+        Sections sections = LJC.XmlDeserializeMessage(typeof(Sections)
           , dataXml) as Sections;
 
         // *** Begin *** Delete // GenText

@@ -57,10 +57,10 @@ namespace GenDocScript
       var retValue = new AssemblyGroupValues();
 
       var values = row.Values;
-      retValue.ActiveFlag = values.LJCGetBoolean("ActiveFlag");
-      retValue.Heading = values.LJCGetString("Heading");
-      retValue.Name = values.LJCGetString("Name");
-      retValue.Sequence = values.LJCGetInt32("Sequence");
+      retValue.ActiveFlag = values.LJCBoolean("ActiveFlag");
+      retValue.Heading = values.LJCString("Heading");
+      retValue.Name = values.LJCString("Name");
+      retValue.Sequence = values.LJCInt32("Sequence");
       return retValue;
     }
 

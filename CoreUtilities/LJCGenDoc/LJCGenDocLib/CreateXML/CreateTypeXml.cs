@@ -8,7 +8,6 @@ using LJCGenTextLib;
 using LJCDocObjLib;
 using LJCGenDocDAL;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 using Section = LJCGenTextLib.Section;
 
 namespace LJCGenDocLib
@@ -84,7 +83,7 @@ namespace LJCGenDocLib
       }
       mainReplacements.Add("_Namespace_", DataType.NamespaceValue);
 
-      if (!NetString.HasValue(DataType.Summary))
+      if (!LJC.HasText(DataType.Summary))
       {
         GenRoot.LogMissing("Type Summary", DataType.NamespaceValue, DataType.Name);
       }
@@ -147,11 +146,11 @@ namespace LJCGenDocLib
           var section = sections.Add("ExampleRemarks");
           SetExampleRemarks(section);
         }
-        if (NetString.HasValue(DataType.Example.Code))
+        if (LJC.HasText(DataType.Example.Code))
         {
           hasExample = true;
           string code = DataType.Example.Code;
-          if (NetString.HasValue(code))
+          if (LJC.HasText(code))
           {
             SyntaxHighlightHtml highlight = new SyntaxHighlightHtml();
             code = highlight.FormatCode(DataType.Name, null, code);
@@ -164,7 +163,7 @@ namespace LJCGenDocLib
         mainReplacements.Add("_HasExample_", "True");
       }
 
-      retValue = NetCommon.XmlSerializeToString(sections.GetType()
+      retValue = LJC.XmlSerializeToString(sections.GetType()
         , sections, null);
       return retValue;
     }
@@ -259,7 +258,7 @@ namespace LJCGenDocLib
                   var methodName = docMethod.Name;
                   var overloadName = docMethod.OverloadName;
                   // *** Begin *** Change - 9/26/23 #Overload
-                  if (NetString.HasValue(overloadName))
+                  if (LJC.HasText(overloadName))
                   {
                     dataMethod
                       = mOtherMethods.Find(x => x.OverloadName == overloadName);
@@ -352,7 +351,7 @@ namespace LJCGenDocLib
             var repeatItem = section.RepeatItems.Add(fileName);
             var replacements = repeatItem.Replacements;
             replacements.Add("_LinkFile_", fileSpec);
-            if (!NetString.HasValue(text))
+            if (!LJC.HasText(text))
             {
               var errorText = $"{DataType.NamespaceValue}.{DataType.Name}";
               GenRoot.LogMissing("Link FileName", errorText, fileSpec);
@@ -411,7 +410,7 @@ namespace LJCGenDocLib
           syntax = AssemblyReflect.GetTypeSyntax();
         }
       }
-      if (!NetString.HasValue(syntax))
+      if (!LJC.HasText(syntax))
       {
         GenRoot.LogMissing("Type Syntax", DataType.NamespaceValue, DataType.Name);
       }
@@ -500,7 +499,7 @@ namespace LJCGenDocLib
       {
         foreach (DataPara para in example.Paras)
         {
-          if (NetString.HasValue(para.Text))
+          if (LJC.HasText(para.Text))
           {
             retValue = true;
             if (null == section)
@@ -538,7 +537,7 @@ namespace LJCGenDocLib
           }
 
           if (showParas
-            && NetString.HasValue(para.Text))
+            && LJC.HasText(para.Text))
           {
             retValue = true;
             if (null == section)

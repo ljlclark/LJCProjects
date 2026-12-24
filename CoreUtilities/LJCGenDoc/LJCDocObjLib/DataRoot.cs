@@ -35,7 +35,7 @@ namespace LJCDocObjLib
       var logName = "LJCDocObjLib.Log";
       try
       {
-        if (NetString.HasValue(configFileName))
+        if (LJC.HasText(configFileName))
         {
           configValues.SetConfigFile(configFileName);
         }
@@ -44,7 +44,7 @@ namespace LJCDocObjLib
           configValues.SetConfigFile();
         }
         var errors = configValues.Errors;
-        if (NetString.HasValue(errors))
+        if (LJC.HasText(errors))
         {
           var fileName = configValues.FileSpec;
           var message = $"ConfigError: {fileName} - {errors}";

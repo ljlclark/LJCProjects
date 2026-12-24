@@ -120,7 +120,7 @@ namespace LJCGenDocLib
         GenAssembly dataAssemblyGen = new GenAssembly(this, dataAssembly);
         string assemblyPageName = $"{dataAssembly.Name}.html";
         string assemblyPageSpec;
-        if (!NetString.HasValue(dataAssemblyGen.HTMLFileName))
+        if (!LJC.HasText(dataAssemblyGen.HTMLFileName))
         {
           assemblyPageSpec = assemblyPageName;
         }
@@ -258,7 +258,7 @@ namespace LJCGenDocLib
     {
       string[] retValue;
 
-      retValue = NetFile.ReadAllLines(fileSpec);
+      retValue = LJCNetFile.ReadAllLines(fileSpec);
       return retValue;
     }
 

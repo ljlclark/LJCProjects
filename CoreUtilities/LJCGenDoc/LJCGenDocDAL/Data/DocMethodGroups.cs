@@ -5,7 +5,6 @@ using LJCNetCommon;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenDocDAL
 {
@@ -24,7 +23,7 @@ namespace LJCGenDocDAL
     {
       DocMethodGroups retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -35,7 +34,7 @@ namespace LJCGenDocDAL
       }
       else
       {
-        retValue = NetCommon.XmlDeserialize(typeof(DocMethodGroups), fileSpec)
+        retValue = LJC.XmlDeserialize(typeof(DocMethodGroups), fileSpec)
         as DocMethodGroups;
       }
       return retValue;
@@ -48,7 +47,7 @@ namespace LJCGenDocDAL
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public DocMethodGroups()
     {
-      ArgError = new ArgError("LJCGenDocDAL.DocMethodGroups");
+      ArgError = new LJCArgError("LJCGenDocDAL.DocMethodGroups");
       mPrevCount = -1;
     }
 
@@ -86,7 +85,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("docClassID must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = LJCSearchUnique(id, docClassID);
       if (null == retValue)
@@ -147,11 +146,11 @@ namespace LJCGenDocDAL
     /// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -175,7 +174,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("docClassID must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var comparer = new DocMethodGroupUniqueComparer();
       LJCSortUnique(comparer);
@@ -216,7 +215,7 @@ namespace LJCGenDocDAL
     }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data

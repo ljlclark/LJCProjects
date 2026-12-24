@@ -3,7 +3,6 @@
 // DataCommon.cs
 using LJCDocXMLObjLib;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDocObjLib
 {
@@ -114,14 +113,14 @@ namespace LJCDocObjLib
       DataRemark retValue = null;
 
       if (docRemarks != null
-        && (NetString.HasValue(docRemarks.Text)
+        && (LJC.HasText(docRemarks.Text)
         || LJC.HasListItems(docRemarks.Paras)))
       {
         retValue = new DataRemark()
         {
           Paras = new DataParas()
         };
-        if (NetString.HasValue(docRemarks.Text))
+        if (LJC.HasText(docRemarks.Text))
         {
           retValue.Text = docRemarks.Text;
         }

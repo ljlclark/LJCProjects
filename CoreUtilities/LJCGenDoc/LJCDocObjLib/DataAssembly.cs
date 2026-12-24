@@ -29,7 +29,7 @@ namespace LJCDocObjLib
       bool success = true;
 
       DataRoot = dataRoot;
-      if (!NetString.HasValue(xmlFileName))
+      if (!LJC.HasText(xmlFileName))
       {
         success = false;
       }
@@ -58,7 +58,7 @@ namespace LJCDocObjLib
           // Create the AssemblyReflect reference.
           XmlFileSpec = xmlFileName;
           AssemblyReflect = GetAssemblyReflect(XmlFileSpec);
-          Doc = NetCommon.XmlDeserialize(typeof(Doc), xmlFileName) as Doc;
+          Doc = LJC.XmlDeserialize(typeof(Doc), xmlFileName) as Doc;
         }
         if (success)
         {
@@ -206,10 +206,10 @@ namespace LJCDocObjLib
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
-        retValue = NetCommon.CompareNull(x.Description, y.Description);
+        retValue = LJC.CompareNull(x.Description, y.Description);
         if (-2 == retValue)
         {
           // Not case sensitive.

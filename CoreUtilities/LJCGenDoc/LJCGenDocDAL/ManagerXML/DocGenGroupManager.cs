@@ -49,14 +49,14 @@ namespace LJCGenDocDAL
     {
       DocGenGroups retValue;
 
-      if (NetString.HasValue(xmlFileName))
+      if (LJC.HasText(xmlFileName))
       {
         FileName = xmlFileName;
       }
 
       if (File.Exists(FileName))
       {
-        retValue = NetCommon.XmlDeserialize(typeof(DocGenGroups)
+        retValue = LJC.XmlDeserialize(typeof(DocGenGroups)
           , FileName) as DocGenGroups;
       }
       else
@@ -157,7 +157,7 @@ namespace LJCGenDocDAL
       bool retValue = true;
 
       fileName = xmlFileName;
-      if (!NetString.HasValue(fileName))
+      if (!LJC.HasText(fileName))
       {
         fileName = FileName;
       }
@@ -179,7 +179,7 @@ namespace LJCGenDocDAL
       }
       DocGenGroups.LJCSortBySequence(new DocGenGroupSequenceComparer());
 
-      NetCommon.XmlSerialize(typeof(DocGenGroups), DocGenGroups, null
+      LJC.XmlSerialize(typeof(DocGenGroups), DocGenGroups, null
         , fileName);
       return retValue;
     }

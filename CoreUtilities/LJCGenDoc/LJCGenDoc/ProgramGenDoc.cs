@@ -43,7 +43,7 @@ namespace LJCGenDoc
         var configValues = ValuesGenDoc.Instance;
         SetConfig(configValues);
         var settings = configValues.StandardSettings;
-        NetCommon.ConsoleConfig(settings.DataConfigName);
+        LJC.ConsoleConfig(settings.DataConfigName);
 
         var managers = configValues.Managers;
         var assemblyGroupManager = managers.DocAssemblyGroupManager;
@@ -85,7 +85,7 @@ namespace LJCGenDoc
       var logName = "LJCGenDoc.Log";
       try
       {
-        if (NetString.HasValue(configFileName))
+        if (LJC.HasText(configFileName))
         {
           configValues.SetConfigFile(configFileName);
         }
@@ -94,7 +94,7 @@ namespace LJCGenDoc
           configValues.SetConfigFile();
         }
         var errors = configValues.Errors;
-        if (NetString.HasValue(errors))
+        if (LJC.HasText(errors))
         {
           var fileName = configValues.FileSpec;
           var message = $"ConfigError: {fileName} - {errors}";

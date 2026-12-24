@@ -17,7 +17,7 @@ namespace GenDocScript
       var configValues = ValuesGenDoc.Instance;
       configValues.SetConfigFile("GenDocScript.exe.config");
       var settings = configValues.StandardSettings;
-      NetCommon.ConsoleConfig(settings.DataConfigName);
+      LJC.ConsoleConfig(settings.DataConfigName);
 
       var assemblyGroupScript = new AssemblyGroupScript();
       assemblyGroupScript.Gen();

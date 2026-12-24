@@ -8,7 +8,6 @@ using LJCDocObjLib;
 using System.IO;
 using LJCGenDocDAL;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 using Section = LJCGenTextLib.Section;
 
 namespace LJCGenDocLib
@@ -55,7 +54,7 @@ namespace LJCGenDocLib
       replacements.Add("_Copyright_", copyRight);
       replacements.Add("_GenDate_", $"{DateTime.Now.ToShortDateString()}"
         + $" {DateTime.Now.ToShortTimeString()}");
-      if (NetString.HasValue(DataAssembly.MainImage))
+      if (LJC.HasText(DataAssembly.MainImage))
       {
         replacements.Add("_Image_", DataAssembly.MainImage);
       }
@@ -89,7 +88,7 @@ namespace LJCGenDocLib
         AddClassList(section);
       }
 
-      retValue = NetCommon.XmlSerializeToString(sections.GetType(), sections
+      retValue = LJC.XmlSerializeToString(sections.GetType(), sections
         , null);
       return retValue;
     }
@@ -184,7 +183,7 @@ namespace LJCGenDocLib
 
       foreach (DataType dataType in mRemainingTypes)
       {
-        if (!NetString.HasValue(dataType.Summary)
+        if (!LJC.HasText(dataType.Summary)
           || (dataType.Summary != null
           && dataType.Summary.ToLower() != "nogen"))
         {
@@ -193,7 +192,7 @@ namespace LJCGenDocLib
           string htmlFileName = $"{dataType.Name}.html";
           replacements.Add("_HTMLFileName_", htmlFileName);
           replacements.Add("_Name_", dataType.Name);
-          if (NetString.HasValue(dataType.Summary))
+          if (LJC.HasText(dataType.Summary))
           {
             replacements.Add("_Summary_", dataType.Summary);
           }
@@ -224,7 +223,7 @@ namespace LJCGenDocLib
               }
 
               //int startIndex = 0;
-              //text = NetString.GetDelimitedString(text, "--", ref startIndex
+              //text = LJCNetString.GetDelimitedString(text, "--", ref startIndex
               //  , "#NoDelimiter");
               var textParser = new LJCParser();
               text = textParser.DelimitedString(text, "--");
@@ -233,7 +232,7 @@ namespace LJCGenDocLib
               var repeatItem = section.RepeatItems.Add(fileName);
               var replacements = repeatItem.Replacements;
               replacements.Add("_LinkFile_", fileSpec);
-              if (!NetString.HasValue(text))
+              if (!LJC.HasText(text))
               {
                 var errorText = $"{dataType.NamespaceValue}.{dataType.Name}";
                 GenRoot.LogMissing("Link FileName", errorText, fileSpec);
@@ -277,7 +276,7 @@ namespace LJCGenDocLib
                 {
                   break;
                 }
-                if (NetString.HasValue(para.Text))
+                if (LJC.HasText(para.Text))
                 {
                   var repeatItem = section.RepeatItems.Add("Para");
                   var replacements = repeatItem.Replacements;

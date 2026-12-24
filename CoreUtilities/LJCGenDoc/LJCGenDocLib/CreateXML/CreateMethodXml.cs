@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using LJCNetCommon;
 using LJCGenTextLib;
 using LJCDocObjLib;
-using LJC = LJCNetCommon.NetCommon;
 using Section = LJCGenTextLib.Section;
 
 namespace LJCGenDocLib
@@ -66,7 +65,7 @@ namespace LJCGenDocLib
 
       AddParams(sections, replacements);
 
-      if (NetString.HasValue(DataMethod.Returns))
+      if (LJC.HasText(DataMethod.Returns))
       {
         replacements.Add("_Returns_", DataMethod.Returns);
       }
@@ -83,7 +82,7 @@ namespace LJCGenDocLib
 
       // Syntax and Summary
       AddSyntax(replacements);
-      if (!NetString.HasValue(DataMethod.Summary))
+      if (!LJC.HasText(DataMethod.Summary))
       {
         string text = $"{DataType.NamespaceValue}.{DataType.Name}";
         GenRoot.LogMissing("Method Summary", text, DataMethod.Name);
@@ -122,11 +121,11 @@ namespace LJCGenDocLib
           section = sections.Add("ExampleRemarks");
           SetExampleRemarks(section);
         }
-        if (NetString.HasValue(DataMethod.Example.Code))
+        if (LJC.HasText(DataMethod.Example.Code))
         {
           hasExample = true;
           string code = DataMethod.Example.Code;
-          if (NetString.HasValue(code))
+          if (LJC.HasText(code))
           {
             SyntaxHighlightHtml highlight = new SyntaxHighlightHtml();
             code = highlight.FormatCode(DataType.Name, DataMethod.Name, code);
@@ -142,7 +141,7 @@ namespace LJCGenDocLib
       var copyRight = "Copyright &copy Lester J. Clark and Contributors.<br />\r\n";
       copyRight += "Licensed under the MIT License.";
       replacements.Add("_Copyright_", copyRight);
-      retValue = NetCommon.XmlSerializeToString(sections.GetType()
+      retValue = LJC.XmlSerializeToString(sections.GetType()
         , sections, null);
       return retValue;
     }
@@ -171,9 +170,9 @@ namespace LJCGenDocLib
           syntax = AssemblyReflect.GetMethodSyntax();
         }
       }
-      if (isConstructor || AssemblyReflect.IsNotProperty(AssemblyReflect.MethodInfo))
+      if (isConstructor || !LJCAssemblyReflect.IsProperty(AssemblyReflect.MethodInfo))
       {
-        if (!NetString.HasValue(syntax))
+        if (!LJC.HasText(syntax))
         {
           string text = $"{DataType.NamespaceValue}.{DataType.Name}";
           GenRoot.LogMissing("Method Syntax", text, DataMethod.Name);
@@ -202,7 +201,7 @@ namespace LJCGenDocLib
           var repeatItem = section.RepeatItems.Add(name);
           var replacements = repeatItem.Replacements;
           replacements.Add("_ParameterName_", name);
-          if (!NetString.HasValue(text))
+          if (!LJC.HasText(text))
           {
             var errorText
               = $"{DataType.NamespaceValue}.{DataType.Name}.{DataMethod.Name}";
@@ -229,7 +228,7 @@ namespace LJCGenDocLib
       {
         foreach (DataPara para in example.Paras)
         {
-          if (NetString.HasValue(para.Text))
+          if (LJC.HasText(para.Text))
           {
             retValue = true;
             if (null == section)
@@ -303,7 +302,7 @@ namespace LJCGenDocLib
           {
             // This line is different from Type.
             if (!para.Text.Trim().StartsWith("Syntax:")
-              && NetString.HasValue(para.Text))
+              && LJC.HasText(para.Text))
             {
               retValue = true;
               if (null == section)

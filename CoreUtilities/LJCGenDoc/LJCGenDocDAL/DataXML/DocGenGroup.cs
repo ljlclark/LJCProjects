@@ -63,7 +63,7 @@ namespace LJCGenDocDAL
       get { return mDescription; }
       set
       {
-        mDescription = NetString.InitString(value);
+        mDescription = LJCNetString.InitString(value);
       }
     }
     private String mDescription;
@@ -74,7 +74,7 @@ namespace LJCGenDocDAL
       get { return mName; }
       set
       {
-        mName = NetString.InitString(value);
+        mName = LJCNetString.InitString(value);
       }
     }
     private String mName;
@@ -141,7 +141,7 @@ namespace LJCGenDocDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
         // Case sensitive.

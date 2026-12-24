@@ -199,7 +199,7 @@ namespace LJCGenDocLib
             line = StripExtraLeadingWhiteSpace(line, stripLength);
             saveWhiteSpace = SaveLeadingWhiteSpace(line);
 
-            if (NetString.HasValue(line))
+            if (LJC.HasText(line))
             {
               line = AddSyntaxHighlight(line);
             }
@@ -1440,7 +1440,7 @@ namespace LJCGenDocLib
       string retValue = text;
 
       //int startIndex = 0;
-      //string replaceTarget = NetString.GetDelimitedString(text, "name=\""
+      //string replaceTarget = LJCNetString.GetDelimitedString(text, "name=\""
       //  , ref startIndex, ";");
       var textParser = new LJCParser();
       string replaceTarget = textParser.DelimitedString(text, "name=\"", ";");
@@ -1491,7 +1491,7 @@ namespace LJCGenDocLib
         && endIndex > -1)
       {
         // Begin and End delimiters are present.
-        //replaceTarget = NetString.GetDelimitedString(text, beginDelimiter
+        //replaceTarget = LJCNetString.GetDelimitedString(text, beginDelimiter
         //  , ref startIndex, endDelimiter);
         replaceTarget = textParser.DelimitedString(text, beginDelimiter
           , endDelimiter);
@@ -1506,7 +1506,7 @@ namespace LJCGenDocLib
         {
           // No delimiters are present.
           beginDelimiter = "///";
-          //replaceTarget = NetString.GetDelimitedString(text, beginDelimiter
+          //replaceTarget = LJCNetString.GetDelimitedString(text, beginDelimiter
           //  , ref startIndex, "</span>");
           replaceTarget = textParser.DelimitedString(text, beginDelimiter
             , "</span>");
@@ -1517,7 +1517,7 @@ namespace LJCGenDocLib
           {
             // Only End delimiter is present.
             beginDelimiter = "///";
-            //replaceTarget = NetString.GetDelimitedString(text, beginDelimiter
+            //replaceTarget = LJCNetString.GetDelimitedString(text, beginDelimiter
             //  , ref startIndex, endDelimiter);
             replaceTarget = textParser.DelimitedString(text, beginDelimiter
               , endDelimiter);
@@ -1525,7 +1525,7 @@ namespace LJCGenDocLib
           else
           {
             // Only Begin delimiter is present.
-            //replaceTarget = NetString.GetDelimitedString(text, beginDelimiter
+            //replaceTarget = LJCNetString.GetDelimitedString(text, beginDelimiter
             //  , ref startIndex, "</span>");
             replaceTarget = textParser.DelimitedString(text, beginDelimiter
               , "</span>");
@@ -1533,7 +1533,7 @@ namespace LJCGenDocLib
         }
         replaceValue = $"{BeginCommentSpan}{replaceTarget}</span>";
       }
-      if (NetString.HasValue(replaceTarget))
+      if (LJC.HasText(replaceTarget))
       {
         retValue = text.Replace(replaceTarget, replaceValue);
       }

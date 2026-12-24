@@ -16,7 +16,7 @@ namespace LJCGenDocDAL
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public ValuesGenDoc()
     {
-      ArgError = new ArgError("LJCGenDocDAL.ValuesGenDoc");
+      ArgError = new LJCArgError("LJCGenDocDAL.ValuesGenDoc");
       Errors = "";
       StandardSettings = new StandardUISettings();
     }
@@ -36,7 +36,7 @@ namespace LJCGenDocDAL
       {
         // Update for changed file name.
         fileSpec = fileSpec.Trim();
-        if (!NetString.IsEqual(fileSpec, FileSpec))
+        if (!LJCNetString.IsEqual(fileSpec, FileSpec))
         {
           FileSpec = fileSpec;
           StandardSettings.SetProperties(fileSpec);
@@ -74,7 +74,7 @@ namespace LJCGenDocDAL
     public StandardUISettings StandardSettings { get; private set; }
 
     // Represents Argument errors.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data

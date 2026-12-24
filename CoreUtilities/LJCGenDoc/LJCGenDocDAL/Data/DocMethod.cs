@@ -17,7 +17,7 @@ namespace LJCGenDocDAL
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public DocMethod()
     {
-      ArgError = new ArgError("LJCGenDocDAL.DocMethod");
+      ArgError = new LJCArgError("LJCGenDocDAL.DocMethod");
       ChangedNames = new ChangedNames();
       ChangedOverload = false;
     }
@@ -32,7 +32,7 @@ namespace LJCGenDocDAL
       {
         ArgError.Add("item.ID must be greater than zero.");
       }
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       ChangedNames = new ChangedNames();
       ID = item.ID;
@@ -127,7 +127,7 @@ namespace LJCGenDocDAL
       get { return mName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         if (value != null
           && null == OverloadName)
         {
@@ -152,7 +152,7 @@ namespace LJCGenDocDAL
       get { return mOverloadName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mOverloadName = ChangedNames.Add(ColumnOverloadName, mOverloadName, value);
       }
     }
@@ -166,7 +166,7 @@ namespace LJCGenDocDAL
       get { return mDescription; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
       }
     }
@@ -208,7 +208,7 @@ namespace LJCGenDocDAL
     public bool ChangedOverload { get; set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data
@@ -259,10 +259,10 @@ namespace LJCGenDocDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
-        retValue = NetCommon.CompareNull(x.Name, y.Name);
+        retValue = LJC.CompareNull(x.Name, y.Name);
         if (-2 == retValue)
         {
           // Not case sensitive.

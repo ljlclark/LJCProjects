@@ -57,7 +57,7 @@ namespace GenDocScript
         builder.AppendLine($"  '{methodName}',");
         builder.AppendLine($"  '{mMethodValues.Description}',");
         builder.Append($"  @seq");
-        if (NetString.HasValue(mMethodValues.OverloadName))
+        if (LJC.HasText(mMethodValues.OverloadName))
         {
           builder.Append($", 1, '{mMethodValues.OverloadName}'");
         }
@@ -112,14 +112,14 @@ namespace GenDocScript
       var retValue = new MethodValues();
 
       var values = row.Values;
-      retValue.AssemblyName = values.LJCGetString("AName");
-      retValue.ClassName = values.LJCGetString("CName");
-      retValue.HeadingName = values.LJCGetString("HeadingName");
-      retValue.MethodName = values.LJCGetString("Name");
-      var description = values.LJCGetString("Description");
+      retValue.AssemblyName = values.LJCString("AName");
+      retValue.ClassName = values.LJCString("CName");
+      retValue.HeadingName = values.LJCString("HeadingName");
+      retValue.MethodName = values.LJCString("Name");
+      var description = values.LJCString("Description");
       retValue.Description = description.Replace("\n", "");
-      retValue.Sequence = values.LJCGetInt32("Sequence");
-      retValue.OverloadName = values.LJCGetString("OverloadName");
+      retValue.Sequence = values.LJCInt32("Sequence");
+      retValue.OverloadName = values.LJCString("OverloadName");
       return retValue;
     }
 

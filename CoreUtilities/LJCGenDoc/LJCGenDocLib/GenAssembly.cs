@@ -23,7 +23,7 @@ namespace LJCGenDocLib
     {
       GenRoot = genRoot;
       DataAssembly = dataAssembly;
-      if (NetString.HasValue(dataAssembly.XmlFileSpec))
+      if (LJC.HasText(dataAssembly.XmlFileSpec))
       {
         AssemblyReflect = DataAssembly.AssemblyReflect;
         HTMLFolderName = Path.Combine(genRoot.HTMLFolderName
@@ -49,7 +49,7 @@ namespace LJCGenDocLib
         // *** Next Statement *** Delete // GenText
         //string dataFileSpec = $"XMLFiles\\{dataAssembly.Name}.xml";
         string dataXml = createAssemblyXml.GetXmlData();
-        if (!NetString.HasValue(dataXml))
+        if (!LJC.HasText(dataXml))
         {
           Console.WriteLine("Missing Assembly XML Data.");
         }
@@ -62,7 +62,7 @@ namespace LJCGenDocLib
           //  File.WriteAllText(dataFileSpec, dataXml);
           //}
 
-          Sections sections = NetCommon.XmlDeserializeMessage(typeof(Sections)
+          Sections sections = LJC.XmlDeserializeMessage(typeof(Sections)
             , dataXml) as Sections;
 
           // *** Begin *** Delete // GenText
@@ -76,7 +76,7 @@ namespace LJCGenDocLib
           var textGenLib = new TextGenLib();
           var outputText = textGenLib.TextGen(sections, templateLines);
 
-          NetFile.CreateFolder(HTMLFileSpec);
+          LJCNetFile.CreateFolder(HTMLFileSpec);
           File.WriteAllText(HTMLFileSpec, outputText);
           // *** End   *** Add
           ValuesGenDoc.Instance.GenPageCount++;
@@ -120,7 +120,7 @@ namespace LJCGenDocLib
     {
       string[] retValue;
 
-      retValue = NetFile.ReadAllLines(fileSpec);
+      retValue = LJCNetFile.ReadAllLines(fileSpec);
       return retValue;
     }
     #endregion

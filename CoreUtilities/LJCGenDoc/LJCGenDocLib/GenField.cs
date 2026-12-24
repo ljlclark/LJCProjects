@@ -52,7 +52,7 @@ namespace LJCGenDocLib
       // *** Next Statement *** Delete // GenText
       //string dataFileSpec = $"XMLFiles\\{DataField.Name}.xml";
       string dataXml = createFieldXml.GetXmlData();
-      if (!NetString.HasValue(dataXml))
+      if (!LJC.HasText(dataXml))
       {
         Console.WriteLine("Missing Field XML Data.");
       }
@@ -65,7 +65,7 @@ namespace LJCGenDocLib
         //  File.WriteAllText(dataFileSpec, dataXml);
         //}
 
-        Sections sections = NetCommon.XmlDeserializeMessage(typeof(Sections)
+        Sections sections = LJC.XmlDeserializeMessage(typeof(Sections)
           , dataXml) as Sections;
 
         // *** Begin *** Delete // GenText
@@ -79,7 +79,7 @@ namespace LJCGenDocLib
         var textGenLib = new TextGenLib();
         var outputText = textGenLib.TextGen(sections, templateLines);
 
-        NetFile.CreateFolder(HTMLFileSpec);
+        LJCNetFile.CreateFolder(HTMLFileSpec);
         File.WriteAllText(HTMLFileSpec, outputText);
         // *** End   *** Add
         ValuesGenDoc.Instance.GenPageCount++;
