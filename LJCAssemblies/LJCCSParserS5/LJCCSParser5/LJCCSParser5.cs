@@ -104,34 +104,6 @@ namespace LJCCSParser5
       return retValue;
     }
 
-    // Gets the next type name.
-    private static string? NextTypeName(string[] tokens, ref int index)
-    {
-      string? retName = null;
-
-      string[] invalid = [",", "ref", "out"];
-      while (true)
-      {
-        if (!LJC.HasArrayElements(tokens))
-        {
-          break;
-        }
-
-        retName = tokens[index];
-        while (invalid.Contains(retName))
-        {
-          if (!HasNextToken(tokens, index))
-          {
-            break;
-          }
-          index++;
-          retName = tokens[index];
-        }
-        break;
-      }
-      return retName;
-    }
-
     // Gets the param names.
     /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Params/*'/>
@@ -380,6 +352,34 @@ namespace LJCCSParser5
       return retValue;
     }
 
+    // Gets the next type name.
+    private static string? NextTypeName(string[] tokens, ref int index)
+    {
+      string? retName = null;
+
+      string[] invalid = [",", "ref", "out"];
+      while (true)
+      {
+        if (!LJC.HasArrayElements(tokens))
+        {
+          break;
+        }
+
+        retName = tokens[index];
+        while (invalid.Contains(retName))
+        {
+          if (!HasNextToken(tokens, index))
+          {
+            break;
+          }
+          index++;
+          retName = tokens[index];
+        }
+        break;
+      }
+      return retName;
+    }
+
     // Gets the method name.
     private static string? ScrubMethodName(string token)
     {
@@ -442,7 +442,7 @@ namespace LJCCSParser5
     }
     #endregion
 
-    #region Public Methods
+    #region Methods
 
     // Attempts to parse a class name.
     /// <include file='Doc/LJCCSParser5.xml'
@@ -727,9 +727,6 @@ namespace LJCCSParser5
       }
       return retName;
     }
-    #endregion
-
-    #region Private Methods
 
     // Checks if the token is any Modifier.
     private bool IsModifier(string token)

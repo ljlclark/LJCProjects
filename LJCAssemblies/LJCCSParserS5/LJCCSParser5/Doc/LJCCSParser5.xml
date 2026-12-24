@@ -6,19 +6,19 @@
   <!-- Class -->
   <LJCCSParser>
     <summary>
-      Provides methods to parse a source line for class, method, property and
-      field definitions.
+      Provides methods to parse source lines for class, method, property and
+      field declarations.
     </summary>
     <syntax>
       public class LJCCSParser
     </syntax>
-    <group name="static">Static</group>
+    <group name="static">Static Methods</group>
     <group name="properties">Properties</group>
     <group name="constructor">Constructor Methods</group>
     <group name="methods">Methods</group>
     <remarks>
       <para>
-        The LJCCSParser object parses C# source code lines for eligible
+        The LJCCSParser object parses C# source code declarations for eligible
         XMLComment information.
       </para>
       <para>
@@ -54,8 +54,8 @@
         which you wish to generate initial XMLComment files.<br />
         The command file will have to be modified for your system folder paths.
         <br />
-        Then run the _CodeXML5.cmd command file and the files are generated to
-        folder DocOutput.
+        Then run the _CodeXML5.cmd command file and the XML files are generated
+        to folder DocOutput.
       </para>
     </remarks>
   </LJCCSParser>
@@ -74,11 +74,11 @@
     <parentGroup>static</parentGroup>
     <remarks>
       <p>
-      The BeginStatement() method combines multiple member declaration lines up
-      to the semicolon or left brace.
+        The BeginStatement() method combines multiple member declaration lines up
+        to the semicolon or left brace.
       </p>
       <p>
-      This provides all the information needed to parse the declaration.
+        This provides all the information needed to parse the declaration.
       </p>
     </remarks>
   </BeginStatement>
@@ -104,18 +104,19 @@
     <returns>true if a declaration; otherwise, false.</returns>
     <parentGroup>static</parentGroup>
   </IsDeclaration>
-  <NextTypeName>
+  <Params>
     <summary>
-      Gets the next type name.
+      Gets the param objects.
     </summary>
+    <param name="methodSyntax">The method syntax.</param>
+    <param name="codeParams">The lookup param items.</param>
     <syntax>
-      private static string? NextTypeName(string[] values, ref int index)
+      public static LJCParams Params(string? methodSyntax
+        , LJCParams? codeParams = null)
     </syntax>
-    <param name="tokens">The list of split token values.</param>
-    <param name="index">The index value.</param>
-    <returns>The next values type name.</returns>
+    <returns>The collection of param objects.</returns>
     <parentGroup>static</parentGroup>
-  </NextTypeName>
+  </Params>
   <Summary>
     <summary>
       Gets the summary.
@@ -282,19 +283,6 @@
     </returns>
     <parentGroup>methods</parentGroup>
   </MethodName>
-  <Params>
-    <summary>
-      Gets the param names.
-    </summary>
-    <param name="methodSyntax"></param>
-    <param name="codeParams">The lookup param items.</param>
-    <syntax>
-      public LJCParams Params(string? methodSyntax, LJCParams? codeParams =
-      null)
-    </syntax>
-    <returns>The collection of param names.</returns>
-    <parentGroup>methods</parentGroup>
-  </Params>
   <PropertyName>
     <summary>
       Attempts to parse a property name.

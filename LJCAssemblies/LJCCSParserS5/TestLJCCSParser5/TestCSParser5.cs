@@ -249,8 +249,6 @@ namespace TestLJCCSParser5
 
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
-
-    public LJCParams VarNames { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -578,11 +576,6 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          // Testing
-          if (6 == declareIndex)
-          {
-            Debugger.Break();
-          }
           var parameters = CSParser.Params(syntax, CodeParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
@@ -622,7 +615,7 @@ namespace TestLJCCSParser5
         "public string[] MethodName()\r\n{",
         "public string[]? MethodName()\r\n{",
         "public string MethodName()\r\n{\r\n  var x = null;",
-        "public string\r\n MethodName(string name, int index)\r\n{",
+        "public string\r\n MethodName(string name, ref int index)\r\n{",
         "public static string MethodName()\r\n{",
         "public override sealed string MethodName()\r\n{",
       };
