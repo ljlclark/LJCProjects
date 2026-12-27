@@ -148,7 +148,7 @@ namespace CVRDAL
 			get { return mBaseTemperature; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mBaseTemperature = ChangedNames.Add(ColumnBaseTemperature
 					, mBaseTemperature, value);
 			}
@@ -175,7 +175,7 @@ namespace CVRDAL
 			get { return mTemperature; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mTemperature = ChangedNames.Add(ColumnTemperature, mTemperature
 					, value);
 			}

@@ -16,7 +16,7 @@ namespace CVRManager
 		{
 			LogRange retValue = null;
 
-			if (NetString.HasValue(rangeName))
+			if (LJC.HasText(rangeName))
 			{
 				retValue = SearchName(rangeName);
 				if (null == retValue)

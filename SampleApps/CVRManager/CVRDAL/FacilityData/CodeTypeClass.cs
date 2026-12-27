@@ -143,7 +143,7 @@ namespace CVRDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.

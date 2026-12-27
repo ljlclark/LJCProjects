@@ -39,7 +39,7 @@ namespace CVRDAL
 		{
 			StringBuilder builder = new StringBuilder(64);
 			builder.Append(mCode.Trim());
-			if (NetString.HasValue(mName))
+			if (LJC.HasText(mName))
 			{
 				builder.Append($"-{mName}");
 			}
@@ -95,7 +95,7 @@ namespace CVRDAL
 			get { return mCode; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCode = ChangedNames.Add(ColumnCode, mCode, value);
 			}
 		}
@@ -109,7 +109,7 @@ namespace CVRDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -155,7 +155,7 @@ namespace CVRDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.
@@ -177,7 +177,7 @@ namespace CVRDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.

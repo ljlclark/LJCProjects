@@ -47,9 +47,9 @@ namespace CVRItem
 		/// Creates and returns the KeyItems object.
 		/// </summary>
 		/// <returns>The KeyItems object.</returns>
-		public KeyItems KeyItems()
+		public LJCKeyItems KeyItems()
 		{
-			KeyItems retValue = new KeyItems();
+			LJCKeyItems retValue = new LJCKeyItems();
 
 			// KeyItems for CVSex DropDown list.
 			var cvSexManager = mCVRManagers.CVSexManager;
@@ -96,7 +96,7 @@ namespace CVRItem
 			set
 			{
 				mDataConfigName = value;
-				if (!NetString.HasValue(mDataConfigName))
+				if (!LJC.HasText(mDataConfigName))
 				{
 					throw new NullReferenceException("DataConfigName is null.");
 				}

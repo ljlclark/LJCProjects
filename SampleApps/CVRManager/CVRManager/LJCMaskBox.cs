@@ -31,7 +31,7 @@ namespace CVRManager
 		{
 			base.OnEnter(e);
 
-			if (!NetString.HasValue(Mask))
+			if (!LJC.HasText(Mask))
 			{
 				Mask = LJCMaskValue;
 			}
@@ -79,7 +79,7 @@ namespace CVRManager
 			bool retValue = false;
 
 			if (LJCTextCheckString == Text.Trim()
-				|| !NetString.HasValue(Text))
+				|| !LJC.HasText(Text))
 			{
 				retValue = true;
 			}
@@ -112,7 +112,7 @@ namespace CVRManager
 			get { return Text; }
 			set
 			{
-				if (!NetString.HasValue(value))
+				if (!LJC.HasText(value))
 				{
 					Mask = "";
 				}

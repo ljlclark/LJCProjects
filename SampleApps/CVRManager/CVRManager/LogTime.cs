@@ -28,7 +28,7 @@ namespace CVRManager
 			{
 				File.WriteAllText(FileSpec, "");
 			}
-			if (NetString.HasValue(rangeName))
+			if (LJC.HasText(rangeName))
 			{
 				Start(rangeName);
 			}
@@ -63,7 +63,7 @@ namespace CVRManager
 		// Write to the log file.
 		internal void WriteLogLine(string formatText, params object[] parameters)
 		{
-			NetFile.WriteLogLine(FileSpec, formatText, parameters);
+      LJCNetFile.WriteLogLine(FileSpec, formatText, parameters);
 		}
 		#endregion
 

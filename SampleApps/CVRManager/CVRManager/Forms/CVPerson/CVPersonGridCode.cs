@@ -8,7 +8,6 @@ using LJCDBMessage;
 using LJCNetCommon;
 using LJCWinFormCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace CVRManager
 {
@@ -253,19 +252,19 @@ namespace CVRManager
 			string firstName = mParent.FirstNameTextBox.Text.Trim();
 
 			var cvPersonManager = mManagers.CVPersonManager;
-			if (NetString.HasValue(lastName)
-				|| NetString.HasValue(firstName))
+			if (LJC.HasText(lastName)
+				|| LJC.HasText(firstName))
 			{
 				DbFilters dbFilters = new DbFilters();
 				DbFilter dbFilter = new DbFilter();
 				DbConditions dbConditions = dbFilter.ConditionSet.Conditions;
 
-				if (NetString.HasValue(lastName))
+				if (LJC.HasText(lastName))
 				{
 					var likeValue = $"'{lastName}%'";
 					dbConditions.Add(CVPerson.ColumnLastName, likeValue, "Like");
 				}
-				if (NetString.HasValue(firstName))
+				if (LJC.HasText(firstName))
 				{
 					var likeValue = $"'{firstName}%'";
 					dbConditions.Add(CVPerson.ColumnFirstName, likeValue, "Like");

@@ -189,17 +189,17 @@ namespace CVRManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(FirstNameTextbox.Text))
+			if (!LJC.HasText(FirstNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {FirstNameLabel.Text}");
 			}
-			if (!NetString.HasValue(MiddleNameTextbox.Text))
+			if (!LJC.HasText(MiddleNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {MiddleNameLabel.Text}");
 			}
-			if (!NetString.HasValue(LastNameTextbox.Text))
+			if (!LJC.HasText(LastNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {LastNameLabel.Text}");
@@ -352,13 +352,13 @@ namespace CVRManager
 				StringBuilder builder = new StringBuilder(64);
 
 				if (citySection != null
-					&& NetString.HasValue(citySection.Name))
+					&& LJC.HasText(citySection.Name))
 				{
 					builder.Append(citySection.Name);
 				}
 
 				if (city != null
-					&& NetString.HasValue(city.Name))
+					&& LJC.HasText(city.Name))
 				{
 					if (builder.Length > 0)
 					{
@@ -370,11 +370,11 @@ namespace CVRManager
 				if (province != null)
 				{
 					string text = null;
-					if (NetString.HasValue(province.Name))
+					if (LJC.HasText(province.Name))
 					{
 						text = province.Name;
 					}
-					if (NetString.HasValue(province.Abbreviation))
+					if (LJC.HasText(province.Abbreviation))
 					{
 						text = province.Abbreviation;
 					}
@@ -385,7 +385,7 @@ namespace CVRManager
 
 					// Trim last line to allow for zipcode.
 					int fillLength = builder.Length;
-					if (city != null && NetString.HasValue(city.ZipCode))
+					if (city != null && LJC.HasText(city.ZipCode))
 					{
 						fillLength += city.ZipCode.Length + 1;
 					}
@@ -397,7 +397,7 @@ namespace CVRManager
 				}
 
 				if (city != null
-					&& NetString.HasValue(city.Name))
+					&& LJC.HasText(city.Name))
 				{
 					if (builder.Length > 0)
 					{
@@ -417,7 +417,7 @@ namespace CVRManager
 		internal string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -425,7 +425,7 @@ namespace CVRManager
 		internal string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 

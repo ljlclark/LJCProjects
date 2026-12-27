@@ -7,7 +7,6 @@ using CVRDAL;
 using LJCNetCommon;
 using LJCWinFormCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace CVRManager
 {

@@ -41,7 +41,7 @@ namespace CVRDAL
 
 			StringBuilder builder = new StringBuilder(64);
 			builder.Append(mFirstName.Trim());
-			if (NetString.HasValue(mLastName))
+			if (LJC.HasText(mLastName))
 			{
 				builder.Append($" {mLastName}");
 			}
@@ -94,7 +94,7 @@ namespace CVRDAL
 			get { return mFirstName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFirstName = ChangedNames.Add(ColumnFirstName, mFirstName, value);
 			}
 		}
@@ -108,7 +108,7 @@ namespace CVRDAL
 			get { return mMiddleName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mMiddleName = ChangedNames.Add(ColumnFirstName, mMiddleName, value);
 			}
 		}
@@ -122,7 +122,7 @@ namespace CVRDAL
 			get { return mLastName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mLastName = ChangedNames.Add(ColumnFirstName, mLastName, value);
 			}
 		}
@@ -149,7 +149,7 @@ namespace CVRDAL
 			get { return mDeliveryAddressLine; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDeliveryAddressLine = ChangedNames.Add(ColumnDeliveryAddressLine
 					, mDeliveryAddressLine, value);
 			}
@@ -163,7 +163,7 @@ namespace CVRDAL
 			get { return mLastLine; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mLastLine = ChangedNames.Add(ColumnLastLine, mLastLine, value);
 			}
 		}
@@ -176,7 +176,7 @@ namespace CVRDAL
 			get { return mPhone; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPhone = ChangedNames.Add(ColumnPhone, mPhone, value);
 			}
 		}
@@ -239,13 +239,13 @@ namespace CVRDAL
 			get
 			{
 				string name = "";
-				if (NetString.HasValue(FirstName))
+				if (LJC.HasText(FirstName))
 				{
 					name += FirstName;
 				}
-				if (NetString.HasValue(LastName))
+				if (LJC.HasText(LastName))
 				{
-					if (NetString.HasValue(name))
+					if (LJC.HasText(name))
 					{
 						name += " ";
 					}
@@ -343,7 +343,7 @@ namespace CVRDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.

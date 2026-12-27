@@ -123,7 +123,7 @@ namespace CVRManager
 
 				// Set missing Temperature values from Base Temperature.
 				string temperature = dataRecord.Temperature;
-				if (!NetString.HasValue(dataRecord.Temperature))
+				if (!LJC.HasText(dataRecord.Temperature))
 				{
 					temperature = mBaseTemperature;
 				}
@@ -267,18 +267,18 @@ namespace CVRManager
 			{
 				builder = new StringBuilder(64);
 				builder.Append(cvPerson.FirstName.Trim());
-				if (NetString.HasValue(cvPerson.MiddleName))
+				if (LJC.HasText(cvPerson.MiddleName))
 				{
-					if (NetString.HasValue(cvPerson.FirstName))
+					if (LJC.HasText(cvPerson.FirstName))
 					{
 						builder.Append(" ");
 					}
 					builder.Append(cvPerson.MiddleName.Trim());
 				}
-				if (NetString.HasValue(cvPerson.LastName))
+				if (LJC.HasText(cvPerson.LastName))
 				{
-					if (NetString.HasValue(cvPerson.FirstName)
-						|| NetString.HasValue(cvPerson.MiddleName))
+					if (LJC.HasText(cvPerson.FirstName)
+						|| LJC.HasText(cvPerson.MiddleName))
 					{
 						builder.Append(" ");
 					}
@@ -309,8 +309,8 @@ namespace CVRManager
 		{
 			DateTime retValue = DataCommon.GetMinDateTime();
 
-			if (NetString.HasValue(dateMaskTextbox.Text)
-				&& NetString.HasValue(timeMaskTextbox.Text))
+			if (LJC.HasText(dateMaskTextbox.Text)
+				&& LJC.HasText(timeMaskTextbox.Text))
 			{
 				var dateTimeString = $"{dateMaskTextbox.Text} {timeMaskTextbox.Text}";
 				retValue = DateTime.Parse(dateTimeString);
@@ -425,7 +425,7 @@ namespace CVRManager
 		// Display the Contact Detail
 		private void ContactIndexButton_Click(object sender, EventArgs e)
 		{
-			if (NetString.HasValue(ContactIndexText.Text))
+			if (LJC.HasText(ContactIndexText.Text))
 			{
 				int.TryParse(ContactIndexText.Text, out int id);
 				if (id > 0)
@@ -601,7 +601,7 @@ namespace CVRManager
 		internal string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -615,7 +615,7 @@ namespace CVRManager
 		internal string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -623,7 +623,7 @@ namespace CVRManager
 		internal string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 

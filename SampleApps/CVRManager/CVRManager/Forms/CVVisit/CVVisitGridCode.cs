@@ -10,7 +10,6 @@ using LJCDBMessage;
 using LJCNetCommon;
 using LJCWinFormCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace CVRManager
 {
@@ -310,14 +309,14 @@ namespace CVRManager
 				startDateString = DataCommon.GetDbDateString(dateTime);
 			}
 
-			if (NetString.HasValue(mParent.mEndDateString))
+			if (LJC.HasText(mParent.mEndDateString))
 			{
 				// Use End Date from Visit Filter Dialog.
 				endDateString = mParent.mEndDateString;
 			}
 			else
 			{
-				if (NetString.HasValue(startDateString))
+				if (LJC.HasText(startDateString))
 				{
 					// If no End Date use Start Date.
 					DateTime endDate = dateTime.AddDays(1);
@@ -328,10 +327,10 @@ namespace CVRManager
 			// Create Filters.
 			var	cvVisitManager = mManagers.CVVisitManager;
 
-			if (NetString.HasValue(startDateString)
-				|| NetString.HasValue(mParent.mLastName)
-				|| NetString.HasValue(mParent.mMiddleName)
-				|| NetString.HasValue(mParent.mFirstName))
+			if (LJC.HasText(startDateString)
+				|| LJC.HasText(mParent.mLastName)
+				|| LJC.HasText(mParent.mMiddleName)
+				|| LJC.HasText(mParent.mFirstName))
 			{
 				DbFilters dbFilters = new DbFilters();
 				DbFilter dbFilter = new DbFilter();
@@ -339,24 +338,24 @@ namespace CVRManager
 
 				int facilityID = mParent.mFacilityID;
 				dbConditions.Add(CVVisit.ColumnFacilityID, facilityID.ToString());
-				if (NetString.HasValue(startDateString))
+				if (LJC.HasText(startDateString))
 				{
 					startDateString = $"'{startDateString}'";
 					dbConditions.Add(CVVisit.ColumnRegisterTime, startDateString, ">=");
 					endDateString = $"'{endDateString}'";
 					dbConditions.Add(CVVisit.ColumnRegisterTime, endDateString, "<");
 				}
-				if (NetString.HasValue(mParent.mLastName))
+				if (LJC.HasText(mParent.mLastName))
 				{
 					var likeValue = $"'{mParent.mLastName}%'";
 					dbConditions.Add(CVVisit.JoinLastName, likeValue, "Like");
 				}
-				if (NetString.HasValue(mParent.mMiddleName))
+				if (LJC.HasText(mParent.mMiddleName))
 				{
 					var likeValue = $"'{mParent.mMiddleName}%'";
 					dbConditions.Add(CVVisit.JoinMiddleName, likeValue, "Like");
 				}
-				if (NetString.HasValue(mParent.mFirstName))
+				if (LJC.HasText(mParent.mFirstName))
 				{
 					var likeValue = $"'{mParent.mFirstName}%'";
 					dbConditions.Add(CVVisit.JoinFirstName, likeValue, "Like");

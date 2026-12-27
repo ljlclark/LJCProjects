@@ -50,9 +50,9 @@ namespace CVRManager
 				FacilityCombo.LJCAddItem(facility.ID, 0, facility.Description);
 			}
 
-			// Set initial control values.
-			NetFile.CreateFolder("ExportFiles");
-			NetFile.CreateFolder("ControlValues");
+      // Set initial control values.
+      LJCNetFile.CreateFolder("ExportFiles");
+      LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\CVRManagerList.xml";
 
 			BackColor = Settings.BeginColor;
@@ -143,7 +143,7 @@ namespace CVRManager
 			int facilityID = (int)FacilityCombo.LJCSelectedItemID(out _);
 			controlValues.Add("Facility", facilityID, 0, 0, 0);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -154,7 +154,7 @@ namespace CVRManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)
@@ -277,7 +277,7 @@ namespace CVRManager
 		internal string LJCHelpFile
 		{
 			get { return mHelpFile; }
-			set { mHelpFile = NetString.InitString(value); }
+			set { mHelpFile = LJCNetString.InitString(value); }
 		}
 		private string mHelpFile;
 
@@ -285,7 +285,7 @@ namespace CVRManager
 		private string LJCHelpPageList
 		{
 			get { return mHelpPageList; }
-			set { mHelpPageList = NetString.InitString(value); }
+			set { mHelpPageList = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageList;
 
@@ -293,7 +293,7 @@ namespace CVRManager
 		internal string LJCHelpPageDetail
 		{
 			get { return mHelpPageDetail; }
-			set { mHelpPageDetail = NetString.InitString(value); }
+			set { mHelpPageDetail = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageDetail;
 
