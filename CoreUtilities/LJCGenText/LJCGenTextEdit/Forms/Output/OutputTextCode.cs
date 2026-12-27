@@ -34,7 +34,7 @@ namespace LJCGenTextEdit
       string prevTargetPath = Path.GetDirectoryName(targetFileSpec);
 
       string sourceFolder = Directory.GetCurrentDirectory();
-      if (NetString.HasValue(targetFileSpec))
+      if (LJC.HasText(targetFileSpec))
       {
         if (targetFileSpec.StartsWith(".."))
         {
@@ -49,7 +49,7 @@ namespace LJCGenTextEdit
       }
       if (!Directory.Exists(sourceFolder))
       {
-        NetFile.CreateFolder($@"{sourceFolder}\");
+        LJCNetFile.CreateFolder($@"{sourceFolder}\");
       }
 
       string filter = "C#(*.cs)|*.cs|All Files(*.*)|*.*";
@@ -63,7 +63,7 @@ namespace LJCGenTextEdit
         mOutputText.LJCLoadFromFile(targetFileSpec);
 
         string fromPath = Environment.CurrentDirectory;
-        targetFileSpec = NetFile.GetRelativePath(fromPath, targetFileSpec);
+        targetFileSpec = LJCNetFile.GetRelativePath(fromPath, targetFileSpec);
 
         // Target Path changed.
         string outputPath = Path.GetDirectoryName(targetFileSpec);
@@ -110,7 +110,7 @@ namespace LJCGenTextEdit
         if (targetFileSpec != null)
         {
           string fromPath = Directory.GetCurrentDirectory();
-          targetFileSpec = NetFile.GetRelativePath(fromPath, targetFileSpec);
+          targetFileSpec = LJCNetFile.GetRelativePath(fromPath, targetFileSpec);
         }
       }
 
@@ -128,7 +128,7 @@ namespace LJCGenTextEdit
           {
             count++;
             if (count >= mOutputText.Lines.Length
-              && !NetString.HasValue(line))
+              && !LJC.HasText(line))
             {
               break;
             }

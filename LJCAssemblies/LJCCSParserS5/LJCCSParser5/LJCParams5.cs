@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // LJCParams5.cs
 using LJCNetCommon5;
+using LJCTextDataReader5;
 
 namespace LJCCSParser5
 {
@@ -73,6 +74,32 @@ namespace LJCCSParser5
         retVarName = this[searchIndex];
       }
       return retVarName;
+    }
+
+    /// <include file='Doc/LJCParams5.xml'
+    ///  path='members/LoadFile/*'/>
+    public void LoadFile(string fileSpec = "_CodeParams5.txt")
+    {
+      var dataReader = new LJCTextDataReader();
+      dataReader.LJCSetFile(fileSpec);
+      while (dataReader.Read())
+      {
+        var param = CreateParam(dataReader);
+        Add(param);
+      }
+      Sort();
+    }
+
+    // Creates and returns the Param object.
+    private static LJCParam CreateParam(LJCTextDataReader dataReader)
+    {
+      var retParam = new LJCParam
+      {
+        Name = dataReader.GetString("Name"),
+        TypeName = dataReader.GetString("TypeName"),
+        Text = dataReader.GetString("Text")
+      };
+      return retParam;
     }
     #endregion
   }

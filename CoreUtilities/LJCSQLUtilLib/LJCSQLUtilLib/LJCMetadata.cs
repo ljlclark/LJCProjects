@@ -10,7 +10,6 @@ using LJCWinFormCommon;
 using System;
 using System.Data;
 using System.Text;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCSQLUtilLib
 {

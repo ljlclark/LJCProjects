@@ -114,7 +114,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mColumnName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mColumnName = ChangedNames.Add(ColumnColumnName, mColumnName, value);
 			}
 		}
@@ -128,7 +128,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mPropertyName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPropertyName = ChangedNames.Add(ColumnPropertyName, mPropertyName
 					, value);
 			}
@@ -143,7 +143,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -157,7 +157,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mShortCaption;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mShortCaption = ChangedNames.Add(ColumnShortCaption, mShortCaption
 					, value);
 			}
@@ -172,7 +172,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mCaption;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
 			}
 		}
@@ -185,7 +185,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mDescription;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}
@@ -199,7 +199,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mDataTypeName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDataTypeName = ChangedNames.Add(ColumnDataTypeName, mDataTypeName
 					, value);
 			}
@@ -266,7 +266,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mDefaultValue; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDefaultValue = ChangedNames.Add(ColumnDefaultValue, mDefaultValue
 					, value);
 			}
@@ -371,7 +371,7 @@ namespace LJCSQLUtilLibDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				retValue = x.Sequence.CompareTo(y.Sequence);

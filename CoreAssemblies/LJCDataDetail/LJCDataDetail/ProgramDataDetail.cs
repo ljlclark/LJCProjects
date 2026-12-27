@@ -53,12 +53,12 @@ namespace LJCDataDetail
 
     // 
     private static void ShowResult(LJCDataColumns dbColumns
-      , KeyItems controlItems)
+      , LJCKeyItems controlItems)
     {
       string results = "";
       foreach (LJCDataColumn dbColumn in dbColumns)
       {
-        KeyItem item = null;
+        LJCKeyItem item = null;
         if (controlItems != null)
         {
           item = controlItems.GetItem(dbColumn);

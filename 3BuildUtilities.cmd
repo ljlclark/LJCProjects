@@ -90,6 +90,16 @@ msbuild CoreUtilities\LJCGenDoc\LJCGenDoc.sln
 
 set /a counter+=1
 echo - >> Build.txt
+set marker=----------------- %counter% - LJCGenDocEdit ---------------
+echo.
+echo                                         %marker%
+echo %marker% >> Build.txt
+echo LJCGenDocEdit >> Build.txt
+call CoreUtilities\LJCGenDocEdit\UpdateGenDocEdit.cmd BuildAll >> Build.txt
+msbuild CoreUtilities\LJCGenDocEdit\LJCGenDocEdit.sln
+
+set /a counter+=1
+echo - >> Build.txt
 set marker=----------------- %counter% - LJCSQLUtilLib ---------------
 echo.
 echo                                         %marker%

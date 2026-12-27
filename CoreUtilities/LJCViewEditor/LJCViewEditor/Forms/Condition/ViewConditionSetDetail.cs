@@ -199,7 +199,7 @@ namespace LJCViewEditor
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(OperatorCombo.Text))
+      if (!LJC.HasText(OperatorCombo.Text))
       {
         retVal = false;
         builder.AppendLine($"  {OperatorLabel.Text}");
@@ -282,7 +282,7 @@ namespace LJCViewEditor
     internal string LJCHelpFileName
     {
       get { return mHelpFileName; }
-      set { mHelpFileName = NetString.InitString(value); }
+      set { mHelpFileName = LJCNetString.InitString(value); }
     }
     private string mHelpFileName;
 
@@ -290,7 +290,7 @@ namespace LJCViewEditor
     internal string LJCHelpPageName
     {
       get { return mHelpPageName; }
-      set { mHelpPageName = NetString.InitString(value); }
+      set { mHelpPageName = LJCNetString.InitString(value); }
     }
     private string mHelpPageName;
 
@@ -310,7 +310,7 @@ namespace LJCViewEditor
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

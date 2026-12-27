@@ -61,7 +61,7 @@ namespace LJCGenTextEdit
     {
       Cursor = Cursors.WaitCursor;
       Text = "Section Detail";
-      if (NetString.HasValue(LJCSectionName))
+      if (LJC.HasText(LJCSectionName))
       {
         Text += " - Edit";
         LJCIsUpdate = true;
@@ -195,7 +195,7 @@ namespace LJCGenTextEdit
       builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameTextbox.Text))
+      if (!LJC.HasText(NameTextbox.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
@@ -298,7 +298,7 @@ namespace LJCGenTextEdit
     internal string LJCHelpFile
     {
       get { return mHelpFile; }
-      set { mHelpFile = NetString.InitString(value); }
+      set { mHelpFile = LJCNetString.InitString(value); }
     }
     private string mHelpFile;
 
@@ -315,7 +315,7 @@ namespace LJCGenTextEdit
     internal string LJCSectionName
     {
       get { return mName; }
-      set { mName = NetString.InitString(value); }
+      set { mName = LJCNetString.InitString(value); }
     }
     private string mName;
 

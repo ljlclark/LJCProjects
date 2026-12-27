@@ -5,7 +5,6 @@ using LJCGenDocDAL;
 using LJCNetCommon;
 using LJCWinFormControls;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenDocEdit
 {

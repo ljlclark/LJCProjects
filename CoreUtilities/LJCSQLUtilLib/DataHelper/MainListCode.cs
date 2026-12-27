@@ -42,9 +42,9 @@ namespace DataHelper
 			DataSplit.Resize += DataSplit_Resize;
 
 			// Set initial control values.
-			NetFile.CreateFolder("ExportFiles");
-			NetFile.CreateFolder("DetailConfigs");
-			NetFile.CreateFolder("ControlValues");
+			LJCNetFile.CreateFolder("ExportFiles");
+			LJCNetFile.CreateFolder("DetailConfigs");
+			LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = "ControlValues\\MainList.xml";
 
 			SetupGridTable();
@@ -160,7 +160,7 @@ namespace DataHelper
 			// Save Window values.
 			controlValues.Add(Name, Left, Top, Width, Height);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+			LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -173,7 +173,7 @@ namespace DataHelper
 			{
 				try
 				{
-					ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+					ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 						, mControlValuesFileName) as ControlValues;
 				}
 				catch (Exception e)
@@ -181,7 +181,7 @@ namespace DataHelper
 					StringBuilder build = new StringBuilder(128);
 					build.AppendLine("The Control Values could not be restored.");
 					build.AppendLine("The program will continue.");
-					build.AppendLine(NetString.ExceptionString(e));
+					build.AppendLine(LJCNetString.ExceptionString(e));
 					string message = build.ToString();
 					MessageBox.Show(message, "Deserialize Notification", MessageBoxButtons.OK
 						, MessageBoxIcon.Information);

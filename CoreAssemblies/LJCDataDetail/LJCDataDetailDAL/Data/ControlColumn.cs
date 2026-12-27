@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ControlColumn.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 using System.Collections.Generic;
@@ -204,7 +205,7 @@ namespace LJCDataDetailDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
         // Case sensitive.

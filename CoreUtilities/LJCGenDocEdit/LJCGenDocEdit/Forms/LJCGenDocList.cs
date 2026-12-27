@@ -44,7 +44,7 @@ namespace LJCGenDocEdit
       var logName = "LJCGenDoc.Log";
       try
       {
-        if (NetString.HasValue(configFileName))
+        if (LJC.HasText(configFileName))
         {
           configValues.SetConfigFile(configFileName);
         }
@@ -53,7 +53,7 @@ namespace LJCGenDocEdit
           configValues.SetConfigFile();
         }
         var errors = configValues.Errors;
-        if (NetString.HasValue(errors))
+        if (LJC.HasText(errors))
         {
           var fileName = configValues.FileSpec;
           var message = $"ConfigError: {fileName} - {errors}";
@@ -77,7 +77,7 @@ namespace LJCGenDocEdit
     // Configures the form and loads the initial control data.
     private void LJCGenDocEdit_Load(object sender, EventArgs e)
     {
-      NetString.ThrowArgError(mErrors);
+      LJCNetString.ThrowArgError(mErrors);
       InitializeControls();
       ClassGroupExit.Click += MenuExit_Click;
       MethodGroupExit.Click += MenuExit_Click;

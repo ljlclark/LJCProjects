@@ -214,8 +214,8 @@ namespace LJCGenDocEdit
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ExportFiles");
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ExportFiles");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\GenDocList.xml";
 
       // Splitter is not in the first TabPage.
@@ -275,7 +275,7 @@ namespace LJCGenDocEdit
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -357,7 +357,7 @@ namespace LJCGenDocEdit
       controlValues.Add("ViewMethod", left: viewInfo.DataID);
       // *** End   *** Add - Data Views
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 

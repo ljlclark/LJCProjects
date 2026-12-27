@@ -31,7 +31,7 @@ namespace LJCDataDetail
     private void SelectList_Load(object sender, EventArgs e)
     {
       string errorText = MissingValues();
-      if (NetString.HasValue(errorText))
+      if (LJC.HasText(errorText))
       {
         throw new MissingMemberException(errorText);
       }
@@ -73,7 +73,7 @@ namespace LJCDataDetail
         foreach (DbRow dbRow in dbResult.Rows)
         {
           var ljcGridRow = DataGrid.LJCRowAdd();
-          ljcGridRow.LJCSetValues(DataGrid, dbRow.Values);
+          ljcGridRow.LJCSetValues(dbRow.Values);
         }
       }
 
@@ -153,7 +153,7 @@ namespace LJCDataDetail
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = $"ControlValues\\{LJCTableName}.xml";
     }
 
@@ -164,7 +164,7 @@ namespace LJCDataDetail
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -193,7 +193,7 @@ namespace LJCDataDetail
       // Save Window values.
       controlValues.Add(Name, Left, Top, Width, Height);
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 
@@ -209,7 +209,7 @@ namespace LJCDataDetail
     {
       string retValue = null;
 
-      if (!NetString.HasValue(LJCDataConfigName))
+      if (!LJC.HasText(LJCDataConfigName))
       {
         retValue += "Missing the DataConfigName value.\r\n";
       }
@@ -219,12 +219,12 @@ namespace LJCDataDetail
         retValue += "Missing the DbServiceRef value.\r\n";
       }
 
-      if (!NetString.HasValue(LJCPrimaryKeyName))
+      if (!LJC.HasText(LJCPrimaryKeyName))
       {
         retValue += "Missing the PrimaryKeyName value.\r\n";
       }
 
-      if (!NetString.HasValue(LJCTableName))
+      if (!LJC.HasText(LJCTableName))
       {
         retValue += "Missing the TableName value.\r\n";
       }

@@ -37,7 +37,7 @@ namespace LJCGenTextEdit
       string prevTargetPath = Path.GetDirectoryName(targetFileSpec);
 
       string sourceFolder = Environment.CurrentDirectory;
-      if (NetString.HasValue(targetFileSpec))
+      if (LJC.HasText(targetFileSpec))
       {
         if (targetFileSpec.StartsWith(".."))
         {
@@ -63,7 +63,7 @@ namespace LJCGenTextEdit
         mTemplateRtControl.LJCLoadFromFile(targetFileSpec);
 
         string fromPath = Environment.CurrentDirectory;
-        targetFileSpec = NetFile.GetRelativePath(fromPath, targetFileSpec);
+        targetFileSpec = LJCNetFile.GetRelativePath(fromPath, targetFileSpec);
 
         // Target Path changed.
         string targetPath = Path.GetDirectoryName(targetFileSpec);
@@ -131,7 +131,7 @@ namespace LJCGenTextEdit
         if (targetFileSpec != null)
         {
           string fromPath = Directory.GetCurrentDirectory();
-          targetFileSpec = NetFile.GetRelativePath(fromPath, targetFileSpec);
+          targetFileSpec = LJCNetFile.GetRelativePath(fromPath, targetFileSpec);
         }
       }
 
@@ -149,7 +149,7 @@ namespace LJCGenTextEdit
           {
             count++;
             if (count >= mTemplateRtControl.Lines.Length
-              && !NetString.HasValue(line))
+              && !LJC.HasText(line))
             {
               break;
             }
@@ -182,7 +182,7 @@ namespace LJCGenTextEdit
       string[] lines = mTemplateRtControl.Lines;
       Sections sections = genText.CreateSections(lines);
 
-      NetFile.CreateFolder("DataXML");
+      LJCNetFile.CreateFolder("DataXML");
       string fileSpec = @"DataXML\GenSections.xml";
       sections.LJCSerialize(fileSpec);
 
@@ -190,7 +190,7 @@ namespace LJCGenTextEdit
       GenDataManager manager = EditList.GenDataManager;
       string fromPath = Environment.CurrentDirectory;
       string fullSpec = Path.GetFullPath(fileSpec);
-      filePaths.DataXMLPath = NetFile.GetRelativePath(fromPath, fullSpec);
+      filePaths.DataXMLPath = LJCNetFile.GetRelativePath(fromPath, fullSpec);
       EditList.DataXMLTextbox.Text = manager.FileName;
       EditList.mSectionGridCode.DataRetrieve();
     }
@@ -218,7 +218,7 @@ namespace LJCGenTextEdit
       {
         int lineIndex = rtControl.LJCGetCurrentLineIndex();
         string lineText = rtControl.LJCGetCurrentLine();
-        if (NetString.HasValue(lineText))
+        if (LJC.HasText(lineText))
         {
           // Reset the line to Black.
           rtControl.LJCSetTextColor(lineIndex, 0, lineText.Length, Color.Black);

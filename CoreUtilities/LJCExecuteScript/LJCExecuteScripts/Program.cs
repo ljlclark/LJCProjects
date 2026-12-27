@@ -27,7 +27,7 @@ namespace LJCExecuteScripts
       else
       {
         connectionString = dataConfig.SQLIntegratedConnectionString();
-        NetCommon.ConsoleConfig(dataConfigName);
+        LJC.ConsoleConfig(dataConfigName);
       }
 
       if (!errors)

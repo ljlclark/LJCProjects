@@ -82,17 +82,6 @@
       </p>
     </remarks>
   </BeginStatement>
-  <CodeParams>
-    <summary>
-      Sets the default find values.
-    </summary>
-    <param name="fileSpec">The lookup parameters file.</param>
-    <syntax>
-      public static LJCParams CodeParams(string fileSpec = "_CodeParams5.txt")
-    </syntax>
-    <returns>The LJCParams object.</returns>
-    <parentGroup>static</parentGroup>
-  </CodeParams>
   <IsDeclaration>
     <summary>
       Checks if a Class, Property, Field or Method declaration.
@@ -109,7 +98,7 @@
       Gets the param objects.
     </summary>
     <param name="methodSyntax">The method syntax.</param>
-    <param name="codeParams">The lookup param items.</param>
+    <param name="lookupParams">The lookup param items.</param>
     <syntax>
       public static LJCParams Params(string? methodSyntax
         , LJCParams? codeParams = null)

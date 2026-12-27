@@ -10,7 +10,6 @@ using System;
 using System.IO;
 using System.Windows.Forms;
 using static LJCGenTextEdit.EditList;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -108,7 +107,7 @@ namespace LJCGenTextEdit
 
       string dataXMLPath = filePaths.DataXMLPath;
       string initialFolder = Directory.GetCurrentDirectory();
-      if (NetString.HasValue(dataXMLPath))
+      if (LJC.HasText(dataXMLPath))
       {
         if (dataXMLPath.StartsWith(".."))
         {
@@ -131,7 +130,7 @@ namespace LJCGenTextEdit
         if (manager != null)
         {
           string fromPath = Directory.GetCurrentDirectory();
-          EditList.mFilePaths.DataXMLPath = NetFile.GetRelativePath(fromPath
+          EditList.mFilePaths.DataXMLPath = LJCNetFile.GetRelativePath(fromPath
             , manager.FileSpec);
           EditList.DataXMLTextbox.Text = manager.FileName;
         }
@@ -229,7 +228,7 @@ namespace LJCGenTextEdit
       DataRetrieve();
 
       // Select the original row.
-      if (NetString.HasValue(name))
+      if (LJC.HasText(name))
       {
         var record = new Section()
         {
@@ -275,7 +274,7 @@ namespace LJCGenTextEdit
         XMLData xmlData = new XMLData();
         string data = xmlData.Create(tableName, dbColumns);
 
-        NetFile.CreateFolder("DataXML");
+        LJCNetFile.CreateFolder("DataXML");
         string fileSpec = @"DataXML\GenData.xml";
         File.WriteAllText(fileSpec, data);
 
@@ -285,7 +284,7 @@ namespace LJCGenTextEdit
         {
           string fromPath = Environment.CurrentDirectory;
           string fullSpec = Path.GetFullPath(fileSpec);
-          EditList.mFilePaths.DataXMLPath = NetFile.GetRelativePath(fromPath
+          EditList.mFilePaths.DataXMLPath = LJCNetFile.GetRelativePath(fromPath
             , fullSpec);
           EditList.DataXMLTextbox.Text = manager.FileName;
         }
@@ -319,7 +318,7 @@ namespace LJCGenTextEdit
           if (targetFileSpec != null)
           {
             string fromPath = Directory.GetCurrentDirectory();
-            targetFileSpec = NetFile.GetRelativePath(fromPath, targetFileSpec);
+            targetFileSpec = LJCNetFile.GetRelativePath(fromPath, targetFileSpec);
           }
         }
 

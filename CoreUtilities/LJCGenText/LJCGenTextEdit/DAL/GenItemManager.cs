@@ -4,7 +4,6 @@
 using LJCGenTextLib;
 using LJCNetCommon;
 using System;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -17,9 +16,9 @@ namespace LJCGenTextEdit
     ///  path='items/AddRepeatItem/*'/>
     public void AddRepeatItem(string sectionName, RepeatItem repeatItem)
     {
-      if (NetString.HasValue(sectionName)
+      if (LJC.HasText(sectionName)
         && repeatItem != null
-        && NetString.HasValue(repeatItem.Name))
+        && LJC.HasText(repeatItem.Name))
       {
         Section searchSection = GetSection(sectionName);
         if (searchSection != null)
@@ -46,8 +45,8 @@ namespace LJCGenTextEdit
     {
       RepeatItem retValue = null;
 
-      if (NetString.HasValue(sectionName)
-        && NetString.HasValue(repeatItemName))
+      if (LJC.HasText(sectionName)
+        && LJC.HasText(repeatItemName))
       {
         Section section = GetSection(sectionName);
         if (section != null)
@@ -65,7 +64,7 @@ namespace LJCGenTextEdit
     {
       RepeatItems retValue = null;
 
-      if (NetString.HasValue(sectionName))
+      if (LJC.HasText(sectionName))
       {
         Section section = GetSection(sectionName);
         if (section != null)

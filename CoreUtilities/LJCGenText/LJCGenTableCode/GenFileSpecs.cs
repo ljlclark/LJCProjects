@@ -21,13 +21,13 @@ namespace LJCGenTableCode
     {
       GenFileSpecs retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
       if (File.Exists(LJCDefaultFileName))
       {
-        retValue = NetCommon.XmlDeserialize(typeof(GenFileSpecs), fileSpec)
+        retValue = LJC.XmlDeserialize(typeof(GenFileSpecs), fileSpec)
           as GenFileSpecs;
       }
       else
@@ -49,7 +49,7 @@ namespace LJCGenTableCode
           { "List", "Templates\\ListTemplate.cs", "FormFiles\\*.cs"
             , "XMLFiles\\{0}List.xml" }
         };
-        NetCommon.XmlSerialize(typeof(GenFileSpecs), retValue, null, fileSpec);
+        LJC.XmlSerialize(typeof(GenFileSpecs), retValue, null, fileSpec);
       }
       return retValue;
     }
@@ -61,7 +61,7 @@ namespace LJCGenTableCode
     /// <include path='items/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public GenFileSpecs()
     {
-      ArgError = new ArgError("LJCGenTableCode.GenFileSpecs");
+      ArgError = new LJCArgError("LJCGenTableCode.GenFileSpecs");
     }
     #endregion
 
@@ -80,7 +80,7 @@ namespace LJCGenTableCode
       ArgError.Add(templateFileSpec, "templateFileSpec");
       ArgError.Add(outputFileSpec, "outputFileSpec");
       ArgError.Add(xmlFormat, "xmlFormat");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       retValue = new GenFileSpec
       {
@@ -111,11 +111,11 @@ namespace LJCGenTableCode
     /// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -131,7 +131,7 @@ namespace LJCGenTableCode
     }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
   }
 }

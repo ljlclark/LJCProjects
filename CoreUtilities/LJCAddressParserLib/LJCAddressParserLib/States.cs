@@ -24,7 +24,7 @@ namespace LJCAddressParserLib
 			States retValue;
 
 			errorText = null;
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
@@ -34,7 +34,7 @@ namespace LJCAddressParserLib
 			}
 			else
 			{
-				retValue = NetCommon.XmlDeserialize(typeof(States)
+				retValue = LJC.XmlDeserialize(typeof(States)
 					, fileSpec) as States;
 			}
 			return retValue;
@@ -134,9 +134,9 @@ namespace LJCAddressParserLib
 		{
 			State retValue = null;
 
-			if (NetString.HasValue(countryCode)
-				&& NetString.HasValue(code)
-				&& NetString.HasValue(name))
+			if (LJC.HasText(countryCode)
+				&& LJC.HasText(code)
+				&& LJC.HasText(name))
 			{
 				retValue = LJCSearchCode(countryCode, code);
 				if (null == retValue)
@@ -182,11 +182,11 @@ namespace LJCAddressParserLib
 		/// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+			LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 
 		// Updates the Lookups object.

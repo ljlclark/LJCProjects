@@ -19,7 +19,7 @@ namespace LJCGenDocEdit
     internal MethodGridCode(MethodSelect parentList)
     {
       MethodSelect = parentList;
-      ArgError = new ArgError("LJCGenDocEdit.MethodGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.MethodGridCode");
       MethodGrid = MethodSelect.MethodGrid;
       Managers = MethodSelect.Managers;
     }
@@ -82,7 +82,7 @@ namespace LJCGenDocEdit
         mDataMethods = dataType.DataMethods;
         foreach (var dataMethod in mDataMethods)
         {
-          if (NetString.HasValue(dataMethod.Summary))
+          if (LJC.HasText(dataMethod.Summary))
           {
             dataMethod.Summary = dataMethod.Summary.Trim();
           }
@@ -99,7 +99,7 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowSelect(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       MethodSelect.Cursor = Cursors.WaitCursor;
       foreach (LJCGridRow row in MethodGrid.Rows)
@@ -134,7 +134,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = MethodGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -147,7 +147,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "SetStoredValues(row, dataRecod)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       row.LJCSetString("Name", dataRecord.Name);
       row.LJCSetString("OverloadName", dataRecord.OverloadName);
@@ -310,7 +310,7 @@ namespace LJCGenDocEdit
     internal LJCDataColumns GridColumns { get; set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // The Managers object.
     private ManagersGenDoc Managers { get; set; }

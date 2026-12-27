@@ -29,7 +29,7 @@ namespace LJCGenDocEdit
     internal MethodGroupGridCode(LJCGenDocList parentList)
     {
       DocList = parentList;
-      ArgError = new ArgError("LJCGenDocEdit.MethodGroupGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.MethodGroupGridCode");
       ClassGrid = DocList.ClassItemGrid;
       Managers = DocList.Managers;
       // *** Begin *** Add - Data Views
@@ -85,7 +85,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = MethodGroupGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -100,10 +100,10 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowAddValues(dataRecord)";
       ArgError.Add(dbValues, "dbValues");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var columnName = DocMethodGroup.ColumnID;
-      var id = dbValues.LJCGetInt32(columnName);
+      var id = dbValues.LJCInt32(columnName);
       retValue.LJCSetInt32(columnName, id);
 
       retValue.LJCSetValues(dbValues);
@@ -481,7 +481,7 @@ namespace LJCGenDocEdit
     #region Properties
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // Gets or sets the Class Grid reference.
     private LJCDataGrid ClassGrid { get; set; }

@@ -222,22 +222,22 @@ namespace LJCGenDocEdit
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
       }
-      if (!NetString.HasValue(DescriptionText.Text))
+      if (!LJC.HasText(DescriptionText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {DescriptionLabel.Text}");
       }
-      if (!NetString.HasValue(FileText.Text))
+      if (!LJC.HasText(FileText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {FileLabel.Text}");
       }
-      if (!NetString.HasValue(SequenceText.Text))
+      if (!LJC.HasText(SequenceText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {SequenceLabel.Text}");
@@ -457,7 +457,7 @@ namespace LJCGenDocEdit
         // ToDo: Fix relative path.
         var fromPath = initialDirectory;
         var toPath = Path.GetDirectoryName(fileSpec);
-        var filePath = NetFile.GetRelativePath(fromPath, toPath);
+        var filePath = LJCNetFile.GetRelativePath(fromPath, toPath);
         var fileName = Path.GetFileName(fileSpec);
         FileText.Text = Path.Combine(filePath, fileName);
       }
@@ -476,7 +476,7 @@ namespace LJCGenDocEdit
         // ToDo: Fix relative path.
         var fromPath = initialDirectory;
         var toPath = Path.GetPathRoot(fileSpec);
-        var filePath = NetFile.GetRelativePath(fromPath, toPath);
+        var filePath = LJCNetFile.GetRelativePath(fromPath, toPath);
         var fileName = Path.GetFileName(fileSpec);
         ImageText.Text = Path.Combine(filePath, fileName);
       }

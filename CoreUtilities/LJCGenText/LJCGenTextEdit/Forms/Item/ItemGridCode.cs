@@ -7,7 +7,6 @@ using LJCWinFormCommon;
 using LJCWinFormControls;
 using System;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -197,7 +196,7 @@ namespace LJCGenTextEdit
       DataRetrieve();
 
       // Select the original row.
-      if (NetString.HasValue(name))
+      if (LJC.HasText(name))
       {
         var dataRecord = new RepeatItem()
         {

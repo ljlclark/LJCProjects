@@ -6,8 +6,6 @@ using LJCTextDataReader5;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System;
-using System.Reflection.Metadata;
 
 namespace LJCCSParser5
 {
@@ -50,25 +48,6 @@ namespace LJCCSParser5
       return retStatement;
     }
 
-    // Sets the default find values.
-    /// <include file='Doc/LJCCSParser5.xml'
-    ///  path='members/CodeParams/*'/>
-    public static LJCParams CodeParams(string fileSpec = "_CodeParams5.txt")
-    {
-      LJCParams retParams = [];
-      var dataReader = new LJCTextDataReader();
-      dataReader.LJCSetFile(fileSpec);
-      while (dataReader.Read())
-      {
-        var name = dataReader.GetString("Name");
-        var typeName = dataReader.GetString("TypeName");
-        var text = dataReader.GetString("Text");
-        retParams.Add(name, typeName, text);
-      }
-      retParams.Sort();
-      return retParams;
-    }
-
     // Checks if Class, Method or Property declaration.
     /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/IsDeclare/*'/>
@@ -109,11 +88,11 @@ namespace LJCCSParser5
       return retValue;
     }
 
-    // Gets the param names.
+    // Gets the param names from the method syntax string.
     /// <include file='Doc/LJCCSParser5.xml'
     ///  path='members/Params/*'/>
     public static LJCParams Params(string? methodSyntax
-      , LJCParams? codeParams = null)
+      , LJCParams? lookupParams = null)
     {
       var retParams = new LJCParams();
 
@@ -153,9 +132,9 @@ namespace LJCCSParser5
           paramName = paramName.Replace(",", "");
           retParam.Name = paramName;
 
-          if (LJC.HasListItems(codeParams))
+          if (LJC.HasListItems(lookupParams))
           {
-            var foundParam = codeParams.GetUnique(paramName, typeName);
+            var foundParam = lookupParams.GetUnique(paramName, typeName);
             if (foundParam != null)
             {
               retParam.Text = foundParam.Text;

@@ -12,7 +12,6 @@ using System;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCViewEditor
 {
@@ -109,7 +108,7 @@ namespace LJCViewEditor
         // In control order.
         ParentTextbox.Text = LJCParentName;
 
-        if (NetString.HasValue(dataRecord.JoinTableName))
+        if (LJC.HasText(dataRecord.JoinTableName))
         {
           foreach (LJCItem item in JoinTableCombo.Items)
           {
@@ -226,12 +225,12 @@ namespace LJCViewEditor
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(JoinTableCombo.Text))
+      if (!LJC.HasText(JoinTableCombo.Text))
       {
         retVal = false;
         builder.AppendLine($"  {JoinTableLabel.Text}");
       }
-      if (!NetString.HasValue(JoinTypeTextbox.Text))
+      if (!LJC.HasText(JoinTypeTextbox.Text))
       {
         retVal = false;
         builder.AppendLine($"  {JoinTypeLabel.Text}");
@@ -388,7 +387,7 @@ namespace LJCViewEditor
     internal string LJCHelpFileName
     {
       get { return mHelpFileName; }
-      set { mHelpFileName = NetString.InitString(value); }
+      set { mHelpFileName = LJCNetString.InitString(value); }
     }
     private string mHelpFileName;
 
@@ -396,7 +395,7 @@ namespace LJCViewEditor
     internal string LJCHelpPageName
     {
       get { return mHelpPageName; }
-      set { mHelpPageName = NetString.InitString(value); }
+      set { mHelpPageName = LJCNetString.InitString(value); }
     }
     private string mHelpPageName;
 
@@ -416,7 +415,7 @@ namespace LJCViewEditor
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

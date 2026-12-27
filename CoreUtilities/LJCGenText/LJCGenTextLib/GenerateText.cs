@@ -27,7 +27,7 @@ namespace LJCGenTextLib
         CommentChars = "//";
       }
 
-      DefaultValues defaultValues = NetCommon.XmlDeserialize(typeof(DefaultValues)
+      DefaultValues defaultValues = LJC.XmlDeserialize(typeof(DefaultValues)
         , "DefaultValues.xml") as DefaultValues;
       LJCReflect reflect = new LJCReflect(defaultValues);
 
@@ -115,7 +115,7 @@ namespace LJCGenTextLib
       string errorText = null;
       Sections retValue;
 
-      if (!NetString.HasValue(dataFileSpec))
+      if (!LJC.HasText(dataFileSpec))
       {
         errorText += "Missing Data file specification.\r\n";
         throw new ArgumentException(errorText);
@@ -129,7 +129,7 @@ namespace LJCGenTextLib
         }
         else
         {
-          retValue = NetCommon.XmlDeserialize(typeof(Sections)
+          retValue = LJC.XmlDeserialize(typeof(Sections)
             , dataFileSpec) as Sections;
           if (null == retValue || 0 == retValue.Count)
           {
@@ -148,7 +148,7 @@ namespace LJCGenTextLib
     {
       string retValue = null;
 
-      if (NetString.HasValue(outputFileSpec))
+      if (LJC.HasText(outputFileSpec))
       {
         outputFileSpec = outputFileSpec.Trim();
         if (outputFileSpec.Contains("*."))

@@ -86,7 +86,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mTableName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mTableName = ChangedNames.Add(ColumnTableName, mTableName, value);
 			}
 		}
@@ -100,7 +100,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -114,7 +114,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mPluralName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPluralName = ChangedNames.Add(ColumnPluralName, mPluralName, value);
 			}
 		}
@@ -128,7 +128,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mCaption;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
 			}
 		}
@@ -141,7 +141,7 @@ namespace LJCSQLUtilLibDAL
 			get { return mDescription;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

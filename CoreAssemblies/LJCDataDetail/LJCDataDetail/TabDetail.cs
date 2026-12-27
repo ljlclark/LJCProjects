@@ -199,17 +199,17 @@ namespace LJCDataDetail
       builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(TabIndexText.Text))
+      if (!LJC.HasText(TabIndexText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {TabIndexLabel.Text}");
       }
-      if (!NetString.HasValue(TabTextText.Text))
+      if (!LJC.HasText(TabTextText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {TabTextLabel.Text}");
       }
-      if (!NetString.HasValue(DescriptionText.Text))
+      if (!LJC.HasText(DescriptionText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {DescriptionLabel.Text}");
@@ -385,7 +385,7 @@ namespace LJCDataDetail
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

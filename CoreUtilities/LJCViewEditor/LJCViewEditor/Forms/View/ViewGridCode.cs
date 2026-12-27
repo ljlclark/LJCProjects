@@ -95,11 +95,11 @@ namespace LJCViewEditor
       var retValue = ljcGrid.LJCRowAdd();
 
       var columnName = ViewData.ColumnID;
-      var id = dbValues.LJCGetInt32(columnName);
+      var id = dbValues.LJCInt32(columnName);
       retValue.LJCSetInt32(columnName, id);
 
       columnName = ViewData.ColumnName;
-      var name = dbValues.LJCGetString(columnName);
+      var name = dbValues.LJCString(columnName);
       retValue.LJCSetString(columnName, name);
 
       retValue.LJCSetValues(dbValues);
@@ -154,7 +154,7 @@ namespace LJCViewEditor
     /// <include path='items/DoNew/*' file='../../LJCGenDoc/Common/List.xml'/>
     internal void DoNew()
     {
-      if (NetString.HasValue(ViewEditorList.TableCombo.Text))
+      if (LJC.HasText(ViewEditorList.TableCombo.Text))
       {
         // Data from list items.
         string tableName = ViewEditorList.TableCombo.Text;

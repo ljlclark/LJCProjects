@@ -5,7 +5,6 @@ using LJCGenTextLib;
 using LJCNetCommon;
 using System;
 using System.IO;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -42,7 +41,7 @@ namespace LJCGenTextEdit
     public void AddSection(Section section)
     {
       if (section != null
-        && NetString.HasValue(section.Name))
+        && LJC.HasText(section.Name))
       {
         Section searchSection = RetrieveSection(section.Name);
         if (searchSection != null)
@@ -64,7 +63,7 @@ namespace LJCGenTextEdit
     {
       Section retValue = null;
 
-      if (NetString.HasValue(sectionName))
+      if (LJC.HasText(sectionName))
       {
         retValue = Sections.Retrieve(sectionName);
       }
@@ -135,7 +134,7 @@ namespace LJCGenTextEdit
       }
       else
       {
-        if (!NetString.HasValue(FileSpec))
+        if (!LJC.HasText(FileSpec))
         {
           errorText = "Missing FileSpec property value.";
           throw new MissingMemberException(errorText);
@@ -159,7 +158,7 @@ namespace LJCGenTextEdit
       get { return mFileSpec; }
       set
       {
-        mFileSpec = NetString.InitString(value);
+        mFileSpec = LJCNetString.InitString(value);
         FileName = Path.GetFileName(mFileSpec);
       }
     }
@@ -171,7 +170,7 @@ namespace LJCGenTextEdit
     public string FileName
     {
       get { return mFileName; }
-      private set { mFileName = NetString.InitString(value); }
+      private set { mFileName = LJCNetString.InitString(value); }
     }
     private string mFileName;
 

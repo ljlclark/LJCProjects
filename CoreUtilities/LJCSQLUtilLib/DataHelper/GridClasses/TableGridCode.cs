@@ -10,7 +10,6 @@ using LJCWinFormCommon;
 using LJCWinFormControls;
 using System;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace DataHelper
 {
@@ -122,7 +121,7 @@ namespace DataHelper
 			{
 				//LJCConfigRows = mConfigRows,
 				LJCDataColumns = dataColumns,
-				LJCKeyItems = new KeyItems(),  // 7/23
+				LJCKeyItems = new LJCKeyItems(),  // 7/23
 				LJCIsUpdate = false
 			};
 			detail.LJCChange += TableDetail_Change;

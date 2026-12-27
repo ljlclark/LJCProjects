@@ -78,7 +78,7 @@ namespace LJCViewEditorDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -92,7 +92,7 @@ namespace LJCViewEditorDAL
 			get { return mSQLName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mSQLName = ChangedNames.Add(ColumnSQLName, mSQLName, value);
 			}
 		}
@@ -105,7 +105,7 @@ namespace LJCViewEditorDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

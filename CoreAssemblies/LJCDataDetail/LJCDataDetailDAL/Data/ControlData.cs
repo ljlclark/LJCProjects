@@ -148,7 +148,7 @@ namespace LJCDataDetailDAL
     public string Caption
     {
       get { return mCaption; }
-      set { mCaption = NetString.InitString(value); }
+      set { mCaption = LJCNetString.InitString(value); }
     }
     private string mCaption;
 
@@ -160,11 +160,11 @@ namespace LJCDataDetailDAL
       get { return mColumnName; }
       set
       {
-        mColumnName = NetString.InitString(value);
+        mColumnName = LJCNetString.InitString(value);
 
         // Set empty property name the same as the column name.
-        if (NetString.HasValue(mColumnName)
-          && !NetString.HasValue(mPropertyName))
+        if (LJC.HasText(mColumnName)
+          && !LJC.HasText(mPropertyName))
         {
           PropertyName = ColumnName;
         }
@@ -178,7 +178,7 @@ namespace LJCDataDetailDAL
     public string DataTypeName
     {
       get { return mDataTypeName; }
-      set { mDataTypeName = NetString.InitString(value); }
+      set { mDataTypeName = LJCNetString.InitString(value); }
     }
     private string mDataTypeName;
 
@@ -201,9 +201,9 @@ namespace LJCDataDetailDAL
       set
       {
         // Cannot change property name to null or white space.
-        if (NetString.HasValue(value))
+        if (LJC.HasText(value))
         {
-          mPropertyName = NetString.InitString(value);
+          mPropertyName = LJCNetString.InitString(value);
         }
       }
     }
@@ -214,7 +214,7 @@ namespace LJCDataDetailDAL
     public string RenameAs
     {
       get { return mRenameAs; }
-      set { mRenameAs = NetString.InitString(value); }
+      set { mRenameAs = LJCNetString.InitString(value); }
     }
     private string mRenameAs;
 
@@ -224,7 +224,7 @@ namespace LJCDataDetailDAL
     public string SQLTypeName
     {
       get { return mSQLTypeName; }
-      set { mSQLTypeName = NetString.InitString(value); }
+      set { mSQLTypeName = LJCNetString.InitString(value); }
     }
     private string mSQLTypeName;
 
@@ -236,7 +236,7 @@ namespace LJCDataDetailDAL
       set
       {
         // Update if value is changed.
-        if (!NetCommon.IsEqual(mValue, value))
+        if (!LJC.IsEqual(mValue, value))
         {
           mValue = value;
         }

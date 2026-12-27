@@ -349,13 +349,13 @@ namespace LJCGenTextEdit
     // <summary>XML Decodes the output text.</summary>
     private void XMLDecode_Click(object sender, EventArgs e)
     {
-      OutputRichText.Text = NetCommon.XmlDecode(OutputRichText.Text);
+      OutputRichText.Text = LJC.XmlDecode(OutputRichText.Text);
     }
 
     // <summary>XML Encodes the output text.</summary>
     private void XMLEncode_Click(object sender, EventArgs e)
     {
-      OutputRichText.Text = NetCommon.XmlEncode(OutputRichText.Text);
+      OutputRichText.Text = LJC.XmlEncode(OutputRichText.Text);
     }
 
     // <summary>HTML XML Decodes the output text.</summary>
@@ -363,7 +363,7 @@ namespace LJCGenTextEdit
     {
       var text = OutputRichText.Text;
 
-      if (NetString.HasValue(text))
+      if (LJC.HasText(text))
       {
         text = Decode(text);
         text = text.Replace("_ab_", "<span class=\"attrib\">");
@@ -379,7 +379,7 @@ namespace LJCGenTextEdit
     {
       var text = OutputRichText.Text;
 
-      if (NetString.HasValue(text))
+      if (LJC.HasText(text))
       {
         text = Encode(text);
         text = text.Replace("<span class=\"attrib\">", "_ab_");
@@ -818,7 +818,7 @@ namespace LJCGenTextEdit
     internal string LJCHelpFile
     {
       get { return mHelpFile; }
-      set { mHelpFile = NetString.InitString(value); }
+      set { mHelpFile = LJCNetString.InitString(value); }
     }
     private string mHelpFile;
     #endregion

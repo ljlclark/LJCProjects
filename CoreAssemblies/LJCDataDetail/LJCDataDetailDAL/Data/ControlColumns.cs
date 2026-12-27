@@ -4,7 +4,6 @@
 using LJCNetCommon;
 using System.Collections.Generic;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetailDAL
 {
@@ -23,11 +22,11 @@ namespace LJCDataDetailDAL
     {
       ControlColumns retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      retValue = NetCommon.XmlDeserialize(typeof(ControlColumns), fileSpec)
+      retValue = LJC.XmlDeserialize(typeof(ControlColumns), fileSpec)
         as ControlColumns;
       return retValue;
     }
@@ -40,9 +39,9 @@ namespace LJCDataDetailDAL
     public ControlColumns()
     {
       mPrevCount = -1;
-      mArgError = new ArgError("LJCDataDetail.ControlColumns");
+      mArgError = new LJCArgError("LJCDataDetail.ControlColumns");
     }
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
 
     // The Copy constructor.
     /// <include path='items/CopyConstructor/*' file='Doc/ControlColumns.xml'/>
@@ -78,7 +77,7 @@ namespace LJCDataDetailDAL
         message = "controlTabID must be greater than zero.\r\n";
         mArgError.Add(message);
       }
-      NetString.ThrowArgError(mArgError.ToString());
+      LJCNetString.ThrowArgError(mArgError.ToString());
 
       retValue = LJCSearchUnique(controlTabID, columnIndex);
       if (null == retValue)
@@ -140,11 +139,11 @@ namespace LJCDataDetailDAL
     /// <include path='items/LJCSerialize/*' file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 

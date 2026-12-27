@@ -5,7 +5,6 @@ using LJCGenDocDAL;
 using LJCNetCommon;
 using LJCWinFormControls;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenDocEdit
 {
@@ -18,7 +17,7 @@ namespace LJCGenDocEdit
     internal ClassItemComboCode(LJCGenDocList parent)
     {
       mDocList = parent;
-      ArgError = new ArgError("LJCGenDocEdit.ClassItemComboCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.ClassItemComboCode");
       mClassCombo = mDocList.ClassCombo;
       mClassGroupGrid = mDocList.ClassGroupGrid;
       mManagers = mDocList.Managers;
@@ -60,7 +59,7 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowSelect(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       mDocList.Cursor = Cursors.WaitCursor;
       for (int index = 0; index < mClassCombo.Items.Count; index++)
@@ -139,7 +138,7 @@ namespace LJCGenDocEdit
     #region Properties
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data

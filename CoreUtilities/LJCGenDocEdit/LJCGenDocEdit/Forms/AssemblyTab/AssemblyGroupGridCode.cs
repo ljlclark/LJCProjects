@@ -29,7 +29,7 @@ namespace LJCGenDocEdit
       // Initialize property values.
       DocList = parentList;
       DocList.Cursor = Cursors.WaitCursor;
-      ArgError = new ArgError("LJCGenDocEdit.AssemblyGroupGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.AssemblyGroupGridCode");
       AssemblyGroupGrid = DocList.AssemblyGroupGrid;
       Managers = DocList.Managers;
       // *** Begin *** Add - Data Views
@@ -77,7 +77,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = AssemblyGroupGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -90,12 +90,12 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAddValues(dataRecord)";
       ArgError.Add(dbValues, "dbValues");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = AssemblyGroupGrid.LJCRowAdd();
 
       var columnName = DocAssemblyGroup.ColumnID;
-      var id = dbValues.LJCGetInt16(columnName);
+      var id = dbValues.LJCInt16(columnName);
       retValue.LJCSetInt32(columnName, id);
       retValue.LJCSetValues(dbValues);
       return retValue;
@@ -108,7 +108,7 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowSelect(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       DocList.Cursor = Cursors.WaitCursor;
       foreach (LJCGridRow row in AssemblyGroupGrid.Rows)
@@ -140,7 +140,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "SetStoredValues(row, dataRecod)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       row.LJCSetInt32(DocAssemblyGroup.ColumnID, dataRecord.ID);
     }
@@ -446,7 +446,7 @@ namespace LJCGenDocEdit
     #region Properties
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // Gets or sets the AssemblyGroup Grid reference.
     private LJCDataGrid AssemblyGroupGrid { get; set; }

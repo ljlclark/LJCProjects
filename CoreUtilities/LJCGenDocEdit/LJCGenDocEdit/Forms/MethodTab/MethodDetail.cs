@@ -153,7 +153,7 @@ namespace LJCGenDocEdit
 
       var manager = LJCManagers.DocMethodManager;
       DocMethod lookupRecord;
-      if (NetString.HasValue(LJCRecord.OverloadName))
+      if (LJC.HasText(LJCRecord.OverloadName))
       {
         lookupRecord = manager.RetrieveWithOverload(LJCRecord.DocClassID
           , LJCRecord.OverloadName);
@@ -228,12 +228,12 @@ namespace LJCGenDocEdit
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
       }
-      if (!NetString.HasValue(SequenceText.Text))
+      if (!LJC.HasText(SequenceText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {SequenceLabel.Text}");
@@ -502,7 +502,7 @@ namespace LJCGenDocEdit
       {
         NameText.Text = dataMethod.Name;
         OverloadText.Text = dataMethod.OverloadName;
-        if (!NetString.HasValue(dataMethod.Summary))
+        if (!LJC.HasText(dataMethod.Summary))
         {
           dataMethod.Summary = "Missing Summary";
         }
@@ -511,7 +511,7 @@ namespace LJCGenDocEdit
         var textParser = new LJCParser();
         var description = textParser.RemoveTags(dataMethod.Summary);
 
-        DescriptionText.Text = NetString.Truncate(description
+        DescriptionText.Text = LJCNetString.Truncate(description
           , DocMethod.LengthDescription);
       }
     }

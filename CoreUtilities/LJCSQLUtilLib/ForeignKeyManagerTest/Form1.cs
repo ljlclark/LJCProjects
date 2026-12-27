@@ -62,7 +62,7 @@ namespace ForeignKeyManagerTest
 			columnActions.Add(columnAction);
 
 			string script = ModifyColumnScript("ViewColumn", columnActions);
-			if (NetString.HasValue(script))
+			if (LJC.HasText(script))
 			{
 				TextDisplay textDisplay = new TextDisplay();
 				LJCRtControl rtControl = textDisplay.LJCRichTextBox;

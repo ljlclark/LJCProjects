@@ -245,7 +245,7 @@ namespace TestLJCCSParser5
     #region Properties
 
     // Gets or sets the lookup params.
-    private LJCParams CodeParams { get; set; }
+    private LJCParams LookupParams { get; set; }
 
     // Gets or sets the TestCommon object.
     private LJCTestCommon TestCommon { get; set; } = null!;
@@ -257,7 +257,9 @@ namespace TestLJCCSParser5
     public TestCSParser()
     {
       TestCommon = new LJCTestCommon("LJCCSParser");
-      CodeParams = CSParser.CodeParams();
+      //LoopupParams = CSParser.LookupParams();
+      LookupParams = [];
+      LookupParams.LoadFile();
       Run();
     }
 
@@ -576,7 +578,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = CSParser.Params(syntax, CodeParams);
+          var parameters = CSParser.Params(syntax, LookupParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);
@@ -649,7 +651,7 @@ namespace TestLJCCSParser5
             continue;
           }
           var summary = CSParser.Summary(sourceLines, lineIndex);
-          var parameters = CSParser.Params(syntax, CodeParams);
+          var parameters = CSParser.Params(syntax, LookupParams);
 
           var sourceValue = new LJCSourceValue(name, summary, syntax
             , hasReturn, parameters);

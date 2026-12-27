@@ -3,6 +3,7 @@ using LJCNetCommon;
 using LJCDBClientLib;
 using System;
 using System.Collections.Generic;
+using LJCDBMessage;
 
 namespace LJCDataDetailDAL
 {
@@ -108,7 +109,7 @@ namespace LJCDataDetailDAL
       get { return mName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mName = ChangedNames.Add(ColumnName, mName, value);
       }
     }
@@ -122,7 +123,7 @@ namespace LJCDataDetailDAL
       get { return mDescription; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
       }
     }
@@ -136,7 +137,7 @@ namespace LJCDataDetailDAL
       get { return mDataConfigName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDataConfigName = ChangedNames.Add(ColumnDataConfigName, mDataConfigName, value);
       }
     }
@@ -150,7 +151,7 @@ namespace LJCDataDetailDAL
       get { return mTableName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mTableName = ChangedNames.Add(ColumnTableName, mTableName, value);
       }
     }
@@ -163,7 +164,7 @@ namespace LJCDataDetailDAL
       get { return mUserID; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mUserID = ChangedNames.Add(ColumnUserID, mUserID, value);
       }
     }
@@ -415,7 +416,7 @@ namespace LJCDataDetailDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
         // Not case sensitive.

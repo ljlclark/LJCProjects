@@ -4,7 +4,6 @@
 using LJCNetCommon;
 using System.Collections.Generic;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetailDAL
 {
@@ -23,11 +22,11 @@ namespace LJCDataDetailDAL
     {
       ControlRows retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      retValue = NetCommon.XmlDeserialize(typeof(ControlRows), fileSpec)
+      retValue = LJC.XmlDeserialize(typeof(ControlRows), fileSpec)
         as ControlRows;
       return retValue;
     }
@@ -40,9 +39,9 @@ namespace LJCDataDetailDAL
     public ControlRows()
     {
       mPrevCount = -1;
-      mArgError = new ArgError("LJCDataDetail.ControlRows");
+      mArgError = new LJCArgError("LJCDataDetail.ControlRows");
     }
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
 
     // The Copy constructor.
     /// <include path='items/CopyConstructor/*' file='Doc/ControlRows.xml'/>
@@ -78,8 +77,8 @@ namespace LJCDataDetailDAL
         message = "controlColumnID must be greater than zero.\r\n";
         mArgError.Add(message);
       }
-      NetString.AddObjectArgError(ref message, dataValueName, "dataValueName");
-      NetString.ThrowArgError(mArgError.ToString());
+      LJCNetString.AddObjectArgError(ref message, dataValueName, "dataValueName");
+      LJCNetString.ThrowArgError(mArgError.ToString());
 
       retValue = LJCSearchUnique(controlColumnID, dataValueName);
       if (null == retValue)
@@ -141,11 +140,11 @@ namespace LJCDataDetailDAL
     /// <include path='items/LJCSerialize/*' file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 

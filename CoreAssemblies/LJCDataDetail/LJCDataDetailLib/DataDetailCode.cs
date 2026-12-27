@@ -4,7 +4,6 @@
 using LJCDataDetailDAL;
 using LJCDBMessage;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetailLib
 {
@@ -125,22 +124,22 @@ namespace LJCDataDetailLib
 
     // Gets the ControlRow type name.
     /// <include path='items/ControlRowType/*' file='Doc/DataDetailCode.xml'/>
-    public string ControlRowType(LJCDataColumn dataColumn, KeyItems keyItems)
+    public string ControlRowType(LJCDataColumn dataColumn, LJCKeyItems keyItems)
     {
       string retValue = null;
 
       var isNext = true;
-      KeyItems items;
+      LJCKeyItems items;
       if (keyItems != null)
       {
         items = keyItems.SearchPropertyName(dataColumn.PropertyName);
-        if (KeyItems.HasItems(items))
+        if (LJCKeyItems.HasItems(items))
         {
           isNext = false;
           if (1 == items.Count)
           {
             retValue = "StaticKey";
-            if (NetString.HasValue(items[0].TableName))
+            if (LJC.HasText(items[0].TableName))
             {
               retValue = "SelectList";
             }
@@ -210,7 +209,7 @@ namespace LJCDataDetailLib
 
     // Configure the New controls.
     /// <include path='items/NewControlData/*' file='Doc/DataDetailCode.xml'/>
-    public void NewControlData(LJCDataColumns dataColumns, KeyItems keyItems)
+    public void NewControlData(LJCDataColumns dataColumns, LJCKeyItems keyItems)
     {
       if (LJC.HasListItems(dataColumns))
       {
@@ -425,7 +424,8 @@ namespace LJCDataDetailLib
     }
 
     // Creates the ControlRows DB and Collection data.
-    private void NewControlRows(LJCDataColumns dataColumns, KeyItems keyItems)
+    private void NewControlRows(LJCDataColumns dataColumns
+      , LJCKeyItems keyItems)
     {
       // Local references.
       var config = ControlDetail;

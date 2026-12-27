@@ -22,7 +22,7 @@ namespace LJCAddressParserLib
 		{
 			StateLookups retValue;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
@@ -32,7 +32,7 @@ namespace LJCAddressParserLib
 			}
 			else
 			{
-				retValue = NetCommon.XmlDeserialize(typeof(StateLookups)
+				retValue = LJC.XmlDeserialize(typeof(StateLookups)
 					, fileSpec) as StateLookups;
 			}
 			return retValue;
@@ -78,9 +78,9 @@ namespace LJCAddressParserLib
 		{
 			StateLookup retValue = null;
 
-			if (NetString.HasValue(countryCode)
-				&& NetString.HasValue(lookupName)
-				&& NetString.HasValue(code))
+			if (LJC.HasText(countryCode)
+				&& LJC.HasText(lookupName)
+				&& LJC.HasText(code))
 			{
 				retValue = LJCSearchLookupName(countryCode, lookupName);
 				if (null == retValue)
@@ -188,11 +188,11 @@ namespace LJCAddressParserLib
 		/// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+			LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 
 		// Generates the Soundex values.
@@ -201,8 +201,8 @@ namespace LJCAddressParserLib
 		{
 			foreach (StateLookup stateLookup in this)
 			{
-				stateLookup.LSoundex = NetString.CreateLSoundex(stateLookup.LookupName);
-				stateLookup.PSoundex = NetString.CreatePSoundex(stateLookup.LookupName);
+				stateLookup.LSoundex = LJCNetString.CreateLSoundex(stateLookup.LookupName);
+				stateLookup.PSoundex = LJCNetString.CreatePSoundex(stateLookup.LookupName);
 			}
 		}
 		#endregion

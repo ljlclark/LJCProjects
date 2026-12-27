@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -163,7 +162,7 @@ namespace LJCGenTextEdit
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\Section.xml";
       if (File.Exists(FilePaths.DefaultFileName))
       {
@@ -185,7 +184,7 @@ namespace LJCGenTextEdit
       {
         try
         {
-          ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+          ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
             , mControlValuesFileName) as ControlValues;
         }
         catch (Exception e)
@@ -193,7 +192,7 @@ namespace LJCGenTextEdit
           StringBuilder build = new StringBuilder(128);
           build.AppendLine("The Control Values could not be restored.");
           build.AppendLine("The program will continue.");
-          build.AppendLine(NetString.ExceptionString(e));
+          build.AppendLine(LJCNetString.ExceptionString(e));
           string message = build.ToString();
           MessageBox.Show(message, "Deserialize Notification", MessageBoxButtons.OK
             , MessageBoxIcon.Information);
@@ -237,7 +236,7 @@ namespace LJCGenTextEdit
       // Save Window values.
       controlValues.Add(Name, Left, Top, Width, Height);
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 

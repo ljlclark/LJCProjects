@@ -113,11 +113,11 @@ namespace LJCGenTextLib
     {
       DefaultValues retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = "DefaultValues.xml";
       }
-      retValue = NetCommon.XmlDeserialize(typeof(DefaultValues)
+      retValue = LJC.XmlDeserialize(typeof(DefaultValues)
         , fileSpec) as DefaultValues;
       if (retValue != null)
       {

@@ -8,7 +8,6 @@ using LJCWinFormCommon;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetail
 {
@@ -97,7 +96,7 @@ namespace LJCDataDetail
         bool isCombo = false;
 
         // If a KeyItem is found, get value from Static ComboBox.
-        KeyItems items = null;
+        LJCKeyItems items = null;
         if (LJCKeyItems != null)
         {
           items = LJCKeyItems.SearchPropertyName(dbColumn.PropertyName);
@@ -109,8 +108,8 @@ namespace LJCDataDetail
             control = GetControlWithName(controlName);
             if (control != null)
             {
-              KeyItem searchItem;
-              searchItem = ((ComboBox)control).SelectedItem as KeyItem;
+              LJCKeyItem searchItem;
+              searchItem = ((ComboBox)control).SelectedItem as LJCKeyItem;
               if (searchItem != null)
               {
                 dbColumn.Value = searchItem.ID;
@@ -513,7 +512,7 @@ namespace LJCDataDetail
       button = sender as Button;
       //success = CheckSelectListValues(LJCDbServiceRef, button.Name
       //	, out KeyItem keyItem);
-      success = CheckSelectListValues(button.Name, out KeyItem keyItem);
+      success = CheckSelectListValues(button.Name, out LJCKeyItem keyItem);
 
       if (success)
       {
@@ -579,7 +578,7 @@ namespace LJCDataDetail
 
     // Gets or sets the ControlItems collection.
     /// <include path='items/LJCKeyItems/*' file='Doc/DataDetailDialog.xml'/>
-    public KeyItems LJCKeyItems { get; set; }
+    public LJCKeyItems LJCKeyItems { get; set; }
     #endregion
 
     #region Private Properties

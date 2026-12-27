@@ -1349,7 +1349,7 @@ namespace LJCViewEditor
     internal string LJCHelpFile
     {
       get { return mHelpFile; }
-      set { mHelpFile = NetString.InitString(value); }
+      set { mHelpFile = LJCNetString.InitString(value); }
     }
     private string mHelpFile;
 

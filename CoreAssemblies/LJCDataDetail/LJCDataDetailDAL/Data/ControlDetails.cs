@@ -4,7 +4,6 @@
 using System.Collections.Generic;
 using System.Xml.Serialization;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetailDAL
 {
@@ -23,11 +22,11 @@ namespace LJCDataDetailDAL
     {
       ControlDetails retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      retValue = NetCommon.XmlDeserialize(typeof(ControlDetails), fileSpec)
+      retValue = LJC.XmlDeserialize(typeof(ControlDetails), fileSpec)
         as ControlDetails;
       return retValue;
     }
@@ -40,9 +39,9 @@ namespace LJCDataDetailDAL
     public ControlDetails()
     {
       mPrevCount = -1;
-      mArgError = new ArgError("LJCDataDetail.ControlColumns");
+      mArgError = new LJCArgError("LJCDataDetail.ControlColumns");
     }
-    private ArgError mArgError;
+    private LJCArgError mArgError;
 
     // The Copy constructor.
     /// <include path='items/CopyConstructor/*' file='Doc/DetailConfigs.xml'/>
@@ -74,11 +73,11 @@ namespace LJCDataDetailDAL
         message = "id must be greater than zero.\r\n";
         mArgError.Add(message);
       }
-      NetString.AddObjectArgError(ref message, dataConfigName
+      LJCNetString.AddObjectArgError(ref message, dataConfigName
         , "dataConfigName");
-      NetString.AddObjectArgError(ref message, dataConfigName
+      LJCNetString.AddObjectArgError(ref message, dataConfigName
         , "tableName");
-      NetString.ThrowArgError(mArgError.ToString());
+      LJCNetString.ThrowArgError(mArgError.ToString());
 
       retValue = LJCSearchUnique(userID, dataConfigName, tableName);
       if (null == retValue)
@@ -141,11 +140,11 @@ namespace LJCDataDetailDAL
     /// <include path='items/LJCSerialize/*' file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 

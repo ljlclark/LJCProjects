@@ -20,55 +20,55 @@ namespace LJCAddressParserLib
 			ErrorMessages = new ErrorMessages();
 
 			Directionals = Directionals.LJCDeserialize(out string errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("Directionals", errorText);
 			}
 
 			UnitLookups = UnitLookups.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("UnitLookups", errorText);
 			}
 
 			Units = Units.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("Units", errorText);
 			}
 
 			SuffixLookups = SuffixLookups.LJCDeserialize();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("SuffixLookups", errorText);
 			}
 
 			Suffixes = Suffixes.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("Suffixes", errorText);
 			}
 
 			StateLookups = StateLookups.LJCDeserialize();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("StateLookups", errorText);
 			}
 
 			States = States.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("States", errorText);
 			}
 
 			RoadLookups = RoadLookups.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("RoadLookups", errorText);
 			}
 
 			PrimaryRoads = PrimaryRoads.LJCDeserialize(out errorText);
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				AddMessage("PrimaryRoads", errorText);
 			}
@@ -423,7 +423,7 @@ namespace LJCAddressParserLib
 			string currentToken = DeliveryAddressToken(0);
 
 			AddressNumber = GetPOBox(currentToken, ref currentIndex);
-			if (NetString.HasValue(AddressNumber))
+			if (LJC.HasText(AddressNumber))
 			{
 				retValue = true;
 			}
@@ -486,7 +486,7 @@ namespace LJCAddressParserLib
 
 				// Get Road token.
 				string roadToken = GetRoadToken(index, currentToken);
-				if (NetString.HasValue(roadToken))
+				if (LJC.HasText(roadToken))
 				{
 					currentToken = roadToken;
 
@@ -564,11 +564,11 @@ namespace LJCAddressParserLib
 				unitLookup = UnitLookups.LJCSearchLookupName(lookupText);
 				if (null == unitLookup)
 				{
-					soundex = NetString.CreateLSoundex(lookupText);
+					soundex = LJCNetString.CreateLSoundex(lookupText);
 					unitLookup = UnitLookups.LJCSearchLSoundex(soundex);
 					if (null == unitLookup)
 					{
-						soundex = NetString.CreatePSoundex(lookupText);
+						soundex = LJCNetString.CreatePSoundex(lookupText);
 						unitLookup = UnitLookups.LJCSearchPSoundex(soundex);
 					}
 				}
@@ -594,11 +594,11 @@ namespace LJCAddressParserLib
 				suffixLookup = SuffixLookups.LJCSearchLookupName(lookupText);
 				if (null == suffixLookup)
 				{
-					soundex = NetString.CreateLSoundex(lookupText);
+					soundex = LJCNetString.CreateLSoundex(lookupText);
 					suffixLookup = SuffixLookups.LJCSearchLSoundex(soundex);
 					//if (null == suffixLookup)
 					//{
-					//	soundex = LJCNetString.CreatePSoundex(lookupText);
+					//	soundex = LJCLJCNetString.CreatePSoundex(lookupText);
 					//	suffixLookup = SuffixLookups.LJCSearchPSoundex(soundex);
 					//}
 				}
@@ -621,11 +621,11 @@ namespace LJCAddressParserLib
 			stateLookup = StateLookups.LJCSearchLookupName("USA", lookupText);
 			if (null == stateLookup)
 			{
-				soundex = NetString.CreateLSoundex(lookupText);
+				soundex = LJCNetString.CreateLSoundex(lookupText);
 				stateLookup = StateLookups.LJCSearchLSoundex("USA", soundex);
 				if (null == stateLookup)
 				{
-					soundex = NetString.CreatePSoundex(lookupText);
+					soundex = LJCNetString.CreatePSoundex(lookupText);
 					stateLookup = StateLookups.LJCSearchPSoundex("USA", soundex);
 				}
 			}
@@ -650,11 +650,11 @@ namespace LJCAddressParserLib
 				roadLookup = RoadLookups.LJCSearchLookupName("USA", lookupText);
 				if (null == roadLookup)
 				{
-					soundex = NetString.CreateLSoundex(lookupText);
+					soundex = LJCNetString.CreateLSoundex(lookupText);
 					roadLookup = RoadLookups.LJCSearchLSoundex("USA", soundex);
 					if (null == roadLookup)
 					{
-						soundex = NetString.CreatePSoundex(lookupText);
+						soundex = LJCNetString.CreatePSoundex(lookupText);
 						roadLookup = RoadLookups.LJCSearchPSoundex("USA", soundex);
 					}
 				}
@@ -799,11 +799,11 @@ namespace LJCAddressParserLib
 			StringBuilder builder = new StringBuilder(64);
 			builder.Append(GetSeparatedValue(ref valueStarted, City));
 			builder.Append(GetSeparatedValue(ref valueStarted, StateOrProvince));
-			if (NetString.HasValue(Zipcode))
+			if (LJC.HasText(Zipcode))
 			{
 				builder.Append("  ");
 				builder.Append(Zipcode);
-				if (NetString.HasValue(Zip4))
+				if (LJC.HasText(Zip4))
 				{
 					builder.Append("-");
 					builder.Append(Zip4);
@@ -818,7 +818,7 @@ namespace LJCAddressParserLib
 		{
 			string retValue = null;
 
-			if (NetString.HasValue(value))
+			if (LJC.HasText(value))
 			{
 				if (valueStarted)
 				{
@@ -1217,7 +1217,7 @@ namespace LJCAddressParserLib
 		public string AttentionLine
 		{
 			get { return mAttentionLine; }
-			set { mAttentionLine = NetString.InitString(value); }
+			set { mAttentionLine = LJCNetString.InitString(value); }
 		}
 		private string mAttentionLine;
 
@@ -1226,7 +1226,7 @@ namespace LJCAddressParserLib
 		public string RecipientLine
 		{
 			get { return mRecipientLine; }
-			set { mRecipientLine = NetString.InitString(value); }
+			set { mRecipientLine = LJCNetString.InitString(value); }
 		}
 		private string mRecipientLine;
 
@@ -1235,7 +1235,7 @@ namespace LJCAddressParserLib
 		public string PhysicalAddressLine
 		{
 			get { return mPhysicalAddressLine; }
-			set { mPhysicalAddressLine = NetString.InitString(value); }
+			set { mPhysicalAddressLine = LJCNetString.InitString(value); }
 		}
 		private string mPhysicalAddressLine;
 
@@ -1244,7 +1244,7 @@ namespace LJCAddressParserLib
 		public string SecondaryAddressLine
 		{
 			get { return mSecondaryAddressLine; }
-			set { mSecondaryAddressLine = NetString.InitString(value); }
+			set { mSecondaryAddressLine = LJCNetString.InitString(value); }
 		}
 		private string mSecondaryAddressLine;
 
@@ -1253,7 +1253,7 @@ namespace LJCAddressParserLib
 		public string DeliveryAddressLine
 		{
 			get { return mDeliveryAddressLine; }
-			private set { mDeliveryAddressLine = NetString.InitString(value); }
+			private set { mDeliveryAddressLine = LJCNetString.InitString(value); }
 		}
 		private string mDeliveryAddressLine;
 
@@ -1262,7 +1262,7 @@ namespace LJCAddressParserLib
 		public string LastLine
 		{
 			get { return mLastLine; }
-			set { mLastLine = NetString.InitString(value); }
+			set { mLastLine = LJCNetString.InitString(value); }
 		}
 		private string mLastLine;
 
@@ -1271,7 +1271,7 @@ namespace LJCAddressParserLib
 		public string CountryLine
 		{
 			get { return mCountryLine; }
-			set { mCountryLine = NetString.InitString(value); }
+			set { mCountryLine = LJCNetString.InitString(value); }
 		}
 		private string mCountryLine;
 		#endregion
@@ -1288,7 +1288,7 @@ namespace LJCAddressParserLib
 		public string AddressNumber
 		{
 			get { return mAddressNumber; }
-			set { mAddressNumber = NetString.InitString(value); }
+			set { mAddressNumber = LJCNetString.InitString(value); }
 		}
 		private string mAddressNumber;
 
@@ -1296,7 +1296,7 @@ namespace LJCAddressParserLib
 		public string PreDirectional
 		{
 			get { return mPreDirectional; }
-			set { mPreDirectional = NetString.InitString(value); }
+			set { mPreDirectional = LJCNetString.InitString(value); }
 		}
 		private string mPreDirectional;
 
@@ -1304,7 +1304,7 @@ namespace LJCAddressParserLib
 		public string StreetName
 		{
 			get { return mStreetName; }
-			set { mStreetName = NetString.InitString(value); }
+			set { mStreetName = LJCNetString.InitString(value); }
 		}
 		private string mStreetName;
 
@@ -1312,7 +1312,7 @@ namespace LJCAddressParserLib
 		public string Suffix
 		{
 			get { return mSuffix; }
-			set { mSuffix = NetString.InitString(value); }
+			set { mSuffix = LJCNetString.InitString(value); }
 		}
 		private string mSuffix;
 
@@ -1320,7 +1320,7 @@ namespace LJCAddressParserLib
 		public string PostDirectional
 		{
 			get { return mPostDirectional; }
-			set { mPostDirectional = NetString.InitString(value); }
+			set { mPostDirectional = LJCNetString.InitString(value); }
 		}
 		private string mPostDirectional;
 
@@ -1328,7 +1328,7 @@ namespace LJCAddressParserLib
 		public string UnitType
 		{
 			get { return mUnitType; }
-			set { mUnitType = NetString.InitString(value); }
+			set { mUnitType = LJCNetString.InitString(value); }
 		}
 		private string mUnitType;
 
@@ -1336,7 +1336,7 @@ namespace LJCAddressParserLib
 		public string UnitNumber
 		{
 			get { return mUnitNumber; }
-			set { mUnitNumber = NetString.InitString(value); }
+			set { mUnitNumber = LJCNetString.InitString(value); }
 		}
 		private string mUnitNumber;
 		#endregion
@@ -1353,7 +1353,7 @@ namespace LJCAddressParserLib
 		public string City
 		{
 			get { return mCity; }
-			set { mCity = NetString.InitString(value); }
+			set { mCity = LJCNetString.InitString(value); }
 		}
 		private string mCity;
 
@@ -1361,7 +1361,7 @@ namespace LJCAddressParserLib
 		public string StateOrProvince
 		{
 			get { return mStateOrProvince; }
-			set { mStateOrProvince = NetString.InitString(value); }
+			set { mStateOrProvince = LJCNetString.InitString(value); }
 		}
 		private string mStateOrProvince;
 
@@ -1369,7 +1369,7 @@ namespace LJCAddressParserLib
 		public string Zipcode
 		{
 			get { return mZipcode; }
-			set { mZipcode = NetString.InitString(value); }
+			set { mZipcode = LJCNetString.InitString(value); }
 		}
 		private string mZipcode;
 
@@ -1377,7 +1377,7 @@ namespace LJCAddressParserLib
 		public string Zip4
 		{
 			get { return mZip4; }
-			set { mZip4 = NetString.InitString(value); }
+			set { mZip4 = LJCNetString.InitString(value); }
 		}
 		private string mZip4;
 		#endregion

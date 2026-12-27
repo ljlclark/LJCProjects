@@ -4,7 +4,6 @@
 using LJCNetCommon;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextLib
 {
@@ -88,7 +87,7 @@ namespace LJCGenTextLib
       string retValue = line;
 
       var value = ActiveValue(replacementName);
-      if (NetString.HasValue(value))
+      if (LJC.HasText(value))
       {
         retValue = retValue.Replace(replacementName, value);
       }
@@ -121,7 +120,7 @@ namespace LJCGenTextLib
       var success = true;
       var isIf = false;
       var isMatch = false;
-      if (!NetString.HasValue(directive.Value))
+      if (!LJC.HasText(directive.Value))
       {
         success = false;
       }
@@ -142,7 +141,7 @@ namespace LJCGenTextLib
           value = ActiveValue(directive.Name);
         }
 
-        if (NetString.HasValue(value))
+        if (LJC.HasText(value))
         {
           if ("hasvalue" == directive.Value.ToLower()
             || value == directive.Value)
@@ -429,7 +428,7 @@ namespace LJCGenTextLib
       // Sets the configuration.
       if (line.ToLower().Contains("#commentchars"))
       {
-        string[] values = NetString.Split(line, " ");
+        string[] values = LJCNetString.Split(line, " ");
         if (values.Length >= 2)
         {
           CommentChars = values[2];

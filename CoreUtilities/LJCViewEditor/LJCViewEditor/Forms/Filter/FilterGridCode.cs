@@ -83,11 +83,11 @@ namespace LJCViewEditor
       var retValue = ljcGrid.LJCRowAdd();
 
       var columnName = ViewFilter.ColumnID;
-      var id = dbValues.LJCGetInt32(columnName);
+      var id = dbValues.LJCInt32(columnName);
       retValue.LJCSetInt32(columnName, id);
 
       columnName = ViewFilter.ColumnName;
-      var name = dbValues.LJCGetString(columnName);
+      var name = dbValues.LJCString(columnName);
       retValue.LJCSetString(columnName, name);
 
       retValue.LJCSetValues(dbValues);

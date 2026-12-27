@@ -22,7 +22,7 @@ namespace LJCAddressParserLib
 		{
 			SuffixLookups retValue;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
@@ -32,7 +32,7 @@ namespace LJCAddressParserLib
 			}
 			else
 			{
-				retValue = NetCommon.XmlDeserialize(typeof(SuffixLookups)
+				retValue = LJC.XmlDeserialize(typeof(SuffixLookups)
 					, fileSpec) as SuffixLookups;
 			}
 			return retValue;
@@ -288,8 +288,8 @@ namespace LJCAddressParserLib
 		{
 			SuffixLookup retValue = null;
 
-			if (NetString.HasValue(lookupName)
-				&& NetString.HasValue(code))
+			if (LJC.HasText(lookupName)
+				&& LJC.HasText(code))
 			{
 				retValue = LJCSearchLookupName(lookupName);
 				if (null == retValue)
@@ -393,11 +393,11 @@ namespace LJCAddressParserLib
 		/// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+			LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 
 		// Generates the Soundex values.
@@ -406,8 +406,8 @@ namespace LJCAddressParserLib
 		{
 			foreach (SuffixLookup suffixLookup in this)
 			{
-				suffixLookup.LSoundex = NetString.CreateLSoundex(suffixLookup.LookupName);
-				suffixLookup.PSoundex = NetString.CreatePSoundex(suffixLookup.LookupName);
+				suffixLookup.LSoundex = LJCNetString.CreateLSoundex(suffixLookup.LookupName);
+				suffixLookup.PSoundex = LJCNetString.CreatePSoundex(suffixLookup.LookupName);
 			}
 		}
 		#endregion

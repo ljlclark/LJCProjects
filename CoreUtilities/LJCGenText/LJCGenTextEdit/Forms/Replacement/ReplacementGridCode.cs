@@ -8,7 +8,6 @@ using LJCWinFormControls;
 using System;
 using System.Windows.Forms;
 using static LJCGenTextEdit.EditList;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCGenTextEdit
 {
@@ -210,7 +209,7 @@ namespace LJCGenTextEdit
       DataRetrieve();
 
       // Select the original row.
-      if (NetString.HasValue(name))
+      if (LJC.HasText(name))
       {
         var record = new Replacement()
         {

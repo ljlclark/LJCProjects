@@ -10,7 +10,6 @@ using LJCWinFormCommon;
 using LJCWinFormControls;
 using System;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace DataHelper
 {

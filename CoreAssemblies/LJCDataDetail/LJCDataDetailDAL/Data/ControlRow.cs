@@ -112,7 +112,7 @@ namespace LJCDataDetailDAL
       get { return mDataValueName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDataValueName = ChangedNames.Add(ColumnDataValueName, mDataValueName, value);
       }
     }
@@ -212,7 +212,7 @@ namespace LJCDataDetailDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
         // Case sensitive.

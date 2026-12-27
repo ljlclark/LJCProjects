@@ -23,7 +23,7 @@ namespace LJCGenTextLib
     {
       Sections retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -34,7 +34,7 @@ namespace LJCGenTextLib
       }
       else
       {
-        retValue = NetCommon.XmlDeserialize(typeof(Sections)
+        retValue = LJC.XmlDeserialize(typeof(Sections)
           , fileSpec) as Sections;
       }
       return retValue;
@@ -61,7 +61,7 @@ namespace LJCGenTextLib
     {
       Section retValue = null;
 
-      if (NetString.HasValue(name))
+      if (LJC.HasText(name))
       {
         retValue = Retrieve(name);
         if (null == retValue)
@@ -102,11 +102,11 @@ namespace LJCGenTextLib
     ///  path='items/LJCSerialize/*'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
 
     // Serializes the collection to a string.
@@ -116,7 +116,7 @@ namespace LJCGenTextLib
     {
       string retValue;
 
-      retValue = NetCommon.XmlSerializeToString(GetType(), this, null);
+      retValue = LJC.XmlSerializeToString(GetType(), this, null);
       return retValue;
     }
     #endregion

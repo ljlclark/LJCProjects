@@ -31,7 +31,7 @@ namespace LJCGenTextLib
     {
       Replacement retValue = null;
 
-      if (NetString.HasValue(name))
+      if (LJC.HasText(name))
       {
         //retValue = LJCSearchByName(name);
         //if (null == retValue)

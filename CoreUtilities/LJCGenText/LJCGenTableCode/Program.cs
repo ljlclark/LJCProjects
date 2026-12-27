@@ -25,7 +25,7 @@ namespace LJCGenTableCode
       else
       {
         string dataConfigName = args[0];
-        NetCommon.ConsoleConfig(dataConfigName);
+        LJC.ConsoleConfig(dataConfigName);
 
         DbServiceRef dbServiceRef = new DbServiceRef
         {
@@ -51,7 +51,7 @@ namespace LJCGenTableCode
           {
             foreach (DbRow dbRow in dbResult.Rows)
             {
-              string tableName = dbRow.Values.LJCGetString("TABLE_NAME");
+              string tableName = dbRow.Values.LJCString("TABLE_NAME");
               if (!tableName.StartsWith("sys"))
               {
                 WriteLine($"Generating Table: {tableName}");

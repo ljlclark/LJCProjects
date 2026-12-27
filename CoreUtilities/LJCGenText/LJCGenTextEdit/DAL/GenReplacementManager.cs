@@ -17,10 +17,10 @@ namespace LJCGenTextEdit
     public void AddReplacement(string sectionName, string repeatItemName
       , Replacement replacement)
     {
-      if (NetString.HasValue(sectionName)
-        && NetString.HasValue(repeatItemName)
+      if (LJC.HasText(sectionName)
+        && LJC.HasText(repeatItemName)
         && replacement != null
-        && NetString.HasValue(replacement.Name))
+        && LJC.HasText(replacement.Name))
       {
         Section searchSection = GetSection(sectionName);
         if (searchSection != null)
@@ -52,9 +52,9 @@ namespace LJCGenTextEdit
     {
       Replacement retValue = null;
 
-      if (NetString.HasValue(sectionName)
-        && NetString.HasValue(repeatItemName)
-        && NetString.HasValue(replacementName))
+      if (LJC.HasText(sectionName)
+        && LJC.HasText(repeatItemName)
+        && LJC.HasText(replacementName))
       {
         RepeatItem repeatItem = GetRepeatItem(sectionName, repeatItemName);
         if (repeatItem != null)
@@ -72,8 +72,8 @@ namespace LJCGenTextEdit
     {
       Replacements retValue = null;
 
-      if (NetString.HasValue(sectionName)
-        && NetString.HasValue(repeatItemName))
+      if (LJC.HasText(sectionName)
+        && LJC.HasText(repeatItemName))
       {
         RepeatItem repeatItem = GetRepeatItem(sectionName, repeatItemName);
         if (repeatItem != null)

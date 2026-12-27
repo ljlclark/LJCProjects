@@ -32,7 +32,7 @@ namespace LJCExecuteScript
 			else
 			{
 				connectionString = dataConfig.SQLIntegratedConnectionString();
-        NetCommon.ConsoleConfig(dataConfigName);
+        LJC.ConsoleConfig(dataConfigName);
       }
 
       // Execute commands.

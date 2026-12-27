@@ -61,9 +61,9 @@ namespace LJCGenTextEdit
     {
       Cursor = Cursors.WaitCursor;
       Text = "Replacement Detail";
-      if (NetString.HasValue(LJCSectionName)
-        && NetString.HasValue(LJCParentName)
-        && NetString.HasValue(LJCReplacementName))
+      if (LJC.HasText(LJCSectionName)
+        && LJC.HasText(LJCParentName)
+        && LJC.HasText(LJCReplacementName))
       {
         Text += " - Edit";
         LJCIsUpdate = true;
@@ -209,12 +209,12 @@ namespace LJCGenTextEdit
       builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
       }
-      if (!NetString.HasValue(ValueTextbox.Text))
+      if (!LJC.HasText(ValueTextbox.Text))
       {
         retValue = false;
         builder.AppendLine($"  {ValueLabel.Text}");
@@ -319,7 +319,7 @@ namespace LJCGenTextEdit
     internal string LJCHelpFile
     {
       get { return mHelpFile; }
-      set { mHelpFile = NetString.InitString(value); }
+      set { mHelpFile = LJCNetString.InitString(value); }
     }
     private string mHelpFile;
 
@@ -333,7 +333,7 @@ namespace LJCGenTextEdit
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 
@@ -344,7 +344,7 @@ namespace LJCGenTextEdit
     internal string LJCReplacementName
     {
       get { return mName; }
-      set { mName = NetString.InitString(value); }
+      set { mName = LJCNetString.InitString(value); }
     }
     private string mName;
 
@@ -352,7 +352,7 @@ namespace LJCGenTextEdit
     internal string LJCSectionName
     {
       get { return mSectionName; }
-      set { mSectionName = NetString.InitString(value); }
+      set { mSectionName = LJCNetString.InitString(value); }
     }
     private string mSectionName;
 

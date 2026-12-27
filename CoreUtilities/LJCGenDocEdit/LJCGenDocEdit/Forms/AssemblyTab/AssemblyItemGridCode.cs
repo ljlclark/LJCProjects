@@ -27,7 +27,7 @@ namespace LJCGenDocEdit
       // Initialize property values.
       DocList = parentList;
       DocList.Cursor = Cursors.WaitCursor;
-      ArgError = new ArgError("LJCGenDocEdit.AssemblyItemGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.AssemblyItemGridCode");
       AssemblyGrid = DocList.AssemblyItemGrid;
       AssemblyGroupGrid = DocList.AssemblyGroupGrid;
       Managers = DocList.Managers;
@@ -86,7 +86,7 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowSelect(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       DocList.Cursor = Cursors.WaitCursor;
       foreach (LJCGridRow row in AssemblyGrid.Rows)
@@ -108,7 +108,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = AssemblyGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -121,12 +121,12 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAddValues(dataRecord)";
       ArgError.Add(dbValues, "dbValues");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = AssemblyGrid.LJCRowAdd();
 
       var columnName = DocAssembly.ColumnID;
-      var id = dbValues.LJCGetInt32(columnName);
+      var id = dbValues.LJCInt32(columnName);
       retValue.LJCSetInt32(columnName, id);
 
       retValue.LJCSetValues(dbValues);
@@ -148,7 +148,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "SetStoredValues(row, dataRecod)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       row.LJCSetInt32(DocAssembly.ColumnID, dataRecord.ID);
     }
@@ -501,7 +501,7 @@ namespace LJCGenDocEdit
     internal LJCDataColumns GridColumns { get; set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // Gets or sets the AssemblyGrid reference.
     private LJCDataGrid AssemblyGrid { get; set; }

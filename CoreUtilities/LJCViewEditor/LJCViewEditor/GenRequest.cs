@@ -5,7 +5,6 @@ using System.Text;
 using LJCNetCommon;
 using LJCDBMessage;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCViewEditor
 {
@@ -89,12 +88,12 @@ namespace LJCViewEditor
       bool isFirst = true;
       foreach (LJCDataColumn dbColumn in dbColumns)
       {
-        bool hasPropertyName = NetString.HasValue(dbColumn.PropertyName)
+        bool hasPropertyName = LJC.HasText(dbColumn.PropertyName)
           && dbColumn.PropertyName != dbColumn.ColumnName;
-        bool hasRenameAs = NetString.HasValue(dbColumn.RenameAs)
+        bool hasRenameAs = LJC.HasText(dbColumn.RenameAs)
           && dbColumn.RenameAs != dbColumn.ColumnName;
         bool isNotString = dbColumn.DataTypeName != "String";
-        bool hasCaption = NetString.HasValue(dbColumn.Caption)
+        bool hasCaption = LJC.HasText(dbColumn.Caption)
           && dbColumn.Caption != dbColumn.ColumnName;
 
         if (!isFirst)
@@ -181,7 +180,7 @@ namespace LJCViewEditor
           builder.AppendLine(",");
         }
         isFirst = false;
-        if (!NetString.IsEqual(dbCondition.ComparisonOperator.Trim(), "="))
+        if (!LJCNetString.IsEqual(dbCondition.ComparisonOperator.Trim(), "="))
         {
           // Add comparison that is not "=".
           builder.Append(Line(conditions, 4, indent, dbCondition.FirstValue
@@ -316,7 +315,7 @@ namespace LJCViewEditor
           builder.Append(Line(joins, 1, indent));
           builder.Append(Line(joins, 2, indent));
           builder.Append(Line(joins, 3, indent));
-          if (NetString.HasValue(dbJoin.TableAlias))
+          if (LJC.HasText(dbJoin.TableAlias))
           {
             builder.Append(Line(joins, 4, indent, dbJoin.TableAlias));
           }

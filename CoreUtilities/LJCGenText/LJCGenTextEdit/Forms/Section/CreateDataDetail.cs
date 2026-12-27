@@ -116,7 +116,7 @@ namespace LJCGenTextEdit
         dbResult = dataManager.GetTableNames();
         foreach (DbRow dbRow in dbResult.Rows)
         {
-          string tableName = dbRow.Values.LJCGetString("TABLE_NAME");
+          string tableName = dbRow.Values.LJCString("TABLE_NAME");
           if (!tableName.StartsWith("sys"))
           {
             TableNameCombo.Items.Add(tableName);

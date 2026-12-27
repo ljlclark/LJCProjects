@@ -3,7 +3,6 @@ using LJCNetCommon;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetail
 {
@@ -105,7 +104,7 @@ namespace LJCDataDetail
         || "StaticKey" == controlRowType)
       {
         string propertyText = KeyPropertyText(dataColumn.PropertyName);
-        if (NetString.HasValue(propertyText))
+        if (LJC.HasText(propertyText))
         {
           int length = propertyText.Length;
 
@@ -272,12 +271,13 @@ namespace LJCDataDetail
     // Selects the matching Static Combo item.
     private void SelectStaticComboItem(ComboBox comboBox, LJCDataColumn dataColumn)
     {
-      if (dataColumn.Value != null && NetString.HasValue(dataColumn.Value.ToString()))
+      if (dataColumn.Value != null
+        && LJC.HasText(dataColumn.Value.ToString()))
       {
         int.TryParse(dataColumn.Value.ToString(), out int id);
         if (id > 0)
         {
-          foreach (KeyItem keyItem in comboBox.Items)
+          foreach (LJCKeyItem keyItem in comboBox.Items)
           {
             if (keyItem.ID == id)
             {
@@ -310,7 +310,7 @@ namespace LJCDataDetail
     #region Other Private Methods
 
     // Checks the values required for the SelectList window.
-    private bool CheckSelectListValues(string buttonName, out KeyItem keyItem)
+    private bool CheckSelectListValues(string buttonName, out LJCKeyItem keyItem)
     {
       int index = 0;
       string message = null;
@@ -326,7 +326,7 @@ namespace LJCDataDetail
 
       if (retValue)
       {
-        if (!NetString.HasValue(ControlDetail.DataConfigName))
+        if (!LJC.HasText(ControlDetail.DataConfigName))
         {
           retValue = false;
           message = "Missing Data Config Name.";
@@ -352,13 +352,13 @@ namespace LJCDataDetail
           keyItem = keyItems[0];
 
           message = "";
-          if (!NetString.HasValue(keyItem.TableName))
+          if (!LJC.HasText(keyItem.TableName))
           {
             retValue = false;
             message += "Conrol Item is missing TableName.\r\n";
           }
 
-          if (!NetString.HasValue(keyItem.PrimaryKeyName))
+          if (!LJC.HasText(keyItem.PrimaryKeyName))
           {
             retValue = false;
             message += "Conrol Item is missing PrimaryKeyName.\r\n";
@@ -372,7 +372,7 @@ namespace LJCDataDetail
         }
       }
 
-      if (NetString.HasValue(message))
+      if (LJC.HasText(message))
       {
         string title = "Display SelectList Error";
         MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -510,7 +510,7 @@ namespace LJCDataDetail
       Point location = ControlLocation(tabPageIndex, columnIndex, rowIndex);
       width = mDataDetailCode.AdjustedWidth(dataColumn);
       retValue = mControlCode.CreateCheckBox(name, text, location, width
-        , NetCommon.GetInt32(dataColumn.Value));
+        , LJC.GetInt32(dataColumn.Value));
       retValue.TabIndex = tabIndex;
       SetControlHandlers(retValue);
       Controls.Add(retValue);
@@ -683,14 +683,14 @@ namespace LJCDataDetail
     // Populates a Static ComboBox.
     private void FillStaticCombo(ComboBox comboBox, string propertyName)
     {
-      List<KeyItem> propertyItems;
+      List<LJCKeyItem> propertyItems;
 
       if (LJCKeyItems != null)
       {
         propertyItems = LJCKeyItems.Items.FindAll(x => x.PropertyName == propertyName);
         if (LJC.HasListItems(propertyItems))
         {
-          foreach (KeyItem keyItem in propertyItems)
+          foreach (LJCKeyItem keyItem in propertyItems)
           {
             comboBox.Items.Add(keyItem);
           }

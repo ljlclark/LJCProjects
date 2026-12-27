@@ -3,7 +3,6 @@
 // ControlDataItems.cs
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataDetailDAL
 {
@@ -17,9 +16,9 @@ namespace LJCDataDetailDAL
     public ControlDataItems()
     {
       mPrevCount = -1;
-      mArgError = new ArgError("LJCDataDetail.ControlDataItems");
+      mArgError = new LJCArgError("LJCDataDetail.ControlDataItems");
     }
-    private ArgError mArgError;
+    private LJCArgError mArgError;
 
     // The Copy constructor.
     /// <include path='items/CopyConstructor/*' file='Doc/ControlColumns.xml'/>
@@ -55,7 +54,7 @@ namespace LJCDataDetailDAL
         message = "controlDetailID must be greater than zero.\r\n";
         mArgError.Add(message);
       }
-      NetString.ThrowArgError(mArgError.ToString());
+      LJCNetString.ThrowArgError(mArgError.ToString());
 
       retValue = new ControlData()
       {

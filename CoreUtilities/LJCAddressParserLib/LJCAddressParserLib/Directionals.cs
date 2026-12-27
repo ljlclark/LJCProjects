@@ -24,7 +24,7 @@ namespace LJCAddressParserLib
 			Directionals retValue;
 
 			errorText = null;
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
@@ -34,7 +34,7 @@ namespace LJCAddressParserLib
 			}
 			else
 			{
-				retValue = NetCommon.XmlDeserialize(typeof(Directionals)
+				retValue = LJC.XmlDeserialize(typeof(Directionals)
 					, fileSpec) as Directionals;
 			}
 			return retValue;
@@ -82,8 +82,8 @@ namespace LJCAddressParserLib
 		{
 			Directional retValue = null;
 
-			if (NetString.HasValue(code)
-				&& NetString.HasValue(name))
+			if (LJC.HasText(code)
+				&& LJC.HasText(name))
 			{
 				retValue = LJCSearchCode(code);
 				if (null == retValue)
@@ -188,11 +188,11 @@ namespace LJCAddressParserLib
 		/// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+			LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 		#endregion
 

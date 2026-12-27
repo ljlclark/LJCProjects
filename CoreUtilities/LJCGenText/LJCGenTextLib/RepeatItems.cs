@@ -29,7 +29,7 @@ namespace LJCGenTextLib
     {
       RepeatItem retValue;
 
-      //if (LJCNetString.HasValue(name))
+      //if (LJCLJC.HasText(name))
       //{
       //	retValue = LJCSearchByName(name);
       //	if (null == retValue)

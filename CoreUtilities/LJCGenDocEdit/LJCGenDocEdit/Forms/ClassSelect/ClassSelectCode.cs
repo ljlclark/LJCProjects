@@ -34,8 +34,8 @@ namespace LJCGenDocEdit
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ExportFiles");
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ExportFiles");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\ClassSelect.xml";
 
       BackColor = mSettings.BeginColor;
@@ -59,7 +59,7 @@ namespace LJCGenDocEdit
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -91,7 +91,7 @@ namespace LJCGenDocEdit
       // Save Window values.
       controlValues.Add(this.Name, Left, Top, Width, Height);
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 

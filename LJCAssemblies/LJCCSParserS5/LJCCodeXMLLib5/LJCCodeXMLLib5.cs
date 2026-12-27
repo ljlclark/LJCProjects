@@ -6,7 +6,7 @@ using LJCNetCommon5;
 using Builder2 = LJCNetCommon5.LJCHTMLBuilder2;
 using CSParser = LJCCSParser5.LJCCSParser;
 
-// CodeXML - Include XML Comments
+// IncludeXML - Include XML Comments
 // DocXML - VS Documentation XML (member name=: N, T, M, P, F, E)
 // DocData - Data XML (DocDataFile/DocDataClass/DocDataMethod
 //             DocDataParam/DocDataProperty)
@@ -85,14 +85,14 @@ namespace LJCCodeXMLLib5
     // The C# source parser.
     private CSParser CSParser { get; set; }
 
+    // Gets or sets the lookup params.
+    private LJCParams LookupParams { get; set; } = null!;
+
     // Gets or sets the declaration name.
     private string? Name { get; set; }
 
     // Gets or sets the declaration section.
     private string? Section { get; set; }
-
-    // Gets or sets the lookup params.
-    private LJCParams CodeParams { get; set; } = null!;
     #endregion
 
     #region Constructor Methods
@@ -108,9 +108,9 @@ namespace LJCCodeXMLLib5
     // Initializes an object instance with the supplied values.
     /// <include file='Doc/LJCCodeXMLLib5.xml'
     ///  path='members/ParamConstructor/*'/>
-    public LJCCodeXMLLib(LJCParams codeParams) : this()
+    public LJCCodeXMLLib(LJCParams lookupParams) : this()
     {
-      CodeParams = codeParams;
+      LookupParams = lookupParams;
     }
     #endregion
 
@@ -184,14 +184,14 @@ namespace LJCCodeXMLLib5
           {
             string? summary = CSParser.Summary(lines, index);
 
-            LJCParams paramValues = [];
+            LJCParams parms = [];
             if (LJC.HasText(syntax))
             {
-              paramValues = CSParser.Params(syntax, CodeParams);
+              parms = CSParser.Params(syntax, LookupParams);
             }
 
             var sourceValue = new LJCSourceValue(Name, summary, syntax
-              , hasReturn, paramValues);
+              , hasReturn, parms);
             var indentCount = hb.IndentLength() / hb.IndentCharCount;
             text = MemberNode(sourceValue, indentCount);
             hb.Text(text, false);

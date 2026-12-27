@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ControlTab.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 using System.Collections.Generic;
@@ -128,7 +129,7 @@ namespace LJCDataDetailDAL
       get { return mCaption; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
       }
     }
@@ -142,7 +143,7 @@ namespace LJCDataDetailDAL
       get { return mDescription; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
       }
     }
@@ -200,7 +201,7 @@ namespace LJCDataDetailDAL
     {
       int retValue;
 
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (-2 == retValue)
       {
         // Case sensitive.

@@ -16,7 +16,7 @@ namespace LJCGenDocEdit
     // Initializes an object instance.
     internal ValuesGenDocEdit(string fileSpec = "LJCGenDocEdit.ValuesGenDocEdit")
     {
-      ArgError = new ArgError("LJCGenDocEdit.exe.config");
+      ArgError = new LJCArgError("LJCGenDocEdit.exe.config");
       Errors = "";
       StandardSettings = new StandardUISettings();
     }
@@ -37,7 +37,7 @@ namespace LJCGenDocEdit
       {
         // Update for changed file name.
         fileSpec = fileSpec.Trim();
-        if (!NetString.IsEqual(fileSpec, FileSpec))
+        if (!LJCNetString.IsEqual(fileSpec, FileSpec))
         {
           FileSpec = fileSpec;
           StandardSettings.SetProperties(FileSpec);
@@ -64,7 +64,7 @@ namespace LJCGenDocEdit
     public StandardUISettings StandardSettings { get; private set; }
 
     // Represents Argument errors.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
     #endregion
 
     #region Class Data

@@ -23,7 +23,7 @@ namespace LJCGenDocEdit
     internal MethodHeadingGridCode(MethodHeadingSelect parentList)
     {
       MethodHeadingSelect = parentList;
-      ArgError = new ArgError("LJCGenDocEdit.MethodHeadingGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.MethodHeadingGridCode");
       Managers = MethodHeadingSelect.Managers;
       MethodHeadingGrid = MethodHeadingSelect.MethodHeadingGrid;
     }
@@ -61,7 +61,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = MethodHeadingGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -74,12 +74,12 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAddValues(dataRecord)";
       ArgError.Add(dbValues, "dbValues");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = MethodHeadingGrid.LJCRowAdd();
 
       var columnName = DocMethodGroupHeading.ColumnID;
-      var id = dbValues.LJCGetInt32(columnName);
+      var id = dbValues.LJCInt32(columnName);
       retValue.LJCSetInt32(columnName, id);
 
       retValue.LJCSetValues(dbValues);
@@ -93,7 +93,7 @@ namespace LJCGenDocEdit
 
       ArgError.MethodName = "RowSelect(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       MethodHeadingSelect.Cursor = Cursors.WaitCursor;
       foreach (LJCGridRow row in MethodHeadingGrid.Rows)
@@ -126,7 +126,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "SetStoredValues(row, dataRecod)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       row.LJCSetInt32(DocMethodGroupHeading.ColumnID, dataRecord.ID);
     }
@@ -449,7 +449,7 @@ namespace LJCGenDocEdit
     internal LJCDataColumns GridColumns { get; set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // The Managers object.
     private ManagersGenDoc Managers { get; set; }

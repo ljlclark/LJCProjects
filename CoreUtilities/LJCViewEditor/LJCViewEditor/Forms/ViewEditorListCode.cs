@@ -36,7 +36,7 @@ namespace LJCViewEditor
         case Change.Config:
           DataConfigName = ConfigCombo.Text;
           DataRetrieveTable();
-          if (NetString.HasValue(mStartupTableName))
+          if (LJC.HasText(mStartupTableName))
           {
             comboIndex = TableCombo.FindString(mStartupTableName);
             if (comboIndex > -1)
@@ -228,7 +228,7 @@ namespace LJCViewEditor
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\_ClassName_.xml";
 
       JoinSplit.Resize += JoinSplit_Resize;
@@ -243,7 +243,7 @@ namespace LJCViewEditor
     {
       var values = ValuesViewEditor.Instance;
       //*** Begin *** External Config
-      if (NetString.HasValue(ConfigFileName))
+      if (LJC.HasText(ConfigFileName))
       {
         values.SetConfigFile(ConfigFileName);
       }
@@ -287,7 +287,7 @@ namespace LJCViewEditor
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -350,7 +350,7 @@ namespace LJCViewEditor
       // Save Window values.
       controlValues.Add(Name, Left, Top, Width, Height);
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 

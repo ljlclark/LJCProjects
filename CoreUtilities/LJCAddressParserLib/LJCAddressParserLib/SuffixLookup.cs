@@ -83,7 +83,7 @@ namespace LJCAddressParserLib
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Not case sensitive.
@@ -101,7 +101,7 @@ namespace LJCAddressParserLib
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Not case sensitive.

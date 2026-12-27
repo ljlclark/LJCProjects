@@ -18,7 +18,7 @@ namespace LJCGenTextEdit
     {
       FilePaths retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = DefaultFileName;
       }
@@ -29,7 +29,7 @@ namespace LJCGenTextEdit
       }
       else
       {
-        retValue = NetCommon.XmlDeserialize(typeof(FilePaths)
+        retValue = LJC.XmlDeserialize(typeof(FilePaths)
           , fileSpec) as FilePaths;
       }
       return retValue;
@@ -42,11 +42,11 @@ namespace LJCGenTextEdit
     /// <include path='items/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
     public void Serialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = DefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -56,7 +56,7 @@ namespace LJCGenTextEdit
     public string DataXMLPath
     {
       get { return mDataXMLPath; }
-      set { mDataXMLPath = NetString.InitString(value); }
+      set { mDataXMLPath = LJCNetString.InitString(value); }
     }
     private string mDataXMLPath;
 
@@ -64,7 +64,7 @@ namespace LJCGenTextEdit
     public string OutputPath
     {
       get { return mOutputPath; }
-      set { mOutputPath = NetString.InitString(value); }
+      set { mOutputPath = LJCNetString.InitString(value); }
     }
     private string mOutputPath;
 
@@ -72,7 +72,7 @@ namespace LJCGenTextEdit
     public string TemplatePath
     {
       get { return mTemplatePath; }
-      set { mTemplatePath = NetString.InitString(value); }
+      set { mTemplatePath = LJCNetString.InitString(value); }
     }
     private string mTemplatePath;
     #endregion

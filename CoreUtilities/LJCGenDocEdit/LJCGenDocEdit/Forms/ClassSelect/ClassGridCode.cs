@@ -20,7 +20,7 @@ namespace LJCGenDocEdit
     internal ClassGridCode(ClassSelect parentList)
     {
       ClassSelect = parentList;
-      ArgError = new ArgError("LJCGenDocEdit.ClassGridCode");
+      ArgError = new LJCArgError("LJCGenDocEdit.ClassGridCode");
 
       ClassGrid = ClassSelect.ClassGrid;
       Managers = ClassSelect.Managers;
@@ -86,7 +86,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "RowAdd(dataRecord)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       var retValue = ClassGrid.LJCRowAdd();
       SetStoredValues(retValue, dataRecord);
@@ -99,7 +99,7 @@ namespace LJCGenDocEdit
     {
       ArgError.MethodName = "SetStoredValues(row, dataRecod)";
       ArgError.Add(dataRecord, "dataRecord");
-      NetString.ThrowArgError(ArgError.ToString());
+      LJCNetString.ThrowArgError(ArgError.ToString());
 
       row.LJCSetString("Name", dataRecord.Name);
     }
@@ -218,7 +218,7 @@ namespace LJCGenDocEdit
     internal short LJCAssemblyID { get; set; }
 
     // Gets or sets the ArgError object.
-    private ArgError ArgError { get; set; }
+    private LJCArgError ArgError { get; set; }
 
     // Gets or sets the GridColumns value.
     private LJCDataColumns GridColumns { get; set; }

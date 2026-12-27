@@ -21,7 +21,7 @@ namespace LJCGenTextLib
       string[] retValue = null;
 
       errorText = null;
-      if (!NetString.HasValue(templateFileSpec))
+      if (!LJC.HasText(templateFileSpec))
       {
         errorText += "Missing Template file specification.\r\n";
       }
