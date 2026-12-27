@@ -57,7 +57,7 @@ namespace LJCAppManager
 			string enteredPassword;
 
 			userID = UserIDTextbox.Text.Trim();
-			if (NetString.HasValue(userID))
+			if (LJC.HasText(userID))
 			{
 				enteredPassword = PasswordTextbox.Text.Trim();
 

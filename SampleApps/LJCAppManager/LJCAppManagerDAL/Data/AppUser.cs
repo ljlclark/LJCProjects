@@ -86,7 +86,7 @@ namespace LJCAppManagerDAL
 			get { return mName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -99,7 +99,7 @@ namespace LJCAppManagerDAL
 			get { return mUserID;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mUserID = ChangedNames.Add(PropertyUserID, mUserID, value);
 			}
 		}

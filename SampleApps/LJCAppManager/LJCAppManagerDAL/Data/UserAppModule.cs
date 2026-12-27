@@ -97,7 +97,7 @@ namespace LJCAppManagerDAL
 		public string Name
 		{
 			get { return mName; }
-			set { mName = NetString.InitString(value); }
+			set { mName = LJCNetString.InitString(value); }
 		}
 		private string mName;
 
@@ -105,7 +105,7 @@ namespace LJCAppManagerDAL
 		public string UserID
 		{
 			get { return mUserID; }
-			set { mUserID = NetString.InitString(value); }
+			set { mUserID = LJCNetString.InitString(value); }
 		}
 		private string mUserID;
 
@@ -113,7 +113,7 @@ namespace LJCAppManagerDAL
 		public string FileName
 		{
 			get { return mFileName; }
-			set { mFileName = NetString.InitString(value); }
+			set { mFileName = LJCNetString.InitString(value); }
 		}
 		private string mFileName;
 

@@ -11,7 +11,6 @@ using LJCWinFormControls;
 using LJCDBMessage;
 using LJCDBClientLib;
 using LJCAppManagerDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCAppManager
 {
@@ -689,7 +688,7 @@ namespace LJCAppManager
         , mSettings.DataConfigName);
 
       // Set initial control values.
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\User.xml";
 
       SetupGridUser();
@@ -806,7 +805,7 @@ namespace LJCAppManager
           , parent.Width, parent.Height);
       }
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 
@@ -818,7 +817,7 @@ namespace LJCAppManager
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
         if (ControlValues != null)
         {

@@ -214,12 +214,12 @@ namespace LJCAppManager
 				retVal = false;
 				builder.AppendLine($"  {ParentNameLabel.Text}");
 			}
-			if (!NetString.HasValue(ModuleNameTextbox.Text))
+			if (!LJC.HasText(ModuleNameTextbox.Text))
 			{
 				retVal = false;
 				builder.AppendLine($"  {ModuleNameLabel.Text}");
 			}
-			if (!NetString.HasValue(TitleTextbox.Text))
+			if (!LJC.HasText(TitleTextbox.Text))
 			{
 				retVal = false;
 				builder.AppendLine($"  {TitleLabel.Text}");
@@ -299,7 +299,7 @@ namespace LJCAppManager
 		internal string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -313,7 +313,7 @@ namespace LJCAppManager
 		internal string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -321,7 +321,7 @@ namespace LJCAppManager
 		internal string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 

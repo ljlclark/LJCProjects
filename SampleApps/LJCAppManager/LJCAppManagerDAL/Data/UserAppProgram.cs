@@ -84,7 +84,7 @@ namespace LJCAppManagerDAL
 		public string UserName
 		{
 			get { return mUserName; }
-			set { mUserName = NetString.InitString(value); }
+			set { mUserName = LJCNetString.InitString(value); }
 		}
 		private string mUserName;
 
@@ -92,7 +92,7 @@ namespace LJCAppManagerDAL
 		public string UserID
 		{
 			get { return mUserID; }
-			set { mUserID = NetString.InitString(value); }
+			set { mUserID = LJCNetString.InitString(value); }
 		}
 		private string mUserID;
 

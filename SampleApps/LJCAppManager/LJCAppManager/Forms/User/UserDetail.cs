@@ -182,12 +182,12 @@ namespace LJCAppManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(UserNameTextbox.Text))
+			if (!LJC.HasText(UserNameTextbox.Text))
 			{
 				retVal = false;
 				builder.AppendLine($"  {UserNameLabel.Text}");
 			}
-			if (!NetString.HasValue(UserIDTextbox.Text))
+			if (!LJC.HasText(UserIDTextbox.Text))
 			{
 				retVal = false;
 				builder.AppendLine($"  {UserIDLabel.Text}");
@@ -321,7 +321,7 @@ namespace LJCAppManager
 		internal string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -329,7 +329,7 @@ namespace LJCAppManager
 		internal string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 

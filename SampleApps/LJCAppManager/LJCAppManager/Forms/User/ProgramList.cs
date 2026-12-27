@@ -8,7 +8,6 @@ using LJCWinFormCommon;
 using LJCWinFormControls;
 using LJCDBClientLib;
 using LJCAppManagerDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCAppManager
 {

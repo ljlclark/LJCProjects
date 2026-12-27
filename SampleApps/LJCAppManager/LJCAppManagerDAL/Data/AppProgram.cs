@@ -65,7 +65,7 @@ namespace LJCAppManagerDAL
 			get { return mFileName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFileName = ChangedNames.Add(ColumnFileName, mFileName, value);
 			}
 		}
@@ -79,7 +79,7 @@ namespace LJCAppManagerDAL
 			get { return mTitle;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mTitle = ChangedNames.Add(ColumnTitle, mTitle, value);
 			}
 		}

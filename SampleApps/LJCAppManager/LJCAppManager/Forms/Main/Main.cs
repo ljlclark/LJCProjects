@@ -363,7 +363,7 @@ namespace LJCAppManager
 			MenuHeader.LJCClosePanel += MenuHeader_LJCClosePanel;
 
 			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+			LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\AppManager.xml";
 
 			ConfigureControls();
@@ -396,7 +396,7 @@ namespace LJCAppManager
 			// Save Window values.
 			controlValues.Add(Name, Left, Top, Width, Height);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -407,7 +407,7 @@ namespace LJCAppManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 				if (ControlValues != null)
 				{
