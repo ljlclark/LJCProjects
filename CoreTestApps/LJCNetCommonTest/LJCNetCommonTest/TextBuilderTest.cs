@@ -41,7 +41,7 @@ namespace LJCNetCommonTest
     private static void AddIndent()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       // Example Method:
       // The builder keeps track of the current number of indents.
@@ -72,7 +72,7 @@ namespace LJCNetCommonTest
       //   This text is indented.
       // Not Indented.  No start with newline.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This text is not indented.");
       b.AddLine("  This text is indented.");
       b.AddText("Not indented.  No start with newline.");
@@ -86,7 +86,7 @@ namespace LJCNetCommonTest
     private static void AddLine()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       // Example Method:
       // Adds text that ends with a newline.
@@ -99,7 +99,7 @@ namespace LJCNetCommonTest
       // This is an appended line.
       // :
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This is an appended line.");
       b.AddText(":");
       var compare = b.ToString();
@@ -109,7 +109,7 @@ namespace LJCNetCommonTest
     private static void AddText()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       // Example Method:
       // Adds text without modification.
@@ -119,7 +119,7 @@ namespace LJCNetCommonTest
       // result:
       // This is some appended text.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText("This is some appended text.");
       var compare = b.ToString();
       TestCommon.Write("AddText()", result, compare);
@@ -128,7 +128,7 @@ namespace LJCNetCommonTest
     private static void Item()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       // Defaults: IsFirst = true, Delimiter = ", ".
       for (int index = 0; index < 14; index++)
@@ -153,19 +153,19 @@ namespace LJCNetCommonTest
       var result = tb.ToString();
 
       // Eliminate compiler message
-      if (NetString.HasValue(result)) { }
+      if (LJC.HasText(result)) { }
 
       tb.Clear();
       result = tb.Text(saveResult);
 
       // Eliminate compiler message
-      if (NetString.HasValue(result)) { }
+      if (LJC.HasText(result)) { }
     }
 
     private static void Line()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       tb.Text("This is an appended line.");
 
@@ -190,7 +190,7 @@ namespace LJCNetCommonTest
       //
       //   This is an indented line.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This is an appended line.");
       b.AddLine();
       b.AddText("  This is an indented line.");
@@ -201,7 +201,7 @@ namespace LJCNetCommonTest
     private static void Text()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       tb.Text("This is an appended line.");
 
@@ -221,7 +221,7 @@ namespace LJCNetCommonTest
       // This is an appended line.
       //   This is an indented line.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This is an appended line.");
       b.AddText("  This is an indented line.");
       var compare = b.ToString();
@@ -233,7 +233,7 @@ namespace LJCNetCommonTest
 
     private static bool EndsWithNewLine()
     {
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       bool retValue = tb.EndsWithNewLine();
       var result = retValue.ToString();
@@ -241,7 +241,7 @@ namespace LJCNetCommonTest
       // result:
       // False
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText("False");
       var compare = b.ToString();
       TestCommon.Write("EndsWithNewLine()", result, compare);
@@ -250,7 +250,7 @@ namespace LJCNetCommonTest
 
     private static bool StartWithNewLine()
     {
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       bool retValue = tb.StartWithNewLine(true);
       var result = retValue.ToString();
@@ -258,7 +258,7 @@ namespace LJCNetCommonTest
       // result:
       // False
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText("False");
       var compare = b.ToString();
       TestCommon.Write("StartWithNewLine()", result, compare);
@@ -268,7 +268,7 @@ namespace LJCNetCommonTest
     private static void GetIndented()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       // Example Method:
       var result = tb.GetIndented("This text is NOT indented.");
@@ -282,7 +282,7 @@ namespace LJCNetCommonTest
       // This text is NOT indented.
       //     This text is indented.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This text is NOT indented.");
       b.AddText("    This text is indented.");
       var compare = b.ToString();
@@ -292,7 +292,7 @@ namespace LJCNetCommonTest
     private static void GetIndentString()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       tb.AddIndent(1);
 
@@ -311,7 +311,7 @@ namespace LJCNetCommonTest
     private static void GetItem()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       var result = "List: ";
 
@@ -325,13 +325,13 @@ namespace LJCNetCommonTest
       // One, Two, Three
 
       // Eliminate compiler message
-      if (NetString.HasValue(result)) { }
+      if (LJC.HasText(result)) { }
     }
 
     private static void GetLine()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       tb.Text("This is an appended line.");
 
@@ -357,7 +357,7 @@ namespace LJCNetCommonTest
       //
       //   :
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This is an appended line.");
       b.AddLine();
       b.AddText("  :");
@@ -368,7 +368,7 @@ namespace LJCNetCommonTest
     private static void GetText()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder();
+      var tb = new LJCTextBuilder();
 
       tb.Text("This is an appended line.");
 
@@ -390,7 +390,7 @@ namespace LJCNetCommonTest
       // This is an appended line.
       //   This is an indented line.
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddLine("This is an appended line.");
       b.AddText("  This is an indented line.");
       var compare = b.ToString();
@@ -400,14 +400,14 @@ namespace LJCNetCommonTest
     private static void GetWrapped()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var tb = new TextBuilder
+      var tb = new LJCTextBuilder
       {
         WrapEnabled = true,
         WrapPrefix = "",
       };
 
       // Example Method:
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText("Now is the time for all good men to come to the aid of their");
       b.AddText(" country.");
       b.AddText(" Now is the time for all good men to come to the aid of their");

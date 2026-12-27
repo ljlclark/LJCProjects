@@ -30,7 +30,7 @@ namespace LJCNetCommonTest
       }
 
       // Creates folder "SubFolder" from the current folder.
-      NetFile.CreateFolder(fileSpec);
+      LJCNetFile.CreateFolder(fileSpec);
       var result = Directory.Exists(folder);
       if (!result)
       {

@@ -61,7 +61,7 @@ namespace LJCNetCommonTest
       byte[] base64Bytes = { 86, 71, 86, 52, 100, 65, 61, 61 };
 
       // Create Text from Base64 byte array.
-      var result = NetCommon.Base64BytesToText(base64Bytes);
+      var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
       TestCommon.Write("Base64BytesToText()", result, compare);
     }
@@ -70,10 +70,10 @@ namespace LJCNetCommonTest
     private static void TextToBase64Bytes()
     {
       // Create Base64 byte array from text.
-      byte[] base64Bytes = NetCommon.TextToBase64Bytes("Text");
+      byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
       // Check the text.
-      var result = NetCommon.Base64BytesToText(base64Bytes);
+      var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
       TestCommon.Write("TextToBase64Bytes()", result, compare);
     }
@@ -85,10 +85,10 @@ namespace LJCNetCommonTest
       byte[] base64Bytes = { 86, 71, 86, 52, 100, 65, 61, 61 };
 
       // Decodes a Base64 byte array to a Text byte array.
-      byte[] textBytes = NetCommon.Base64BytesToTextBytes(base64Bytes);
+      byte[] textBytes = LJC.Base64BytesToTextBytes(base64Bytes);
 
       // Check the text.
-      var result = NetCommon.BytesToText(textBytes);
+      var result = LJC.BytesToText(textBytes);
       var compare = "Text";
       TestCommon.Write("Base64BytesToTextBytes()", result, compare);
     }
@@ -100,10 +100,10 @@ namespace LJCNetCommonTest
       byte[] textBytes = { 84, 101, 120, 116 };
 
       // Encodes a byte array to a Base64 byte array.
-      byte[] base64Bytes = NetCommon.TextBytesToBase64Bytes(textBytes);
+      byte[] base64Bytes = LJC.TextBytesToBase64Bytes(textBytes);
 
       // Check the text.
-      var result = NetCommon.Base64BytesToText(base64Bytes);
+      var result = LJC.Base64BytesToText(base64Bytes);
       var compare = "Text";
       TestCommon.Write("TextBytesToBase64Bytes()", result, compare);
     }
@@ -115,7 +115,7 @@ namespace LJCNetCommonTest
       var base64 = "VGV4dA==";
 
       // Decodes a Base64 string to Text.
-      var result = NetCommon.Base64ToText(base64);
+      var result = LJC.Base64ToText(base64);
       var compare = "Text";
       TestCommon.Write("Base64BytesToText()", result, compare);
     }
@@ -126,7 +126,7 @@ namespace LJCNetCommonTest
       string text = "Text";
 
       // Encodes text to a Base64 string.
-      var result = NetCommon.TextToBase64(text);
+      var result = LJC.TextToBase64(text);
 
       // Check the text.
       var compare = "VGV4dA==";
@@ -141,10 +141,10 @@ namespace LJCNetCommonTest
       var base64 = "VGV4dA==";
 
       // Decodes a Base64 value to a Text byte array.
-      byte[] textBytes = NetCommon.Base64ToTextBytes(base64);
+      byte[] textBytes = LJC.Base64ToTextBytes(base64);
 
       // Check the text.
-      var result = NetCommon.BytesToText(textBytes);
+      var result = LJC.BytesToText(textBytes);
       var compare = "Text";
       TestCommon.Write("Base64ToTextBytes()", result, compare);
     }
@@ -156,10 +156,10 @@ namespace LJCNetCommonTest
       byte[] textBytes = { 84, 101, 120, 116 };
 
       // Encodes a Text byte array to a Base64 value.
-      string base64 = NetCommon.TextBytesToBase64(textBytes);
+      string base64 = LJC.TextBytesToBase64(textBytes);
 
       // Check the text.
-      var result = NetCommon.Base64ToText(base64);
+      var result = LJC.Base64ToText(base64);
       var compare = "Text";
       TestCommon.Write("TextBytesToBase64()", result, compare);
     }
@@ -171,7 +171,7 @@ namespace LJCNetCommonTest
       byte[] textBytes = { 84, 101, 120, 116 };
 
       // Creates text from a byte array.
-      var result = NetCommon.BytesToText(textBytes);
+      var result = LJC.BytesToText(textBytes);
       var compare = "Text";
       TestCommon.Write("BytesToText()", result, compare);
     }
@@ -183,10 +183,10 @@ namespace LJCNetCommonTest
       string text = "Text";
 
       // Creates a byte array from text.
-      byte[] bytes = NetCommon.TextToBytes(text);
+      byte[] bytes = LJC.TextToBytes(text);
 
       // Check the text.
-      var result = NetCommon.BytesToText(bytes);
+      var result = LJC.BytesToText(bytes);
       var compare = "Text";
       TestCommon.Write("TextToBytes()", result, compare);
     }
@@ -196,14 +196,14 @@ namespace LJCNetCommonTest
     {
       // Setup
       byte[] textBytes;
-      using (Stream stream = NetCommon.StringToMemStream("Text"))
+      using (Stream stream = LJC.StringToMemStream("Text"))
       {
         // Copies a memory stream to a byte array.
-        textBytes = NetCommon.MemStreamToBytes(stream);
+        textBytes = LJC.MemStreamToBytes(stream);
       }
 
       // Check the text.
-      var result = NetCommon.BytesToText(textBytes);
+      var result = LJC.BytesToText(textBytes);
       var compare = "Text";
       TestCommon.Write("MemStreamToBytes()", result, compare);
     }
@@ -212,13 +212,13 @@ namespace LJCNetCommonTest
     private static void BytesToMemStream()
     {
       // Setup
-      byte[] bytes = NetCommon.TextToBytes("Text");
+      byte[] bytes = LJC.TextToBytes("Text");
 
       // Copies a byte array to a memory stream.
-      using (Stream stream = NetCommon.BytesToMemStream(bytes))
+      using (Stream stream = LJC.BytesToMemStream(bytes))
       {
         // Check the text.
-        var result = NetCommon.MemStreamToString(stream);
+        var result = LJC.MemStreamToString(stream);
         var compare = "Text";
         TestCommon.Write("BytesToMemStream()", result, compare);
       }
@@ -228,10 +228,10 @@ namespace LJCNetCommonTest
     private static void MemStreamToString()
     {
       // Setup
-      using (Stream stream = NetCommon.StringToMemStream("Text"))
+      using (Stream stream = LJC.StringToMemStream("Text"))
       {
         // Creates a string from a memory stream.
-        var result = NetCommon.MemStreamToString(stream);
+        var result = LJC.MemStreamToString(stream);
         var compare = "Text";
         TestCommon.Write("MemStreamToString()", result, compare);
       }
@@ -240,10 +240,10 @@ namespace LJCNetCommonTest
     // Creates a memory stream from a string.
     private static void StringToMemStream()
     {
-      using (Stream stream = NetCommon.StringToMemStream("Text"))
+      using (Stream stream = LJC.StringToMemStream("Text"))
       {
         // Check the text.
-        var result = NetCommon.MemStreamToString(stream);
+        var result = LJC.MemStreamToString(stream);
         var compare = "Text";
         TestCommon.Write("StringToMemStream()", result, compare);
       }
@@ -256,7 +256,7 @@ namespace LJCNetCommonTest
       string encoded = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
 
       // Decodes an encoded XML string.
-      var result = NetCommon.XmlDecode(encoded);
+      var result = LJC.XmlDecode(encoded);
       var compare = "<text>Here & There</text>";
       TestCommon.Write("XmlDecode()", result, compare);
     }
@@ -265,10 +265,10 @@ namespace LJCNetCommonTest
     private static void XmlEncode()
     {
       // Setup
-      string encoded = NetCommon.XmlEncode("<text>Here & There</text>");
+      string encoded = LJC.XmlEncode("<text>Here & There</text>");
 
       // Check the text.
-      var result = NetCommon.XmlDecode(encoded);
+      var result = LJC.XmlDecode(encoded);
       var compare = "<text>Here & There</text>";
       TestCommon.Write("XmlEncode()", result, compare);
     }
@@ -284,7 +284,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a short value from an object.
-      bool value = NetCommon.GetBoolean(obj);
+      bool value = LJC.GetBoolean(obj);
       var result = value.ToString();
       var compare = "True";
       TestCommon.Write("GetBoolean()", result, compare);
@@ -298,7 +298,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a byte value from an object.
-      byte value = NetCommon.GetByte(obj);
+      byte value = LJC.GetByte(obj);
       var result = value.ToString();
       var compare = "65";
       TestCommon.Write("GetByte()", result, compare);
@@ -312,7 +312,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a byte value from an object.
-      char value = NetCommon.GetChar(obj);
+      char value = LJC.GetChar(obj);
       var result = value.ToString();
       var compare = "A";
       TestCommon.Write("GetChar()", result, compare);
@@ -326,7 +326,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a decimal value from an object.
-      decimal value = NetCommon.GetDecimal(obj);
+      decimal value = LJC.GetDecimal(obj);
       var result = value.ToString();
       var compare = "3.14";
       TestCommon.Write("GetDecimal()", result, compare);
@@ -340,7 +340,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a short value from an object.
-      short value = NetCommon.GetInt16(obj);
+      short value = LJC.GetInt16(obj);
       var result = value.ToString();
       var compare = "3";
       TestCommon.Write("GetInt16()", result, compare);
@@ -354,7 +354,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets an int value from an object.
-      int value = NetCommon.GetInt32(obj);
+      int value = LJC.GetInt32(obj);
       var result = value.ToString();
       var compare = "3";
       TestCommon.Write("GetInt32()", result, compare);
@@ -368,7 +368,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a long value from an object.
-      long value = NetCommon.GetInt64(obj);
+      long value = LJC.GetInt64(obj);
       var result = value.ToString();
       var compare = "3";
       TestCommon.Write("GetInt64()", result, compare);
@@ -382,7 +382,7 @@ namespace LJCNetCommonTest
       object obj = setup;
 
       // Gets a string value from an object.
-      string value = NetCommon.GetString(obj);
+      string value = LJC.GetString(obj);
       var result = value;
       var compare = "3";
       TestCommon.Write("GetString", result, compare);
@@ -403,11 +403,11 @@ namespace LJCNetCommonTest
       };
       string file = "Text.xml";
       //NetCommon.XmlSerialize(person.GetType(), person, null, file);
-      NetCommon.XmlSerialize(typeof(Person), person, null, file);
+      LJC.XmlSerialize(typeof(Person), person, null, file);
 
       // Deserialize an XML message file to an object.
       Person newPerson;
-      newPerson = NetCommon.XmlDeserialize(typeof(Person), file) as Person;
+      newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
       var result = $"{newPerson.Id}, {newPerson.Name}" +
         $", {newPerson.PrincipleFlag}";
       var compare = "1, Text, True";
@@ -424,11 +424,11 @@ namespace LJCNetCommonTest
         Name = "Text",
         PrincipleFlag = true
       };
-      string message = NetCommon.XmlSerializeToString(person.GetType(), person, null);
+      string message = LJC.XmlSerializeToString(person.GetType(), person, null);
 
       // Deserialize an XML message string to an object.
       Person newPerson;
-      newPerson = NetCommon.XmlDeserializeMessage(typeof(Person), message) as Person;
+      newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
       var result = $"{newPerson.Id}, {newPerson.Name}" +
         $", {newPerson.PrincipleFlag}";
       var compare = "2, Text, True";
@@ -448,11 +448,11 @@ namespace LJCNetCommonTest
       string file = "Text.xml";
 
       // Serialize an object to an XML message file.
-      NetCommon.XmlSerialize(person.GetType(), person, null, file);
+      LJC.XmlSerialize(person.GetType(), person, null, file);
 
       // Check the object.
       Person newPerson;
-      newPerson = NetCommon.XmlDeserialize(typeof(Person), file) as Person;
+      newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
       var result = $"{newPerson.Id}, {newPerson.Name}" +
         $", {newPerson.PrincipleFlag}";
       var compare = "2, Text, True";
@@ -469,11 +469,11 @@ namespace LJCNetCommonTest
         Name = "Text",
         PrincipleFlag = true
       };
-      string message = NetCommon.XmlSerializeToString(person.GetType(), person, null);
+      string message = LJC.XmlSerializeToString(person.GetType(), person, null);
 
       // Check the object.
       Person newPerson;
-      newPerson = NetCommon.XmlDeserializeMessage(typeof(Person), message) as Person;
+      newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
       var result = $"{newPerson.Id}, {newPerson.Name}" +
         $", {newPerson.PrincipleFlag}";
       var compare = "2, Text, True";

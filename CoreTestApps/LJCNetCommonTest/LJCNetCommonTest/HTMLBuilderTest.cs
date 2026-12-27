@@ -75,8 +75,8 @@ namespace LJCNetCommonTest
     // Simple HTML build.
     public static void Build()
     {
-      var textState = new TextState();
-      var hb = new HTMLBuilder();
+      var textState = new LJCTextState();
+      var hb = new LJCHTMLBuilder();
 
       var copyright = new string[]
       {
@@ -96,7 +96,7 @@ namespace LJCNetCommonTest
       hb.Text(text, false);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<!DOCTYPE html>");
       b.AddLine("<!-- Copyright (c) Lester J. Clark and Contributors -->");
       b.AddLine("<!-- Licensed under the MIT License. -->");
@@ -116,7 +116,7 @@ namespace LJCNetCommonTest
     private static void AddChildIndent()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       var result = CustomBegin("body", textState);
 
@@ -127,7 +127,7 @@ namespace LJCNetCommonTest
     private static void AddIndent()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       // The builder keeps track of the current number of indents.
@@ -152,7 +152,7 @@ namespace LJCNetCommonTest
       hb.AddText(" No start with newline.");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This text is not indented.");
       b.AddLine("  This text is indented.");
       b.AddText("Not indented. No start with newline.");
@@ -162,12 +162,12 @@ namespace LJCNetCommonTest
 
     private static bool EndsWithNewLine()
     {
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       bool retValue = hb.EndsWithNewLine();
       var result = retValue.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("False");
       var compare = b.ToString();
       TestCommon.Write("EndsWithNewLine()", result, compare);
@@ -176,12 +176,12 @@ namespace LJCNetCommonTest
 
     private static bool StartWithNewLine()
     {
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       bool retValue = hb.StartWithNewLine(true);
       var result = retValue.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("False");
       var compare = b.ToString();
       TestCommon.Write("StartWithNewLine()", result, compare);
@@ -194,7 +194,7 @@ namespace LJCNetCommonTest
     private static void AddLine()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       // Adds text that ends with a newline.
@@ -203,7 +203,7 @@ namespace LJCNetCommonTest
       hb.AddText(":");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This is an appended line.");
       b.AddText(":");
       var compare = b.ToString();
@@ -213,7 +213,7 @@ namespace LJCNetCommonTest
     private static void AddText()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       // Adds text without modification.
@@ -227,7 +227,7 @@ namespace LJCNetCommonTest
     private static void Line()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       hb.Text("This is an appended line.");
 
@@ -247,7 +247,7 @@ namespace LJCNetCommonTest
       hb.Text("This is an indented line.");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This is an appended line.");
       b.AddLine();
       b.AddText("  This is an indented line.");
@@ -258,7 +258,7 @@ namespace LJCNetCommonTest
     private static void Text()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       hb.Text("This is an appended line.");
 
@@ -275,7 +275,7 @@ namespace LJCNetCommonTest
       hb.Text("This is an indented line.");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This is an appended line.");
       b.AddText("  This is an indented line.");
       var compare = b.ToString();
@@ -285,12 +285,12 @@ namespace LJCNetCommonTest
     private static void GetAttribs()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
-      var attribs = new Attributes()
+      var attribs = new LJCAttributes()
       {
         { "class", "Selector" },
       };
@@ -298,7 +298,7 @@ namespace LJCNetCommonTest
       hb.End("div", textState);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<div class=\"Selector\">");
       b.AddText("</div>");
       var compare = b.ToString();
@@ -308,7 +308,7 @@ namespace LJCNetCommonTest
     private static void GetIndented()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       var result = hb.GetIndented("This text is NOT indented.");
@@ -321,7 +321,7 @@ namespace LJCNetCommonTest
       hb.Text(result, false);
       result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This text is NOT indented.");
       b.AddText("    This text is indented.");
       var compare = b.ToString();
@@ -331,7 +331,7 @@ namespace LJCNetCommonTest
     private static void GetIndentString()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       hb.AddIndent(1);
 
@@ -349,7 +349,7 @@ namespace LJCNetCommonTest
     private static void GetLine()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       hb.AddText("This is an appended line.");
 
@@ -370,7 +370,7 @@ namespace LJCNetCommonTest
       hb.Text(":");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This is an appended line.");
       b.AddText("  :");
       var compare = b.ToString();
@@ -380,7 +380,7 @@ namespace LJCNetCommonTest
     private static void GetText()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       hb.Text("This is an appended line.");
 
@@ -398,7 +398,7 @@ namespace LJCNetCommonTest
       hb.AddText(text);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("This is an appended line.");
       b.AddText("  This is an indented line.");
       var compare = b.ToString();
@@ -408,13 +408,13 @@ namespace LJCNetCommonTest
     private static void GetWrapped()
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder()
+      var hb = new LJCHTMLBuilder()
       {
         WrapEnabled = true
       };
 
       // Example Method:
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("Now is the time for all good men to come to the aid of their");
       b.AddText(" country.");
       b.AddText(" Now is the time for all good men to come to the aid of their");
@@ -422,7 +422,7 @@ namespace LJCNetCommonTest
       var text = b.ToString();
       var result = hb.GetWrapped(text);
 
-      b = new HTMLBuilder();
+      b = new LJCHTMLBuilder();
       b.AddText("Now is the time for all good men to come to the aid of");
       b.AddLine(" their country. Now is the");
       b.AddText("time for all good men to come to the aid of their country.");
@@ -436,10 +436,10 @@ namespace LJCNetCommonTest
     private static void Begin()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       var attribs = hb.StartAttribs();
 
@@ -455,7 +455,7 @@ namespace LJCNetCommonTest
       hb.End("html", textState);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">");
       b.AddText("</html>");
       var compare = b.ToString();
@@ -465,10 +465,10 @@ namespace LJCNetCommonTest
     private static void Create()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var attribs = hb.StartAttribs();
@@ -476,7 +476,7 @@ namespace LJCNetCommonTest
       hb.Create("html", null, textState, attribs);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("<html lang=\"en\"");
       b.AddText(" xmlns=\"http://www.w3.org/1999/xhtml\">");
       b.AddText("</html>");
@@ -487,10 +487,10 @@ namespace LJCNetCommonTest
     private static void End()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var result = hb.GetEnd("html", textState);
@@ -499,12 +499,12 @@ namespace LJCNetCommonTest
       TestCommon.Write("End()", result, compare);
     }
 
-    private static string CustomBegin(string name, TextState textState
-      , Attributes attribs = null, bool addIndent = true
+    private static string CustomBegin(string name, LJCTextState textState
+      , LJCAttributes attribs = null, bool addIndent = true
       , bool childIndent = true)
     {
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       var createText = hb.GetBegin(name, textState, attribs, addIndent
         , childIndent);
@@ -520,10 +520,10 @@ namespace LJCNetCommonTest
     private static void GetBegin()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       // Starts the text with a newline if the builder already has text
@@ -541,10 +541,10 @@ namespace LJCNetCommonTest
     private static void GetBeginSelector()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder();
+      var hb = new LJCHTMLBuilder();
 
       // Example Method:
       // Starts the text with a newline if the builder already has text
@@ -562,10 +562,10 @@ namespace LJCNetCommonTest
     private static void GetCreate()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       // Defaults: close = true.
@@ -579,10 +579,10 @@ namespace LJCNetCommonTest
     private static void GetEnd()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       // Defaults: close = true.
@@ -599,16 +599,16 @@ namespace LJCNetCommonTest
     private static void Link()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       hb.Link("File.css", textState);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("<link rel=\"stylesheet\" type=\"text/css\"");
       b.AddText(" href=\"File.css\" />");
       var compare = b.ToString();
@@ -618,17 +618,17 @@ namespace LJCNetCommonTest
     private static void Meta()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var content = "width=device-width initial-scale=1";
       hb.Meta("viewport", content, textState);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("<meta name=\"viewport\"");
       b.AddText($" content=\"{content}\" />");
       var compare = b.ToString();
@@ -638,16 +638,16 @@ namespace LJCNetCommonTest
     private static void Metas()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       hb.Metas("Mr. Smith", textState, "The Description");
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<meta charset=\"utf-8\" />");
       b.AddLine("<meta name=\"description\" content=\"The Description\" />");
       b.AddLine("<meta name=\"author\" content=\"Mr. Smith\" />");
@@ -660,10 +660,10 @@ namespace LJCNetCommonTest
     private static void Script()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       hb.Script("File.js", textState);
@@ -676,15 +676,15 @@ namespace LJCNetCommonTest
     private static void GetLink()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var result = hb.Link("File.css", textState);
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("<link rel=\"stylesheet\" type=\"text/css\"");
       b.AddText(" href=\"File.css\" />");
       var compare = b.ToString();
@@ -694,16 +694,16 @@ namespace LJCNetCommonTest
     private static void GetMeta()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var content = "width=device-width initial-scale=1";
       var result = hb.Meta("viewport", content, textState);
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddText("<meta name=\"viewport\"");
       b.AddText($" content=\"{content}\" />");
       var compare = b.ToString();
@@ -713,15 +713,15 @@ namespace LJCNetCommonTest
     private static void GetMetas()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var result = hb.GetMetas("Mr. Smith", textState, "The Description");
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<meta charset=\"utf-8\" />");
       b.AddLine("<meta name=\"description\" content=\"The Description\" />");
       b.AddLine("<meta name=\"author\" content=\"Mr. Smith\" />");
@@ -734,10 +734,10 @@ namespace LJCNetCommonTest
     private static void GetScript()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var result = hb.Script("File.js", textState);
@@ -752,10 +752,10 @@ namespace LJCNetCommonTest
     private static void HTMLBegin()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var copyright = new string[]
@@ -767,7 +767,7 @@ namespace LJCNetCommonTest
       hb.HTMLBegin(textState, copyright, fileName);
       var result = hb.ToString();
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<!DOCTYPE html>");
       b.AddLine("<!-- Copyright (c) First Line -->");
       b.AddLine("<!-- Second Line -->");
@@ -781,10 +781,10 @@ namespace LJCNetCommonTest
     private static void GetHTMLBegin()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var copyright = new string[]
@@ -795,7 +795,7 @@ namespace LJCNetCommonTest
       var fileName = "File.html";
       var result = hb.GetHTMLBegin(textState, copyright, fileName);
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<!DOCTYPE html>");
       b.AddLine("<!-- Copyright (c) First Line -->");
       b.AddLine("<!-- Second Line -->");
@@ -809,15 +809,15 @@ namespace LJCNetCommonTest
     private static void GetHTMLEnd()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var result = hb.GetHTMLEnd(textState);
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("</body>");
       b.AddText("</html>");
       var compare = b.ToString();
@@ -827,10 +827,10 @@ namespace LJCNetCommonTest
     private static void GetHTMLHead()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
       // Defaults: IndentCharCount = 2, LineLimit = 80, WrapEnabled = false.
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var title = "The Title";
@@ -839,7 +839,7 @@ namespace LJCNetCommonTest
       // Defaults: title = null, author = null, description = null.
       var result = hb.GetHTMLHead(textState, title, author, description);
 
-      var b = new HTMLBuilder();
+      var b = new LJCHTMLBuilder();
       b.AddLine("<title>The Title</title>");
       b.AddLine("<meta charset=\"utf-8\" />");
       b.AddLine("<meta name=\"description\" content=\"The Description\" />");
@@ -855,14 +855,14 @@ namespace LJCNetCommonTest
     public static void Attribs()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var className = "className";
       var id = "id";
-      Attributes attribs = hb.Attribs(className, id);
+      LJCAttributes attribs = hb.Attribs(className, id);
 
       var result = hb.GetAttribs(attribs, textState);
       var compare = " id=\"id\" class=\"className\"";
@@ -872,9 +872,9 @@ namespace LJCNetCommonTest
     public static void StartAttribs()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var attribs = hb.StartAttribs();
@@ -888,9 +888,9 @@ namespace LJCNetCommonTest
     public static void TableAttribs()
     {
       // Root Method Begin
-      var textState = new TextState();
+      var textState = new LJCTextState();
 
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Example Method:
       var border = 1;
