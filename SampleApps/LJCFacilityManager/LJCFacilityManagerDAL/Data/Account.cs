@@ -121,7 +121,7 @@ namespace LJCFacilityManagerDAL
 			get { return mIDNumber; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mIDNumber = ChangedNames.Add(ColumnIDNumber, mIDNumber, value);
 			}
 		}
@@ -134,7 +134,7 @@ namespace LJCFacilityManagerDAL
 			get { return mGroupNumber; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mGroupNumber = ChangedNames.Add(ColumnGroupNumber, mGroupNumber, value);
 			}
 		}
@@ -147,7 +147,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPlanNumber; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPlanNumber = ChangedNames.Add(ColumnPlanNumber, mPlanNumber, value);
 			}
 		}
@@ -186,7 +186,7 @@ namespace LJCFacilityManagerDAL
 			get { return mBusinessName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mBusinessName = ChangedNames.Add(ColumnBusinessName, mBusinessName, value);
 			}
 		}

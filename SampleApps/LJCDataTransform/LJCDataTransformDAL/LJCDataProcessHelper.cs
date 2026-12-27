@@ -4,7 +4,6 @@
 using System;
 using LJCDBClientLib;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataTransformDAL
 {

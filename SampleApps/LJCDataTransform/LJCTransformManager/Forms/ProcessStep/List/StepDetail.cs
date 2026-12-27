@@ -194,7 +194,7 @@ namespace LJCTransformManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(StepNameTextbox.Text))
+			if (!LJC.HasText(StepNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {StepNameLabel.Text}");
@@ -342,7 +342,7 @@ namespace LJCTransformManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 

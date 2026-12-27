@@ -26,7 +26,7 @@ namespace LJCFacilityManager
     public void SetConfigFile(string fileName)
     {
       bool success = true;
-      if (!NetString.HasValue(fileName))
+      if (!LJC.HasText(fileName))
       {
         // Do not continue if no fileName.
         success = false;
@@ -35,8 +35,8 @@ namespace LJCFacilityManager
       if (success)
       {
         fileName = fileName.Trim();
-        if (NetString.HasValue(ConfigFileName)
-          && !NetString.IsEqual(fileName, ConfigFileName))
+        if (LJC.HasText(ConfigFileName)
+          && !LJCNetString.IsEqual(fileName, ConfigFileName))
         {
           // Do not continue if fileName equals ConfigFileName.
           success = false;

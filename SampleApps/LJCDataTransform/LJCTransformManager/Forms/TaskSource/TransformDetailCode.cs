@@ -10,7 +10,6 @@ using LJCWinFormControls;
 using LJCNetCommon;
 using LJCDBClientLib;
 using LJCDataTransformDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCTransformManager
 {
@@ -141,19 +140,19 @@ namespace LJCTransformManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(TransformNameTextbox.Text))
+			if (!LJC.HasText(TransformNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {TransformNameLabel.Text}");
 			}
 
-			if (!NetString.HasValue(SourceDataCombo.Text))
+			if (!LJC.HasText(SourceDataCombo.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {SourceDataLabel.Text}");
 			}
 
-			if (!NetString.HasValue(TargetDataCombo.Text))
+			if (!LJC.HasText(TargetDataCombo.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {TargetDataLabel.Text}");
@@ -243,7 +242,7 @@ namespace LJCTransformManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 

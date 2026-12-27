@@ -82,7 +82,7 @@ namespace LJCDataTransformDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}

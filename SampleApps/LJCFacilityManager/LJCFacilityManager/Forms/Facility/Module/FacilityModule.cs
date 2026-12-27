@@ -31,7 +31,7 @@ namespace LJCFacilityManager
 			Cursor = Cursors.WaitCursor;
 			InitializeComponent();
 			string errorText = FacilityCommon.CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				MessageBox.Show(errorText);
 			}
@@ -62,8 +62,8 @@ namespace LJCFacilityManager
 			mFixtureGridCode = new FixtureGridCode(this);
 			mUnitGridCode = new UnitGridCode(this);
 
-			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+      // Set initial control values.
+      LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = "ControlValues\\Facility.xml";
 
 			try
@@ -257,7 +257,7 @@ namespace LJCFacilityManager
 					, parent.Width, parent.Height);
 			}
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -269,7 +269,7 @@ namespace LJCFacilityManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)

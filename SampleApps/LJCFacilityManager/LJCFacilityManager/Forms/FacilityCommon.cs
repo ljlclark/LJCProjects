@@ -42,7 +42,7 @@ namespace LJCFacilityManager
 		{
 			string retValue = null;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				retValue = $"{fileTypeName} name is missing.\r\n";
 			}

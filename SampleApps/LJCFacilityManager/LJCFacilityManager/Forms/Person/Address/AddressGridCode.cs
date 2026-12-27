@@ -8,7 +8,6 @@ using LJCDBMessage;
 using LJCFacilityManagerDAL;
 using LJCNetCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCFacilityManager
 {

@@ -143,7 +143,7 @@ namespace LJCFacilityManager
 
 			LJCRecord = SetRecordValues();
 
-			if (NetString.HasValue(LJCRecord.Code))
+			if (LJC.HasText(LJCRecord.Code))
 			{
 				keyColumns = new LJCDataColumns()
 				{
@@ -212,7 +212,7 @@ namespace LJCFacilityManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(DescriptionTextbox.Text))
+			if (!LJC.HasText(DescriptionTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {DescriptionLabel.Text}");
@@ -312,7 +312,7 @@ namespace LJCFacilityManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -326,7 +326,7 @@ namespace LJCFacilityManager
 		public string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -334,7 +334,7 @@ namespace LJCFacilityManager
 		public string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 		#endregion

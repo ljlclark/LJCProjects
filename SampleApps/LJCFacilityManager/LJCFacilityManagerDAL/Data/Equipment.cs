@@ -87,7 +87,7 @@ namespace LJCFacilityManagerDAL
 			get { return mCode; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCode = ChangedNames.Add(ColumnCode, mCode, value);
 			}
 		}
@@ -102,7 +102,7 @@ namespace LJCFacilityManagerDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}
@@ -130,7 +130,7 @@ namespace LJCFacilityManagerDAL
 			get { return mMake; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mMake = ChangedNames.Add(ColumnMake, mMake, value);
 			}
 		}
@@ -144,7 +144,7 @@ namespace LJCFacilityManagerDAL
 			get { return mModel; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mModel = ChangedNames.Add(ColumnModel, mModel, value);
 			}
 		}
@@ -158,7 +158,7 @@ namespace LJCFacilityManagerDAL
 			get { return mSerialNumber; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mSerialNumber = ChangedNames.Add(ColumnSerialNumber, mSerialNumber, value);
 			}
 		}

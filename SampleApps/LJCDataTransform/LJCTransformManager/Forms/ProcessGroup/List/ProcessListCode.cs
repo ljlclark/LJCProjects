@@ -48,7 +48,7 @@ namespace LJCTransformManager
 			}
 
 			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+			LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\DataProcess.xml";
 
 			try
@@ -98,7 +98,7 @@ namespace LJCTransformManager
 			// Save Window values.
 			controlValues.Add(Name, Left, Top, Width, Height);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+			LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -109,7 +109,7 @@ namespace LJCTransformManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 				if (ControlValues != null)
 				{
@@ -216,7 +216,7 @@ namespace LJCTransformManager
 		internal string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 

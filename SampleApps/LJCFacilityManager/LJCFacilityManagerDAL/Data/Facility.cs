@@ -74,7 +74,7 @@ namespace LJCFacilityManagerDAL
 			get { return mCode; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCode = ChangedNames.Add(ColumnCode, mCode, value);
 			}
 		}
@@ -89,7 +89,7 @@ namespace LJCFacilityManagerDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

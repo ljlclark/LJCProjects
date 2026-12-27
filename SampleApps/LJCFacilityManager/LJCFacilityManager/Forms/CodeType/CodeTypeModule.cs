@@ -11,7 +11,6 @@ using LJCWinFormControls;
 using LJCDBMessage;
 using LJCDBClientLib;
 using LJCFacilityManagerDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCFacilityManager
 {
@@ -32,7 +31,7 @@ namespace LJCFacilityManager
 			Cursor = Cursors.WaitCursor;
 			InitializeComponent();
 			string errorText = FacilityCommon.CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				MessageBox.Show(errorText);
 			}
@@ -259,8 +258,8 @@ namespace LJCFacilityManager
 			Managers = new FacilityManagers(mSettings.DbServiceRef
 				, mSettings.DataConfigName);
 
-			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+      // Set initial control values.
+      LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\CodeType.xml";
 
 			SetupGridCodeType();
@@ -309,7 +308,7 @@ namespace LJCFacilityManager
 					, parent.Width, parent.Height);
 			}
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -321,7 +320,7 @@ namespace LJCFacilityManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)

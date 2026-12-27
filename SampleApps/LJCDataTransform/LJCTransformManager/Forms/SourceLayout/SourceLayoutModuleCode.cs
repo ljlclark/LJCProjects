@@ -11,7 +11,6 @@ using LJCWinFormControls;
 using LJCNetCommon;
 using LJCDBClientLib;
 using LJCDataTransformDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCTransformManager
 {
@@ -103,7 +102,7 @@ namespace LJCTransformManager
 			mLayoutColumnGridCode = new SourceLayoutColumnGridCode(this);
 
 			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+			LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\SourceLayout.xml";
 
 			try
@@ -170,7 +169,7 @@ namespace LJCTransformManager
 					, parent.Width, parent.Height);
 			}
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+			LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -182,7 +181,7 @@ namespace LJCTransformManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 				if (ControlValues != null)
 				{

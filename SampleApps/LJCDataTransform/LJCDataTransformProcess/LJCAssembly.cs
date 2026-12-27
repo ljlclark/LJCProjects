@@ -113,7 +113,7 @@ namespace LJCDataTransformProcess
 			MethodInfo = null;
 			ObjectName = objectName;
 
-			if (!NetString.HasValue(ObjectName))
+			if (!LJC.HasText(ObjectName))
 			{
 				retValue = false;
 				errorText = $"LJCAssembly.SetObjectType - '{ObjectName}' is null.";
@@ -142,7 +142,7 @@ namespace LJCDataTransformProcess
 		public string AssemblyFileName
 		{
 			get { return mAssemblyFileName; }
-			set { mAssemblyFileName = NetString.InitString(value); }
+			set { mAssemblyFileName = LJCNetString.InitString(value); }
 		}
 		private string mAssemblyFileName;
 
@@ -150,7 +150,7 @@ namespace LJCDataTransformProcess
 		public string AssemblyNameSpace
 		{
 			get { return mAssemblyNameSpace; }
-			set { mAssemblyNameSpace = NetString.InitString(value); }
+			set { mAssemblyNameSpace = LJCNetString.InitString(value); }
 		}
 		private string mAssemblyNameSpace;
 
@@ -164,7 +164,7 @@ namespace LJCDataTransformProcess
 		public string ObjectName
 		{
 			get { return mObjectName; }
-			set { mObjectName = NetString.InitString(value); }
+			set { mObjectName = LJCNetString.InitString(value); }
 		}
 		private string mObjectName;
 

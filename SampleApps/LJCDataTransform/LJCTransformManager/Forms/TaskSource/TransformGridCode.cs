@@ -7,7 +7,6 @@ using LJCDataTransformDAL;
 using System.Windows.Forms;
 using LJCWinFormCommon;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCTransformManager
 {

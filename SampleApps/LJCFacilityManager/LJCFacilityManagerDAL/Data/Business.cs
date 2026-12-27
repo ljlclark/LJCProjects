@@ -88,7 +88,7 @@ namespace LJCFacilityManagerDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -102,7 +102,7 @@ namespace LJCFacilityManagerDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}
@@ -155,7 +155,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPhone; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPhone = ChangedNames.Add(ColumnPhone, mPhone, value);
 			}
 		}
@@ -169,7 +169,7 @@ namespace LJCFacilityManagerDAL
 			get { return mExtension; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mExtension = ChangedNames.Add(ColumnExtension, mExtension, value);
 			}
 		}
@@ -183,7 +183,7 @@ namespace LJCFacilityManagerDAL
 			get { return mFax; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFax = ChangedNames.Add(ColumnFax, mFax, value);
 			}
 		}
@@ -199,7 +199,7 @@ namespace LJCFacilityManagerDAL
 		public string TypeDescription
 		{
 			get { return mTypeDescription; }
-			set { mTypeDescription = NetString.InitString(value); }
+			set { mTypeDescription = LJCNetString.InitString(value); }
 		}
 		private string mTypeDescription;
 		#endregion

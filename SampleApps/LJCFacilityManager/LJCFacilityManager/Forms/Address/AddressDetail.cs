@@ -210,17 +210,17 @@ namespace LJCFacilityManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (NetString.HasValue(StreetTextbox.Text) == false)
+			if (LJC.HasText(StreetTextbox.Text) == false)
 			{
 				retValue = false;
 				builder.AppendLine($"  {StreetLabel.Text}");
 			}
-			if (NetString.HasValue(CityTextbox.Text) == false)
+			if (LJC.HasText(CityTextbox.Text) == false)
 			{
 				retValue = false;
 				builder.AppendLine($"  {CityLabel.Text}");
 			}
-			if (NetString.HasValue(ProvinceTextbox.Text) == false)
+			if (LJC.HasText(ProvinceTextbox.Text) == false)
 			{
 				retValue = false;
 				builder.AppendLine($"  {ProvinceLabel.Text}");
@@ -279,7 +279,7 @@ namespace LJCFacilityManager
 			TypeCombo.LJCLoad(manager.GetCodeClassID("Address"));
 
 			// Set control layout.
-			if (NetString.HasValue(mParentName))
+			if (LJC.HasText(mParentName))
 			{
 				ParentNameTextbox.Text = mParentName;
 			}
@@ -402,7 +402,7 @@ namespace LJCFacilityManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -416,7 +416,7 @@ namespace LJCFacilityManager
 		public string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -424,7 +424,7 @@ namespace LJCFacilityManager
 		public string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 		#endregion

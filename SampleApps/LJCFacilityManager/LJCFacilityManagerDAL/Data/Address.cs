@@ -60,15 +60,15 @@ namespace LJCFacilityManagerDAL
 			StringBuilder builder;
 
 			builder = new StringBuilder(64);
-			if (NetString.HasValue(mCityName))
+			if (LJC.HasText(mCityName))
 			{
 				builder.Append(mCityName);
 			}
-			if (NetString.HasValue(mProvinceName))
+			if (LJC.HasText(mProvinceName))
 			{
 				if (builder.Length > 0)
 				{
-					if (NetString.HasValue(mCityName))
+					if (LJC.HasText(mCityName))
 					{
 						builder.Append(",");
 					}
@@ -76,7 +76,7 @@ namespace LJCFacilityManagerDAL
 				}
 				builder.Append(mProvinceName);
 			}
-			if (NetString.HasValue(mPostalCode))
+			if (LJC.HasText(mPostalCode))
 			{
 				if (builder.Length > 0)
 				{
@@ -168,7 +168,7 @@ namespace LJCFacilityManagerDAL
 			get { return mStreet; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mStreet = ChangedNames.Add(ColumnStreet, mStreet, value);
 			}
 		}
@@ -181,7 +181,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPostalCode; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPostalCode = ChangedNames.Add(ColumnPostalCode, mPostalCode, value);
 				CreateCityStateZip();
 			}
@@ -208,7 +208,7 @@ namespace LJCFacilityManagerDAL
 		public string CityStateZip
 		{
 			get { return mCityStateZip; }
-			set { mCityStateZip = NetString.InitString(value); }
+			set { mCityStateZip = LJCNetString.InitString(value); }
 		}
 		private string mCityStateZip;
 

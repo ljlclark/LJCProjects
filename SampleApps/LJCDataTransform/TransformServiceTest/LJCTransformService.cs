@@ -158,7 +158,7 @@ namespace TransformServiceTest
 		// Writes a string format to the Log file with current date and time.
 		private void WriteLog(string formatText = null, params object[] parameters)
 		{
-			NetFile.WriteLog(mLogFileSpec, formatText, parameters);
+			LJCNetFile.WriteLog(mLogFileSpec, formatText, parameters);
 		}
 
 		//// Writes a blank line.
@@ -171,7 +171,7 @@ namespace TransformServiceTest
 		private void WriteLogLine(string formatText = null
 			, params object[] parameters)
 		{
-			if (NetString.HasValue(formatText))
+			if (LJC.HasText(formatText))
 			{
 				formatText += "\r\n";
 				WriteLog(formatText, parameters);

@@ -47,11 +47,11 @@ namespace LJCFacilityManagerDAL
 			StringBuilder builder;
 
 			builder = new StringBuilder(64);
-			if (NetString.HasValue(mFirstName))
+			if (LJC.HasText(mFirstName))
 			{
 				builder.Append(mFirstName);
 			}
-			if (NetString.HasValue(mMiddleInitial))
+			if (LJC.HasText(mMiddleInitial))
 			{
 				if (builder.Length > 0)
 				{
@@ -59,7 +59,7 @@ namespace LJCFacilityManagerDAL
 				}
 				builder.Append(mMiddleInitial);
 			}
-			if (NetString.HasValue(mLastName))
+			if (LJC.HasText(mLastName))
 			{
 				if (builder.Length > 0)
 				{
@@ -104,7 +104,7 @@ namespace LJCFacilityManagerDAL
 			get { return mFirstName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFirstName = ChangedNames.Add(ColumnFirstName, mFirstName, value);
 				CreateFullName();
 			}
@@ -118,7 +118,7 @@ namespace LJCFacilityManagerDAL
 			get { return mMiddleInitial; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mMiddleInitial = ChangedNames.Add(ColumnMiddleInitial, mMiddleInitial, value);
 				CreateFullName();
 			}
@@ -132,7 +132,7 @@ namespace LJCFacilityManagerDAL
 			get { return mLastName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mLastName = ChangedNames.Add(ColumnLastName, mLastName, value);
 				CreateFullName();
 			}
@@ -146,7 +146,7 @@ namespace LJCFacilityManagerDAL
 			get { return mSex; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mSex = ChangedNames.Add(ColumnSex, mSex, value);
 			}
 		}
@@ -185,7 +185,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPrincipleTitle; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPrincipleTitle = ChangedNames.Add(ColumnPrincipleTitle, mPrincipleTitle, value);
 			}
 		}
@@ -211,7 +211,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPhone; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPhone = ChangedNames.Add(ColumnPhone, mPhone, value);
 			}
 		}
@@ -224,7 +224,7 @@ namespace LJCFacilityManagerDAL
 			get { return mExtension; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mExtension = ChangedNames.Add(ColumnExtension, mExtension, value);
 			}
 		}
@@ -237,7 +237,7 @@ namespace LJCFacilityManagerDAL
 			get { return mCellPhone; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCellPhone = ChangedNames.Add(ColumnCellPhone, mCellPhone, value);
 			}
 		}
@@ -250,7 +250,7 @@ namespace LJCFacilityManagerDAL
 			get { return mFax; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFax = ChangedNames.Add(ColumnFax, mFax, value);
 			}
 		}
@@ -263,7 +263,7 @@ namespace LJCFacilityManagerDAL
 			get { return mUserID; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mUserID = ChangedNames.Add(ColumnUserID, mUserID, value);
 			}
 		}
@@ -276,7 +276,7 @@ namespace LJCFacilityManagerDAL
 			get { return mPassword; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPassword = ChangedNames.Add(ColumnPassword, mPassword, value);
 			}
 		}

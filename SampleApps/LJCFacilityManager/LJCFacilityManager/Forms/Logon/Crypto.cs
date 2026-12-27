@@ -45,7 +45,7 @@ namespace LJCFacilityManager
 
 			cryptography = new LJCCryptography();
 			cipher = cryptography.Encrypt(data, mKey, mIv);
-			retValue = NetCommon.TextBytesToBase64(cipher);
+			retValue = LJC.TextBytesToBase64(cipher);
 			return retValue;
 		}
 
@@ -96,7 +96,7 @@ namespace LJCFacilityManager
 			}
 			set
 			{
-				mPassword = NetString.InitString(value);
+				mPassword = LJCNetString.InitString(value);
 			}
 		}
 

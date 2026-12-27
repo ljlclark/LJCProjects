@@ -15,7 +15,6 @@ using LJCDataAccessConfig;
 using LJCTextDataReaderLib;
 using LJCAddressParserLib;
 using LJCDataTransformDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCCommonModuleLib
 {
@@ -34,7 +33,7 @@ namespace LJCCommonModuleLib
 
 			mLogFileSpec = GetProcessLogFileSpec(processID, true);
 			string errorText = CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				retValue = false;
 				File.AppendAllText(mLogFileSpec, errorText);
@@ -78,7 +77,7 @@ namespace LJCCommonModuleLib
 		{
 			string retValue = null;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				retValue = $"{fileTypeName} name is missing.";
 			}
@@ -257,7 +256,7 @@ namespace LJCCommonModuleLib
 				}
 
 				string matchSql = CreateMatchFlagSql(taskTransform, out retValue);
-				if (NetString.HasValue(matchSql))
+				if (LJC.HasText(matchSql))
 				{
 					DataManager dataManager = new DataManager(mDbServiceRef
 						, targetDataSource.DataConfigName, null);
@@ -293,7 +292,7 @@ namespace LJCCommonModuleLib
 				}
 
 				string mergeSql = CreateMergeSql(taskTransform, out retValue);
-				if (NetString.HasValue(mergeSql))
+				if (LJC.HasText(mergeSql))
 				{
 					DataManager dataManager = new DataManager(mDbServiceRef
 						, targetDataSource.DataConfigName, null);
@@ -311,7 +310,7 @@ namespace LJCCommonModuleLib
 					}
 
 					string insertSql = CreateInsertSql(taskTransform, out retValue);
-					if (NetString.HasValue(mergeSql))
+					if (LJC.HasText(mergeSql))
 					{
 						try
 						{
@@ -348,7 +347,7 @@ namespace LJCCommonModuleLib
 
 				string connectionString = GetConnectionString(targetDataSource.DataConfigName
 					, out string errorText);
-				if (NetString.HasValue(errorText))
+				if (LJC.HasText(errorText))
 				{
 					retValue = false;
 					WriteLogLine(errorText);
@@ -378,7 +377,7 @@ namespace LJCCommonModuleLib
 					retValue = BulkCopy(sourceDataSource.SourceItemName
 						, targetDataSource.SourceItemName, connectionString, out errorText
 						, transformMappings);
-					if (NetString.HasValue(errorText))
+					if (LJC.HasText(errorText))
 					{
 						retValue = false;
 						WriteLogLine(errorText);
@@ -431,7 +430,7 @@ namespace LJCCommonModuleLib
 				foreach (DbRow dbRow in dbResult.Rows)
 				{
 					LJCDataValues dbValues = dbRow.Values;
-					string addressLine1 = dbValues.LJCGetString("AddressLine1").ToString();
+					string addressLine1 = dbValues.LJCString("AddressLine1").ToString();
 					standardAddress.ParseDeliveryAddressLine(addressLine1);
 
 					UpdateAddress(dataManager, standardAddress, addressLine1, tableName);
@@ -459,7 +458,7 @@ namespace LJCCommonModuleLib
 
 				string sourceName = dataSource.SourceItemName;
 				string errorText = CheckFile(sourceName, "Source File");
-				if (NetString.HasValue(errorText))
+				if (LJC.HasText(errorText))
 				{
 					WriteLogLine(errorText);
 					break;
@@ -529,7 +528,7 @@ namespace LJCCommonModuleLib
 
 				string sourceName = dataSource.SourceItemName;
 				string errorText = CheckFile(sourceName, "Source File");
-				if (NetString.HasValue(errorText))
+				if (LJC.HasText(errorText))
 				{
 					WriteLogLine(errorText);
 					break;
@@ -938,7 +937,7 @@ namespace LJCCommonModuleLib
 						break;
 					case (short)LJCFieldDataType.String:
 						string stringValue = textDataReader.GetString(index);
-						if (NetString.HasValue(stringValue)
+						if (LJC.HasText(stringValue)
 							&& stringValue.Length > layoutColumn.Length)
 						{
 							retValue = false;
@@ -1130,7 +1129,7 @@ namespace LJCCommonModuleLib
 		{
 			string retValue = null;
 
-			if (NetString.HasValue(sourceItemName))
+			if (LJC.HasText(sourceItemName))
 			{
 				int index = sourceItemName.LastIndexOf(@"\");
 				if (index > -1)
@@ -1288,7 +1287,7 @@ namespace LJCCommonModuleLib
 		// Writes a string format to the Log file with the current date and time.
 		private void WriteLog(string formatText, params object[] parameters)
 		{
-			NetFile.WriteLog(mLogFileSpec, formatText, parameters);
+      LJCNetFile.WriteLog(mLogFileSpec, formatText, parameters);
 		}
 
 		//// Writes a blank line.
@@ -1301,7 +1300,7 @@ namespace LJCCommonModuleLib
 		private void WriteLogLine(string formatText = null
 			, params object[] parameters)
 		{
-			if (NetString.HasValue(formatText))
+			if (LJC.HasText(formatText))
 			{
 				formatText += "\r\n";
 				WriteLog(formatText, parameters);

@@ -82,7 +82,7 @@ namespace LJCDataTransformDAL
 			get { return mName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -96,7 +96,7 @@ namespace LJCDataTransformDAL
 			get { return mSQLName;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mSQLName = ChangedNames.Add(ColumnSQLName, mSQLName, value);
 			}
 		}
@@ -109,7 +109,7 @@ namespace LJCDataTransformDAL
 			get { return mDescription;  }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

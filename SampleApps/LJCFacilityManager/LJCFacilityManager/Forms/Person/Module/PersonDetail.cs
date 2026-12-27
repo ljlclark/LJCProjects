@@ -250,12 +250,12 @@ namespace LJCFacilityManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(FirstNameTextbox.Text))
+			if (!LJC.HasText(FirstNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {FirstNameLabel.Text}");
 			}
-			if (!NetString.HasValue(LastNameTextbox.Text))
+			if (!LJC.HasText(LastNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {LastNameLabel.Text}");
@@ -340,7 +340,7 @@ namespace LJCFacilityManager
 			SexCombo.SelectedIndex = 0;
 
 			// Set control layout.
-			if (NetString.HasValue(mName))
+			if (LJC.HasText(mName))
 			{
 				NameLabel.Text = mLabelText;
 				NameTextbox.Text = mName;
@@ -506,7 +506,7 @@ namespace LJCFacilityManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -520,7 +520,7 @@ namespace LJCFacilityManager
 		public string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -528,7 +528,7 @@ namespace LJCFacilityManager
 		public string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 
@@ -536,7 +536,7 @@ namespace LJCFacilityManager
 		public string LJCName
 		{
 			get { return mName; }
-			set { mName = NetString.InitString(value); }
+			set { mName = LJCNetString.InitString(value); }
 		}
 		private string mName;
 
@@ -544,7 +544,7 @@ namespace LJCFacilityManager
 		public string LJCLabelText
 		{
 			get { return mLabelText; }
-			set { mLabelText = NetString.InitString(value); }
+			set { mLabelText = LJCNetString.InitString(value); }
 		}
 		private string mLabelText;
 

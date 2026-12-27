@@ -119,7 +119,7 @@ namespace TransformServiceTest
 		//		string name = $"Name{index}";
 		//		string description = $"Description{index}";
 		//		//processManager.Add(new DataProcess(name, description));
-		//		if (NetString.HasValue(processManager.ErrorText))
+		//		if (LJC.HasText(processManager.ErrorText))
 		//		{
 		//			Console.WriteLine(processManager.ErrorText);
 		//		}

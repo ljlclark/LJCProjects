@@ -208,7 +208,7 @@ namespace LJCFacilityManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (NetString.HasValue(NameTextbox.Text) == false)
+			if (LJC.HasText(NameTextbox.Text) == false)
 			{
 				retValue = false;
 				builder.AppendLine($"  {NameLabel.Text}");
@@ -269,7 +269,7 @@ namespace LJCFacilityManager
 			TypeCombo.LJCLoad(manager.GetCodeClassID("Business"));
 
 			// Set control layout.
-			if (NetString.HasValue(mParentName))
+			if (LJC.HasText(mParentName))
 			{
 				ParentNameTextbox.Text = mParentName;
 			}
@@ -344,7 +344,7 @@ namespace LJCFacilityManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
@@ -358,7 +358,7 @@ namespace LJCFacilityManager
 		public string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -366,7 +366,7 @@ namespace LJCFacilityManager
 		public string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 		#endregion

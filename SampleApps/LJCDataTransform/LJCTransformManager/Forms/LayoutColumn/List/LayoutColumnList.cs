@@ -10,7 +10,6 @@ using LJCWinFormCommon;
 using LJCWinFormControls;
 using LJCTextDataReaderLib;
 using LJCDataTransformDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCTransformManager
 {

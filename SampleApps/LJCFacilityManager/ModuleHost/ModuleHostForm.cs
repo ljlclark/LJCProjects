@@ -138,7 +138,7 @@ namespace ModuleHost
 		public string FileName
 		{
 			get { return mFileName; }
-			set { mFileName = NetString.InitString(value); }
+			set { mFileName = LJCNetString.InitString(value); }
 		}
 		private string mFileName;
 
@@ -146,7 +146,7 @@ namespace ModuleHost
 		public string ModuleName
 		{
 			get { return mModuleName; }
-			set { mModuleName = NetString.InitString(value); }
+			set { mModuleName = LJCNetString.InitString(value); }
 		}
 		private string mModuleName;
 		#endregion

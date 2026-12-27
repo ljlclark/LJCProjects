@@ -19,7 +19,7 @@ namespace LJCDataTransformDAL
 		{
 			LayoutColumns retValue = null;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
@@ -30,7 +30,7 @@ namespace LJCDataTransformDAL
 			}
 			else
 			{
-				retValue = NetCommon.XmlDeserialize(typeof(LayoutColumns)
+				retValue = LJC.XmlDeserialize(typeof(LayoutColumns)
 					, fileSpec) as LayoutColumns;
 			}
 			return retValue;
@@ -56,7 +56,7 @@ namespace LJCDataTransformDAL
 			LayoutColumn retValue = null;
 
 			if (id > 0
-				&& NetString.HasValue(name))
+				&& LJC.HasText(name))
 			{
 				//retValue = LJCSearchByName(name);
 				//if (null == retValue)
@@ -76,11 +76,11 @@ namespace LJCDataTransformDAL
 		/// <include path='items/LJCSerialize/*' file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+			LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 		#endregion
 

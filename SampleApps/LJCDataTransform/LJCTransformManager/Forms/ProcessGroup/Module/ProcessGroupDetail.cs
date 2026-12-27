@@ -192,7 +192,7 @@ namespace LJCTransformManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(GroupNameTextbox.Text))
+			if (!LJC.HasText(GroupNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine("  {GroupNameLabel.Text}");

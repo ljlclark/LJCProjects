@@ -28,7 +28,7 @@ namespace LJCTransformManager
 		{
 			InitializeComponent();
 			string errorText = TransformCommon.CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				MessageBox.Show(errorText);
 				ClosePage(ProcessGroupPage);

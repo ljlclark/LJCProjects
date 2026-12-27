@@ -29,7 +29,7 @@ namespace LJCDataTransformDAL
 			TaskStatus retValue = null;
 
 			if (id > 0
-				&& NetString.HasValue(name))
+				&& LJC.HasText(name))
 			{
 				//retValue = LJCSearchByName(name);
 				//if (null == retValue)

@@ -131,7 +131,7 @@ namespace LJCFacilityManager
 			bool success = false;
 
 			userID = UserIDTextbox.Text.Trim();
-			if (NetString.HasValue(userID))
+			if (LJC.HasText(userID))
 			{
 				enteredPassword = PasswordTextbox.Text.Trim();
 				var keyColumns = new LJCDataColumns()

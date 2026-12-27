@@ -160,7 +160,7 @@ namespace LJCTransformManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(LayoutNameTextbox.Text))
+			if (!LJC.HasText(LayoutNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {LayoutNameLabel.Text}");

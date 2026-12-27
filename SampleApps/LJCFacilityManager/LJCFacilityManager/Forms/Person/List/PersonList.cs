@@ -10,7 +10,6 @@ using LJCWinFormControls;
 using LJCDBMessage;
 using LJCDBClientLib;
 using LJCFacilityManagerDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCFacilityManager
 {
@@ -642,7 +641,7 @@ namespace LJCFacilityManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 

@@ -54,7 +54,7 @@ namespace LJCDataTransformProcess
 			mLogFileSpec = GetProcessLogFileSpec(DataProcessID, true);
 
 			string errorText = CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				retValue = false;
 				File.AppendAllText(mLogFileSpec, errorText);
@@ -154,7 +154,7 @@ namespace LJCDataTransformProcess
 		{
 			string retValue = null;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				retValue = $"{fileTypeName} name is missing.";
 			}
@@ -527,14 +527,14 @@ namespace LJCDataTransformProcess
 		// Writes a string format to the Log file with the current date and time.
 		private void WriteLog(string formatText = null, params object[] parameters)
 		{
-			NetFile.WriteLog(mLogFileSpec, formatText, parameters);
+			LJCNetFile.WriteLog(mLogFileSpec, formatText, parameters);
 		}
 
 		// Writes a string format plus cr/lf to the Log file with the current date
 		// and time.
 		private void WriteLogLine(string formatText = null, params object[] parameters)
 		{
-			if (NetString.HasValue(formatText))
+			if (LJC.HasText(formatText))
 			{
 				formatText += "\r\n";
 				WriteLog(formatText, parameters);

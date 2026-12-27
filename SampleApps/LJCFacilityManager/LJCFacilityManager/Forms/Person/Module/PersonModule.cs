@@ -33,7 +33,7 @@ namespace LJCFacilityManager
 			Cursor = Cursors.WaitCursor;
 			InitializeComponent();
 			string errorText = FacilityCommon.CheckDependencies();
-			if (NetString.HasValue(errorText))
+			if (LJC.HasText(errorText))
 			{
 				MessageBox.Show(errorText);
 			}
@@ -244,8 +244,8 @@ namespace LJCFacilityManager
 			// Provides additional Drag features between split LJCTabControls.
 			var _ = new LJCPanelManager(TabSplit, RelatedTabs, TileTabs);
 
-			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+      // Set initial control values.
+      LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\Person.xml";
 
 			// *** Next Statement *** Delete - View
@@ -500,7 +500,7 @@ namespace LJCFacilityManager
 			// Save other values.
 			controlValues.Add("View", mViewInfoPerson.TableID, 0, 0, 0);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -512,7 +512,7 @@ namespace LJCFacilityManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)

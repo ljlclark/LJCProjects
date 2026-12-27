@@ -21,7 +21,7 @@ namespace LJCTransformManager
 		{
 			string retValue = "";
 
-			string fileSpec = "LJCNetCommon.dll";
+			string fileSpec = "LJCLJC.dll";
 			if (!File.Exists(fileSpec))
 			{
 				retValue += $"Dependency '{fileSpec}' is not found.\r\n";
@@ -41,7 +41,7 @@ namespace LJCTransformManager
 		{
 			string retValue = null;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				retValue = "Dependency name is missing.\r\n";
 			}

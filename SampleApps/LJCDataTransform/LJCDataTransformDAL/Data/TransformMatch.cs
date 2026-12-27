@@ -196,7 +196,7 @@ namespace LJCDataTransformDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.
@@ -219,7 +219,7 @@ namespace LJCDataTransformDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.
@@ -242,7 +242,7 @@ namespace LJCDataTransformDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
 				// Case sensitive.

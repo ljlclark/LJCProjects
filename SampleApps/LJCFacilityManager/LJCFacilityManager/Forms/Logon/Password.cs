@@ -169,7 +169,7 @@ namespace LJCFacilityManager
 				}
 			}
 			if (AdminCheckbox.Checked
-				&& NetString.HasValue(UserIDTextbox.Text) == false)
+				&& LJC.HasText(UserIDTextbox.Text) == false)
 			{
 				retValue = false;
 				builder.AppendLine($"  {UserIDLabel.Text}");

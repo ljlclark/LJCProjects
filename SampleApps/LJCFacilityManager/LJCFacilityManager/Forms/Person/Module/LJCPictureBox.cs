@@ -173,7 +173,7 @@ namespace LJCFacilityManager
 
 			filter = "*.jpg|*.jpg|*.png|*.png|*.bmp|*.bmp|All Files(*.*)|*.*";
 			fileSpec = FormCommon.SelectFile(filter, defaultImagePath);
-			if (NetString.HasValue(fileSpec))
+			if (LJC.HasText(fileSpec))
 			{
 				using (Image image = Image.FromFile(fileSpec))
 				{
@@ -198,7 +198,7 @@ namespace LJCFacilityManager
 			filter = "*.jpg|*.jpg|*.png|*.png|*.bmp|*.bmp|All Files(*.*)|*.*";
 			defaultFileSpec = Path.Combine(defaultImagePath, imageFileName);
 			fileSpec = FormCommon.SaveFile(filter, null, defaultFileSpec);
-			if (NetString.HasValue(fileSpec))
+			if (LJC.HasText(fileSpec))
 			{
 				Image.Save(fileSpec);
 			}
@@ -234,7 +234,7 @@ namespace LJCFacilityManager
 			}
 			set
 			{
-				mDefaultImagePath = NetString.InitString(value);
+				mDefaultImagePath = LJCNetString.InitString(value);
 			}
 		}
 		private string mDefaultImagePath;

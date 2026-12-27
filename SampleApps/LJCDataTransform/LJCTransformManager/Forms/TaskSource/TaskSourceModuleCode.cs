@@ -11,7 +11,6 @@ using LJCWinFormControls;
 using LJCNetCommon;
 using LJCDBClientLib;
 using LJCDataTransformDAL;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCTransformManager
 {
@@ -37,7 +36,7 @@ namespace LJCTransformManager
 				foreach (DataProcess record in records)
 				{
 					string description = record.Description;
-					if (!NetString.HasValue(description))
+					if (!LJC.HasText(description))
 					{
 						description = "Missing Description";
 					}
@@ -77,7 +76,7 @@ namespace LJCTransformManager
 					foreach (Step record in records)
 					{
 						string description = record.Description;
-						if (!NetString.HasValue(description))
+						if (!LJC.HasText(description))
 						{
 							description = "Missing Description";
 						}
@@ -145,7 +144,7 @@ namespace LJCTransformManager
 			DataSourceMenuDelete.Text = "&Remove";
 
 			// Set initial control values.
-			NetFile.CreateFolder("ControlValues");
+			LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\TaskSource.xml";
 
 			try
@@ -270,7 +269,7 @@ namespace LJCTransformManager
 					, parent.Width, parent.Height);
 			}
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+			LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -282,7 +281,7 @@ namespace LJCTransformManager
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)

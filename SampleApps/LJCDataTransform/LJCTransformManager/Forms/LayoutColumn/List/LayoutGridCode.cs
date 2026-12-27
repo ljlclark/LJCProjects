@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using LJCWinFormControls;
 using LJCDataTransformDAL;
 using LJCWinFormCommon;
-using LJC = LJCNetCommon.NetCommon;
+using LJCNetCommon;
 
 namespace LJCTransformManager
 {

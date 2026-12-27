@@ -186,7 +186,7 @@ namespace LJCTransformManager
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(SourceNameTextbox.Text))
+			if (!LJC.HasText(SourceNameTextbox.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {SourceNameLabel.Text}");
@@ -279,7 +279,7 @@ namespace LJCTransformManager
 			fileSpec = FormCommon.SelectFile(filter, initialFolder, "*.txt");
 			if (fileSpec != null)
 			{
-				SourceItemNameTextbox.Text = NetFile.GetRelativePath(initialFolder
+				SourceItemNameTextbox.Text = LJCNetFile.GetRelativePath(initialFolder
 					, fileSpec);
 			}
 		}
@@ -408,7 +408,7 @@ namespace LJCTransformManager
 		public string LJCParentName
 		{
 			get { return mParentName; }
-			set { mParentName = NetString.InitString(value); }
+			set { mParentName = LJCNetString.InitString(value); }
 		}
 		private string mParentName;
 
