@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewConditionSet.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -72,7 +73,7 @@ namespace LJCDBViewDAL
 			get { return mBooleanOperator; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mBooleanOperator = ChangedNames.Add(ColumnBooleanOperator, mBooleanOperator, value);
 			}
 		}

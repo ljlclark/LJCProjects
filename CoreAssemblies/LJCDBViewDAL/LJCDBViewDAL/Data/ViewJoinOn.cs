@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewJoinOn.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -99,7 +100,7 @@ namespace LJCDBViewDAL
 			get { return mFromColumnName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFromColumnName = ChangedNames.Add(ColumnFromColumnName, mFromColumnName, value);
 			}
 		}
@@ -113,7 +114,7 @@ namespace LJCDBViewDAL
 			get { return mToColumnName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mToColumnName = ChangedNames.Add(ColumnToColumnName, mToColumnName, value);
 			}
 		}
@@ -126,7 +127,7 @@ namespace LJCDBViewDAL
 			get { return mJoinOnOperator; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mJoinOnOperator = ChangedNames.Add(ColumnJoinOnOperator, mJoinOnOperator, value);
 			}
 		}

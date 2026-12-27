@@ -143,7 +143,7 @@ namespace LJCViewEditor
     // Sets the row stored values.
     private void SetStoredValues(LJCGridRow row, ViewData dataRecord)
     {
-      row.LJCSetInt32(ViewData.ColumnID, dataRecord.ID);
+      row.LJCSetInt64(ViewData.ColumnID, dataRecord.ID);
       row.LJCSetString(ViewData.ColumnName, dataRecord.Name);
     }
     #endregion

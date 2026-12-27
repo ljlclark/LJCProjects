@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewFilter.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -81,7 +82,7 @@ namespace LJCDBViewDAL
 		/// <summary>Gets or sets the ViewDataID value.</summary>
 		//[Required]
 		//[Column("ViewDataID", TypeName="int")]
-		public Int32 ViewDataID
+		public long ViewDataID
 		{
 			get { return mViewDataID; }
 			set
@@ -89,7 +90,7 @@ namespace LJCDBViewDAL
 				mViewDataID = ChangedNames.Add(ColumnViewDataID, mViewDataID, value);
 			}
 		}
-		private Int32 mViewDataID;
+		private long mViewDataID;
 
 		/// <summary>Gets or sets the Name value.</summary>
 		//[Required]
@@ -112,7 +113,7 @@ namespace LJCDBViewDAL
 			get { return mBooleanOperator; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mBooleanOperator = ChangedNames.Add(ColumnBooleanOperator, mBooleanOperator, value);
 			}
 		}

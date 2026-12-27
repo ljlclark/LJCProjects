@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewTable.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -83,7 +84,7 @@ namespace LJCDBViewDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -97,7 +98,7 @@ namespace LJCDBViewDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

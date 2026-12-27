@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewJoin.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -81,7 +82,7 @@ namespace LJCDBViewDAL
 		/// <summary>Gets or sets the ViewDataID value.</summary>
 		//[Required]
 		//[Column("ViewDataID", TypeName="int")]
-		public Int32 ViewDataID
+		public long ViewDataID
 		{
 			get { return mViewDataID; }
 			set
@@ -89,7 +90,7 @@ namespace LJCDBViewDAL
 				mViewDataID = ChangedNames.Add(ColumnViewDataID, mViewDataID, value);
 			}
 		}
-		private Int32 mViewDataID;
+		private long mViewDataID;
 
 		/// <summary>Gets or sets the JoinTableName value.</summary>
 		//[Required]
@@ -99,7 +100,7 @@ namespace LJCDBViewDAL
 			get { return mJoinTableName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mJoinTableName = ChangedNames.Add(PropertyTableName, mJoinTableName, value);
 			}
 		}
@@ -112,7 +113,7 @@ namespace LJCDBViewDAL
 			get { return mJoinType; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mJoinType = ChangedNames.Add(ColumnJoinType, mJoinType, value);
 			}
 		}
@@ -125,7 +126,7 @@ namespace LJCDBViewDAL
 			get { return mTableAlias; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mTableAlias = ChangedNames.Add(ColumnTableAlias, mTableAlias, value);
 			}
 		}

@@ -3,7 +3,6 @@
 // ViewJoinColumns.cs
 using System.Collections.Generic;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -32,7 +31,7 @@ namespace LJCDBViewDAL
 			ViewJoinColumn retValue = null;
 
 			if (id > 0
-				&& NetString.HasValue(name))
+				&& LJC.HasText(name))
 			{
 				retValue = LJCSearchName(name);
 				if (null == retValue)
@@ -108,20 +107,20 @@ namespace LJCDBViewDAL
 		public string LJCErrorText
 		{
 			get { return mErrorText; }
-			set { mErrorText = NetString.InitString(value); }
+			set { mErrorText = LJCNetString.InitString(value); }
 		}
 		private string mErrorText;
 
 		/// <summary>Returns true if there is an ErrorText value.</summary>
 		public bool LJCIsError
 		{
-			get { return NetString.HasValue(LJCErrorText); }
+			get { return LJC.HasText(LJCErrorText); }
 		}
 
 		/// <summary>Returns true if there is no ErrorText.</summary>
 		public bool LJCIsSuccess
 		{
-			get { return !NetString.HasValue(LJCErrorText); }
+			get { return !LJC.HasText(LJCErrorText); }
 		}
 		#endregion
 

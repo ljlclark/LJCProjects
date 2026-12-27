@@ -194,7 +194,7 @@ namespace DataHelper
 
 					if (controlValue != null)
 					{
-						Left = controlValue.Left;
+						Left = (int)controlValue.Left;
 						Top = controlValue.Top;
 						Width = controlValue.Width;
 						Height = controlValue.Height;

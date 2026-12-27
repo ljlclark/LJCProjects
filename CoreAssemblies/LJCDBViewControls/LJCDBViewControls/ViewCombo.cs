@@ -11,9 +11,52 @@ namespace LJCDBViewControls
 	/// <summary>A Combobox for ViewData selection.</summary>
 	public partial class ViewCombo : LJCItemCombo
 	{
-		// Initializes an object instance.
-		/// <include path='items/DefaultConstructor/*' file='../../../CoreUtilities/LJCGenDoc/Common/Data.xml'/>
-		public ViewCombo()
+    #region Properties
+
+    /// <summary>Gets or sets the AllowSelectionChanged value.</summary>
+    public bool LJCAllowSelectionChanged { get; set; }
+
+    /// <summary>Gets or sets the TableName value.</summary>
+    public string LJCTableName
+    {
+      get { return mTableName; }
+      set
+      {
+        mTableName = LJCNetString.InitString(value);
+      }
+    }
+    private string mTableName;
+
+    /// <summary>Gets  or sets the DataConfigName value.</summary>
+    public string LJCDataConfigName
+    {
+      get { return mDataConfigName; }
+      set
+      {
+        mDataConfigName = LJCNetString.InitString(value);
+        if (value != null)
+        {
+          mViewTableManager = Managers.ViewTableManager;
+          mViewDataManager = Managers.ViewDataManager;
+        }
+      }
+    }
+    private string mDataConfigName;
+
+    internal ManagersDbView Managers { get; set; }
+    #endregion
+
+    #region Class Data
+
+    private ViewTableManager mViewTableManager;
+    private ViewDataManager mViewDataManager;
+    #endregion
+
+    #region Constructor Methods
+
+    // Initializes an object instance.
+    /// <include path='items/DefaultConstructor/*' file='../../../CoreUtilities/LJCGenDoc/Common/Data.xml'/>
+    public ViewCombo()
 		{
 			InitializeComponent();
 		}
@@ -32,6 +75,7 @@ namespace LJCDBViewControls
       Managers.SetDbProperties(dbServiceRef, dataConfigName);
       LJCDataConfigName = dataConfigName;
 		}
+    #endregion
 
     #region Methods
 
@@ -77,52 +121,11 @@ namespace LJCDBViewControls
       var retValue = new ViewInfo()
       {
         TableName = LJCTableName,
-        DataID = LJCSelectedItemID()
+        DataID = LJCSelectedItemID(out short dbID)
       };
       return retValue;
     }
 
     #endregion
-
-    #region Properties
-
-    /// <summary>Gets or sets the AllowSelectionChanged value.</summary>
-    public bool LJCAllowSelectionChanged { get; set; }
-
-		/// <summary>Gets or sets the TableName value.</summary>
-		public string LJCTableName
-		{
-			get { return mTableName; }
-			set
-			{
-				mTableName = NetString.InitString(value);
-			}
-		}
-		private string mTableName;
-
-		/// <summary>Gets  or sets the DataConfigName value.</summary>
-		public string LJCDataConfigName
-		{
-			get { return mDataConfigName; }
-			set
-			{
-				mDataConfigName = NetString.InitString(value);
-				if (value != null)
-				{
-					mViewTableManager = Managers.ViewTableManager;
-					mViewDataManager = Managers.ViewDataManager;
-				}
-			}
-		}
-		private string mDataConfigName;
-
-    internal ManagersDbView Managers { get; set; }
-		#endregion
-
-		#region Class Data
-
-		private ViewTableManager mViewTableManager;
-		private ViewDataManager mViewDataManager;
-		#endregion
 	}
 }

@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewJoinColumn.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -118,7 +119,7 @@ namespace LJCDBViewDAL
 			get { return mCaption; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
 			}
 		}
@@ -132,7 +133,7 @@ namespace LJCDBViewDAL
 			get { return mDataTypeName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDataTypeName = ChangedNames.Add(ColumnDataTypeName, mDataTypeName, value);
 			}
 		}
@@ -145,7 +146,7 @@ namespace LJCDBViewDAL
 			get { return mPropertyName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPropertyName = ChangedNames.Add(ColumnPropertyName, mPropertyName, value);
 			}
 		}
@@ -158,7 +159,7 @@ namespace LJCDBViewDAL
 			get { return mRenameAs; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mRenameAs = ChangedNames.Add(ColumnRenameAs, mRenameAs, value);
 			}
 		}
@@ -171,7 +172,7 @@ namespace LJCDBViewDAL
 			get { return mValue; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mValue = ChangedNames.Add(ColumnValue, mValue, value);
 			}
 		}

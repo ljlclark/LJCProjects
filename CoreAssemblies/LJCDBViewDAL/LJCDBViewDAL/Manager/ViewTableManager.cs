@@ -4,7 +4,6 @@
 using LJCDBClientLib;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {

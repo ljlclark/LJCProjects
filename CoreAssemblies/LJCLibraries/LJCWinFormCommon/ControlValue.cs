@@ -43,7 +43,7 @@ namespace LJCWinFormCommon
     public string ControlName { get; set; }
 
     /// <summary>Gets or sets the Left value.</summary>
-    public int Left { get; set; }
+    public long Left { get; set; }
 
     /// <summary>Gets or sets the Top value.</summary>
     public int Top { get; set; }

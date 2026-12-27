@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewCondition.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -80,7 +81,7 @@ namespace LJCDBViewDAL
 			get { return mFirstValue; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mFirstValue = ChangedNames.Add(ColumnFirstValue, mFirstValue, value);
 			}
 		}
@@ -94,7 +95,7 @@ namespace LJCDBViewDAL
 			get { return mSecondValue; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mSecondValue = ChangedNames.Add(ColumnSecondValue, mSecondValue, value);
 			}
 		}
@@ -107,7 +108,7 @@ namespace LJCDBViewDAL
 			get { return mComparisonOperator; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mComparisonOperator = ChangedNames.Add(ColumnComparisonOperator, mComparisonOperator, value);
 			}
 		}

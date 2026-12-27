@@ -409,7 +409,7 @@ namespace LJCViewEditor
     internal Point LJCLocation { get; set; }
 
     // Gets or sets the Parent ID value.
-    internal int LJCParentID { get; set; }
+    internal long LJCParentID { get; set; }
 
     // Gets or sets the Parent name value.
     internal string LJCParentName

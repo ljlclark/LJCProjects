@@ -4,7 +4,6 @@
 using LJCDBClientLib;
 using LJCDBMessage;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {

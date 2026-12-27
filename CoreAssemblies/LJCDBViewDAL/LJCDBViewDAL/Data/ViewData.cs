@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewData.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -68,7 +69,7 @@ namespace LJCDBViewDAL
 		/// <summary>Gets or sets the ID value.</summary>
 		//[Required]
 		//[Column("ID", TypeName="int")]
-		public Int32 ID
+		public long ID
 		{
 			get { return mID; }
 			set
@@ -76,7 +77,7 @@ namespace LJCDBViewDAL
 				mID = ChangedNames.Add(ColumnID, mID, value);
 			}
 		}
-		private Int32 mID;
+		private long mID;
 
 		/// <summary>Gets or sets the ViewTableID value.</summary>
 		//[Required]
@@ -99,7 +100,7 @@ namespace LJCDBViewDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -113,7 +114,7 @@ namespace LJCDBViewDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}

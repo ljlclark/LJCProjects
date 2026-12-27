@@ -5,7 +5,6 @@ using System;
 using LJCNetCommon;
 using LJCDBMessage;
 using LJCDBClientLib;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -71,7 +70,7 @@ namespace LJCDBViewDAL
 
     // Creates the DbRequest object for the specified View.
     /// <include path='items/GetViewRequest2/*' file='Doc/ViewHelper.xml'/>
-    public DbRequest GetViewRequest(string tableName, int viewDataID)
+    public DbRequest GetViewRequest(string tableName, long viewDataID)
     {
       DbRequest retValue = null;
 
@@ -98,13 +97,13 @@ namespace LJCDBViewDAL
     // Gets the ViewGrid columns.
     /// <include file='Doc/ViewHelper.xml'
     ///  path='items/GetGridColumns/*'/>
-    public LJCDataColumns GetGridColumns(int viewDataID)
+    public LJCDataColumns GetGridColumns(long viewDataID)
     {
       return Managers.ViewGridColumnManager.GetGridColumns(viewDataID);
     }
 
     // Creates the DbRequest Columns.
-    private void GetViewColumns(int viewDataID, DbRequest dbRequest)
+    private void GetViewColumns(long viewDataID, DbRequest dbRequest)
     {
       // Retrieve LJCDataColumns directly.
       dbRequest.Columns
@@ -113,7 +112,7 @@ namespace LJCDBViewDAL
     }
 
     // Creates the DbRequest Filters.
-    private void GetViewFilters(int viewDataID, DbRequest dbRequest)
+    private void GetViewFilters(long viewDataID, DbRequest dbRequest)
     {
       var viewFilters
         = Managers.ViewFilterManager.LoadWithParentID(viewDataID);
@@ -153,7 +152,7 @@ namespace LJCDBViewDAL
     }
 
     // Creates the DbRequest Joins.
-    private void GetViewJoins(int viewDataID, DbRequest dbRequest)
+    private void GetViewJoins(long viewDataID, DbRequest dbRequest)
     {
       var viewJoins = Managers.ViewJoinManager.LoadWithParentID(viewDataID);
       if (LJC.HasListItems(viewJoins))
@@ -187,7 +186,7 @@ namespace LJCDBViewDAL
     }
 
     // Creates the DbRequest OrderBys.
-    private void GetViewOrderBys(int viewDataID, DbRequest dbRequest)
+    private void GetViewOrderBys(long viewDataID, DbRequest dbRequest)
     {
       var viewOrderBys
         = Managers.ViewOrderByManager.LoadWithParentID(viewDataID);
@@ -549,7 +548,7 @@ namespace LJCDBViewDAL
     }
 
     // Saves the ViewColumns from the specified DbRequest object.
-    private ViewColumns SaveRequestColumns(int viewDataID, DbRequest dbRequest)
+    private ViewColumns SaveRequestColumns(long viewDataID, DbRequest dbRequest)
     {
       ViewColumns retValue = null;
 
@@ -653,7 +652,7 @@ namespace LJCDBViewDAL
     }
 
     // Saves the ViewFilters from the specified DbRequest object.
-    private ViewFilters SaveRequestFilters(int viewDataID, DbRequest dbRequest)
+    private ViewFilters SaveRequestFilters(long viewDataID, DbRequest dbRequest)
     {
       ViewFilters retValue = null;
 
@@ -761,7 +760,7 @@ namespace LJCDBViewDAL
     }
 
     // Saves the ViewJoins from the specified DbRequest object.
-    private ViewJoins SaveRequestJoins(int viewDataID, DbRequest dbRequest)
+    private ViewJoins SaveRequestJoins(long viewDataID, DbRequest dbRequest)
     {
       ViewJoins retValue = null;
 
@@ -855,7 +854,7 @@ namespace LJCDBViewDAL
     #region Check Params Private Methods
 
     // Checks the Column values.
-    private bool CheckColumnParams(int viewDataID, DbRequest dbRequest)
+    private bool CheckColumnParams(long viewDataID, DbRequest dbRequest)
     {
       string errorText;
       bool retValue = true;
@@ -912,7 +911,7 @@ namespace LJCDBViewDAL
     }
 
     // Checks the Filter values.
-    private bool CheckFilterParams(int viewDataID, DbRequest dbRequest)
+    private bool CheckFilterParams(long viewDataID, DbRequest dbRequest)
     {
       string errorText;
       bool retValue = true;
@@ -969,7 +968,7 @@ namespace LJCDBViewDAL
     }
 
     // Checks the Join values.
-    private bool CheckJoinParams(int viewDataID, DbRequest dbRequest)
+    private bool CheckJoinParams(long viewDataID, DbRequest dbRequest)
     {
       string errorText;
       bool retValue = true;
@@ -1017,7 +1016,7 @@ namespace LJCDBViewDAL
         errorText = "ViewHelper.SaveRequestTable - dbRequest is null.";
         throw new ArgumentException(errorText);
       }
-      if (!NetString.HasValue(dbRequest.TableName))
+      if (!LJC.HasText(dbRequest.TableName))
       {
         errorText = "ViewHelper.SaveRequestTable - dbRequest table name is missing.";
         throw new ArgumentException(errorText);

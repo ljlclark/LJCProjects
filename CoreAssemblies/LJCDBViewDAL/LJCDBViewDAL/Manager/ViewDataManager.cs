@@ -5,7 +5,6 @@ using LJCDBClientLib;
 using LJCDBMessage;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -64,7 +63,7 @@ namespace LJCDBViewDAL
 
     // Retrieve the record by ID.
     /// <include path='items/RetrieveWithID/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public ViewData RetrieveWithID(int id, List<string> propertyNames = null)
+    public ViewData RetrieveWithID(long id, List<string> propertyNames = null)
     {
       ViewData retValue;
 
@@ -97,7 +96,7 @@ namespace LJCDBViewDAL
 
     // Gets the ID key record.
     /// <include path='items/GetIDKey/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public LJCDataColumns GetIDKey(int id)
+    public LJCDataColumns GetIDKey(long id)
     {
       var retValue = new LJCDataColumns()
       {

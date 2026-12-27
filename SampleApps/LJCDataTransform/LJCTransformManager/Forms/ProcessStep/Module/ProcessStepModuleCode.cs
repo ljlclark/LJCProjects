@@ -185,7 +185,7 @@ namespace LJCTransformManager
 						if (parent != null
 								&& parent.GetType().Name != Name)
 						{
-							parent.Left = controlValue.Left;
+							parent.Left = (int)controlValue.Left;
 							parent.Top = controlValue.Top;
 							parent.Width = controlValue.Width;
 							parent.Height = controlValue.Height;

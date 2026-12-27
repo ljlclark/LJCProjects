@@ -522,7 +522,7 @@ namespace LJCFacilityManager
 
 					if (controlValue != null)
 					{
-						parent.Left = controlValue.Left;
+						parent.Left = (int)controlValue.Left;
 						parent.Top = controlValue.Top;
 						parent.Width = controlValue.Width;
 						parent.Height = controlValue.Height;
@@ -541,7 +541,7 @@ namespace LJCFacilityManager
 					controlValue = ControlValues.LJCSearchName("View");
 					if (controlValue != null)
 					{
-						mViewInfoPerson.TableID = controlValue.Left;
+						mViewInfoPerson.TableID = (int)controlValue.Left;
 					}
 				}
 			}

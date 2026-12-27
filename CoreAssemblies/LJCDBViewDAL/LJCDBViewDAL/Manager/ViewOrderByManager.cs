@@ -4,7 +4,6 @@
 using LJCDBClientLib;
 using LJCDBMessage;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -40,7 +39,7 @@ namespace LJCDBViewDAL
 
     // Retrieves a collection of Data records for the specified parent ID.
     /// <include path='items/LoadWithParentID/*' file='Doc/ViewOrderByManager.xml'/>
-    public ViewOrderBys LoadWithParentID(int viewDataID)
+    public ViewOrderBys LoadWithParentID(long viewDataID)
     {
       ViewOrderBys retValue;
 
@@ -112,7 +111,7 @@ namespace LJCDBViewDAL
 
     // Gets the ID key record.
     /// <include path='items/GetIDKey/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public LJCDataColumns GetParentKey(int id)
+    public LJCDataColumns GetParentKey(long id)
     {
       var retValue = new LJCDataColumns()
       {

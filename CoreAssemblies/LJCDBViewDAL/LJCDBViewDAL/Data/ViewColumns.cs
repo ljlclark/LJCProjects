@@ -3,7 +3,6 @@
 // ViewColumns.cs
 using System.Collections.Generic;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -32,7 +31,7 @@ namespace LJCDBViewDAL
 			ViewColumn retValue = null;
 
 			if (id > 0
-				&& NetString.HasValue(name))
+				&& LJC.HasText(name))
 			{
 				retValue = LJCSearchName(name);
 				if (null == retValue)

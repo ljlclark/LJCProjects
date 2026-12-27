@@ -37,7 +37,8 @@
     <Reference Include="LJCDBViewDAL">
       <HintPath>..\External\LJCDBViewDAL.dll</HintPath>
     </Reference>
-    <Reference Include="LJCNetCommon">
+    <Reference Include="LJCNetCommon, Version=2.2.521.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\LJCNetCommon.dll</HintPath>
     </Reference>
     <Reference Include="LJCViewEditor">

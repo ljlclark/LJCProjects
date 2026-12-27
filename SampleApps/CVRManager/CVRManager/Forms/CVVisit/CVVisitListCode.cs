@@ -164,7 +164,7 @@ namespace CVRManager
 
 					if (controlValue != null)
 					{
-						Left = controlValue.Left;
+						Left = (int)controlValue.Left;
 						Top = controlValue.Top;
 						Width = controlValue.Width;
 						Height = controlValue.Height;
@@ -176,7 +176,7 @@ namespace CVRManager
 					controlValue = ControlValues.LJCSearchName("Facility");
 					if (controlValue != null)
 					{
-						mFacilityID = controlValue.Left;
+						mFacilityID = (int)controlValue.Left;
 						FacilityCombo.LJCSetByItemID(mFacilityID, 0);
 					}
 				}

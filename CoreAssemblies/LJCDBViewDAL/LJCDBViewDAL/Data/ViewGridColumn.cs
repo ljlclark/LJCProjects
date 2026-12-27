@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewGridColumn.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -106,7 +107,7 @@ namespace LJCDBViewDAL
 			get { return mCaption; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
 			}
 		}

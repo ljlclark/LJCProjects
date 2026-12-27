@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewColumn.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -87,7 +88,7 @@ namespace LJCDBViewDAL
 		/// <summary>Gets or sets the ViewDataID value.</summary>
 		//[Required]
 		//[Column("ViewDataID", TypeName="int")]
-		public Int32 ViewDataID
+		public long ViewDataID
 		{
 			get { return mViewDataID; }
 			set
@@ -95,7 +96,7 @@ namespace LJCDBViewDAL
 				mViewDataID = ChangedNames.Add(ColumnViewDataID, mViewDataID, value);
 			}
 		}
-		private Int32 mViewDataID;
+		private long mViewDataID;
 
 		/// <summary>Gets or sets the Sequence value.</summary>
 		//[Column("Sequence", TypeName="int")]
@@ -117,7 +118,7 @@ namespace LJCDBViewDAL
 			get { return mColumnName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mColumnName = ChangedNames.Add(ColumnColumnName, mColumnName, value);
 			}
 		}
@@ -130,7 +131,7 @@ namespace LJCDBViewDAL
 			get { return mPropertyName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mPropertyName = ChangedNames.Add(ColumnPropertyName, mPropertyName, value);
 			}
 		}
@@ -143,7 +144,7 @@ namespace LJCDBViewDAL
 			get { return mRenameAs; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mRenameAs = ChangedNames.Add(ColumnRenameAs, mRenameAs, value);
 			}
 		}
@@ -156,7 +157,7 @@ namespace LJCDBViewDAL
 			get { return mCaption; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCaption = ChangedNames.Add(ColumnCaption, mCaption, value);
 			}
 		}
@@ -170,7 +171,7 @@ namespace LJCDBViewDAL
 			get { return mDataTypeName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDataTypeName = ChangedNames.Add(ColumnDataTypeName, mDataTypeName, value);
 			}
 		}
@@ -183,7 +184,7 @@ namespace LJCDBViewDAL
 			get { return mValue; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mValue = ChangedNames.Add(ColumnValue, mValue, value);
 			}
 		}

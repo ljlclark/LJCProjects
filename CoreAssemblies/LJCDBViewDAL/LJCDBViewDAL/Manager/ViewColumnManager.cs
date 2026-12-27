@@ -5,7 +5,6 @@ using LJCDBClientLib;
 using LJCDBMessage;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -53,7 +52,7 @@ namespace LJCDBViewDAL
 
     // Retrieves a LJCDataColumns collection for the specified parent ID.
     /// <include path='items/LoadDbColumnsWithParentID/*' file='Doc/ViewColumnManager.xml'/>
-    public LJCDataColumns LoadDbColumnsWithParentID(int viewDataID, string tableName)
+    public LJCDataColumns LoadDbColumnsWithParentID(long viewDataID, string tableName)
     {
       DbResult viewColumnResult;
       LJCDataColumns retValue;
@@ -120,7 +119,7 @@ namespace LJCDBViewDAL
 
     // Retrieves the record with the unique key.
     /// <include path='items/RetrieveWithUniqueKey/*' file='Doc/ViewColumnManager.xml'/>
-    public ViewColumn RetrieveWithUniqueKey(int viewDataID, string columnName)
+    public ViewColumn RetrieveWithUniqueKey(long viewDataID, string columnName)
     {
       var keyColumns = UniqueKey(viewDataID, columnName);
       var retValue = Retrieve(keyColumns);
@@ -143,7 +142,7 @@ namespace LJCDBViewDAL
 
     // Gets the ID key record.
     /// <include path='items/ParentIDKey/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public LJCDataColumns ParentIDKey(int parentID)
+    public LJCDataColumns ParentIDKey(long parentID)
     {
       var retValue = new LJCDataColumns()
       {
@@ -154,7 +153,7 @@ namespace LJCDBViewDAL
 
     // Gets the ID key record.
     /// <include path='items/UniqueKey/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public LJCDataColumns UniqueKey(int parentID, string name)
+    public LJCDataColumns UniqueKey(long parentID, string name)
     {
       var retValue = new LJCDataColumns()
       {

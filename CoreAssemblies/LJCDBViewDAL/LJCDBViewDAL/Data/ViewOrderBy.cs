@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // ViewOrderBy.cs
 using LJCDBClientLib;
+using LJCDBMessage;
 using LJCNetCommon;
 using System;
 
@@ -99,7 +100,7 @@ namespace LJCDBViewDAL
 			get { return mColumnName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mColumnName = ChangedNames.Add(ColumnColumnName, mColumnName, value);
 			}
 		}

@@ -8,7 +8,7 @@ namespace LJCDBViewControls
 	public class ViewInfo
 	{
 		// Gets or sets the View DataID.
-		public int DataID { get; set; }
+		public long DataID { get; set; }
 
     // Gets or sets the View TableID.
     public int TableID { get; set; }

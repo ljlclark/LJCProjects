@@ -69,7 +69,8 @@
     <Reference Include="LJCWinFormCommon">
       <HintPath>..\External\LJCWinFormCommon.dll</HintPath>
     </Reference>
-    <Reference Include="LJCWinFormControls">
+    <Reference Include="LJCWinFormControls, Version=2.2.521.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\LJCWinFormControls.dll</HintPath>
     </Reference>
     <Reference Include="System" />

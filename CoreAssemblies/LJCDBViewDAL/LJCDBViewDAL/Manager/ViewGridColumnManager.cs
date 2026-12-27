@@ -5,7 +5,6 @@ using LJCDBClientLib;
 using LJCDBMessage;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDBViewDAL
 {
@@ -37,7 +36,7 @@ namespace LJCDBViewDAL
 
     // Loads a collection of data records ordered by Sequence.
     /// <include path='items/LoadWithViewIDBySequence/*' file='Doc/ViewGridColumnManager.xml'/>
-    public ViewGridColumns LoadWithViewIDBySequence(int viewDataID)
+    public ViewGridColumns LoadWithViewIDBySequence(long viewDataID)
     {
       ViewGridColumns retValue;
 
@@ -116,7 +115,7 @@ namespace LJCDBViewDAL
 
     // Get the ViewDataID key record.
     /// <include path='items/GetViewDataIDKey/*' file='Doc/ViewGridColumnManager.xml'/>
-    public LJCDataColumns GetViewDataIDKey(int viewDataID)
+    public LJCDataColumns GetViewDataIDKey(long viewDataID)
     {
       var retValue = new LJCDataColumns()
       {
@@ -197,7 +196,7 @@ namespace LJCDBViewDAL
 
     // Retrieves the grid Columns definition.
     /// <include path='items/GetGridColumns/*' file='Doc/ViewGridColumnManager.xml'/>
-    public LJCDataColumns GetGridColumns(int viewDataID)
+    public LJCDataColumns GetGridColumns(long viewDataID)
     {
       LJCDataColumns retValue = null;
 

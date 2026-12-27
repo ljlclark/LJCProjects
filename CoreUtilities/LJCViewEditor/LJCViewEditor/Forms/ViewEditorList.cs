@@ -1337,7 +1337,7 @@ namespace LJCViewEditor
     #region Properties
 
     /// <summary>The ViewData ID value.</summary>
-    public int StartupViewDataID { get; set; }
+    public long StartupViewDataID { get; set; }
 
     // The DataConfig name.
     internal string DataConfigName { get; set; }
