@@ -78,14 +78,14 @@ namespace LJCRegionDAL
 
     // Creates the KeyItem object.
     /// <include path='items/GetKeyItem/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public KeyItem GetKeyItem(string propertyName, long id)
+    public LJCKeyItem GetKeyItem(string propertyName, long id)
     {
-      KeyItem retValue = null;
+      LJCKeyItem retValue = null;
 
       var record = RetrieveWithID((int)id);
       if (record != null)
       {
-        retValue = new KeyItem
+        retValue = new LJCKeyItem
         {
           Description = record.Name,
           ID = id,

@@ -41,20 +41,20 @@ namespace LJCUnitMeasure
 			mUnitCategoryComboCode = new UnitCategoryComboCode(Managers, this);
 			mUnitMeasureGridCode = new UnitMeasureGridCode(this);
 
-			// Testing
-			//int gallonsMeasureID = 14;
-			//int litersMeasureID = 36;
-			//var unitConversion
-			//	= Managers.UnitConversionManager.RetrieveWithIDs(gallonsMeasureID
-			//	, litersMeasureID);
-			//if (unitConversion != null)
-			//{
-			//	var value = unitConversion.ConvertUnit(1.5);
-			//}
+      // Testing
+      //int gallonsMeasureID = 14;
+      //int litersMeasureID = 36;
+      //var unitConversion
+      //	= Managers.UnitConversionManager.RetrieveWithIDs(gallonsMeasureID
+      //	, litersMeasureID);
+      //if (unitConversion != null)
+      //{
+      //	var value = unitConversion.ConvertUnit(1.5);
+      //}
 
-			// Set initial control values.
-			NetFile.CreateFolder("ExportFiles");
-			NetFile.CreateFolder("ControlValues");
+      // Set initial control values.
+      LJCNetFile.CreateFolder("ExportFiles");
+      LJCNetFile.CreateFolder("ControlValues");
 			mControlValuesFileName = @"ControlValues\UnitMeasure.xml";
 
 			BackColor = mSettings.BeginColor;
@@ -129,7 +129,7 @@ namespace LJCUnitMeasure
 			// Save Window values.
 			controlValues.Add(Name, Left, Top, Width, Height);
 
-			NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
 				, mControlValuesFileName);
 		}
 
@@ -140,7 +140,7 @@ namespace LJCUnitMeasure
 
 			if (File.Exists(mControlValuesFileName))
 			{
-				ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+				ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
 					, mControlValuesFileName) as ControlValues;
 
 				if (ControlValues != null)
@@ -256,7 +256,7 @@ namespace LJCUnitMeasure
 		internal string LJCHelpFile
 		{
 			get { return mHelpFile; }
-			set { mHelpFile = NetString.InitString(value); }
+			set { mHelpFile = LJCNetString.InitString(value); }
 		}
 		private string mHelpFile;
 
@@ -264,7 +264,7 @@ namespace LJCUnitMeasure
 		internal string LJCHelpPageList
 		{
 			get { return mHelpPageList; }
-			set { mHelpPageList = NetString.InitString(value); }
+			set { mHelpPageList = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageList;
 
@@ -272,7 +272,7 @@ namespace LJCUnitMeasure
 		internal string LJCHelpPageDetail
 		{
 			get { return mHelpPageDetail; }
-			set { mHelpPageDetail = NetString.InitString(value); }
+			set { mHelpPageDetail = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageDetail;
 

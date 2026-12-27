@@ -116,7 +116,7 @@ namespace LJCUnitMeasureDAL
 			get { return mExpression; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mExpression = ChangedNames.Add(ColumnExpression, mExpression, value);
 			}
 		}

@@ -99,7 +99,7 @@ namespace LJCRegionDAL
       get { return mName; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mName = ChangedNames.Add(ColumnName, mName, value);
       }
     }
@@ -112,7 +112,7 @@ namespace LJCRegionDAL
       get { return mDescription; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
       }
     }
@@ -125,7 +125,7 @@ namespace LJCRegionDAL
       get { return mZoneType; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mZoneType = ChangedNames.Add(ColumnZoneType, mZoneType, value);
       }
     }
@@ -138,7 +138,7 @@ namespace LJCRegionDAL
       get { return mContact; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mContact = ChangedNames.Add(ColumnContact, mContact, value);
       }
     }

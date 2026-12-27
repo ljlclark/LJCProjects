@@ -200,7 +200,7 @@ namespace LJCRegionManager
       builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameTextbox.Text))
+      if (!LJC.HasText(NameTextbox.Text))
       {
         retVal = false;
         builder.AppendLine("  {NameLabel.Text}");
@@ -303,7 +303,7 @@ namespace LJCRegionManager
     public string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 
@@ -317,7 +317,7 @@ namespace LJCRegionManager
     public string LJCHelpFileName
     {
       get { return mHelpFileName; }
-      set { mHelpFileName = NetString.InitString(value); }
+      set { mHelpFileName = LJCNetString.InitString(value); }
     }
     private string mHelpFileName;
 
@@ -325,7 +325,7 @@ namespace LJCRegionManager
     public string LJCHelpPageName
     {
       get { return mHelpPageName; }
-      set { mHelpPageName = NetString.InitString(value); }
+      set { mHelpPageName = LJCNetString.InitString(value); }
     }
     private string mHelpPageName;
     #endregion

@@ -43,12 +43,12 @@ namespace LJCRegionItem
     /// <param name="propertyName">The Parent DataColumn PropertyName.</param>
     /// <param name="staticKey">true if a StaticKey; otherwise, false.</param>
     /// <returns>The KeyItem object.</returns>
-    public KeyItem KeyItem(LJCDataColumns dataColumns, string propertyName
+    public LJCKeyItem KeyItem(LJCDataColumns dataColumns, string propertyName
       , bool staticKey = false)
     {
-      KeyItem retValue = null;
+      LJCKeyItem retValue = null;
 
-      int id = dataColumns.LJCGetInt32(propertyName);
+      int id = dataColumns.LJCInt32(propertyName);
       if (id > 0)
       {
         var manager = mRegionManagers.RegionDataManager;
@@ -70,8 +70,8 @@ namespace LJCRegionItem
       get { return mDataConfigName; }
       set
       {
-        mDataConfigName = NetString.InitString(value);
-        if (!NetString.HasValue(mDataConfigName))
+        mDataConfigName = LJCNetString.InitString(value);
+        if (!LJC.HasText(mDataConfigName))
         {
           throw new NullReferenceException("DataConfigName is null.");
         }

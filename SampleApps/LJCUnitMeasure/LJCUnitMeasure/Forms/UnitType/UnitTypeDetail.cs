@@ -182,12 +182,12 @@ namespace LJCUnitMeasure
 			builder = new StringBuilder(64);
 			builder.AppendLine("Invalid or Missing Data:");
 
-			if (!NetString.HasValue(CodeText.Text))
+			if (!LJC.HasText(CodeText.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {CodeLabel.Text}");
 			}
-			if (!NetString.HasValue(NameText.Text))
+			if (!LJC.HasText(NameText.Text))
 			{
 				retValue = false;
 				builder.AppendLine($"  {NameLabel.Text}");
@@ -298,7 +298,7 @@ namespace LJCUnitMeasure
 		public string LJCHelpFileName
 		{
 			get { return mHelpFileName; }
-			set { mHelpFileName = NetString.InitString(value); }
+			set { mHelpFileName = LJCNetString.InitString(value); }
 		}
 		private string mHelpFileName;
 
@@ -306,7 +306,7 @@ namespace LJCUnitMeasure
 		public string LJCHelpPageName
 		{
 			get { return mHelpPageName; }
-			set { mHelpPageName = NetString.InitString(value); }
+			set { mHelpPageName = LJCNetString.InitString(value); }
 		}
 		private string mHelpPageName;
 

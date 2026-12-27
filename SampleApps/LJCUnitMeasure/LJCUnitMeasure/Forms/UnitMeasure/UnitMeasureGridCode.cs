@@ -8,7 +8,6 @@ using LJCNetCommon;
 using LJCUnitMeasureDAL;
 using LJCWinFormCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCUnitMeasure
 {

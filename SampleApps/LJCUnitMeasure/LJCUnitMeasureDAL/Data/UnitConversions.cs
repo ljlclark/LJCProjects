@@ -4,7 +4,6 @@
 using System.Collections.Generic;
 using System.Xml.Serialization;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCUnitMeasureDAL
 {
@@ -23,11 +22,11 @@ namespace LJCUnitMeasureDAL
 		{
 			UnitConversions retValue;
 
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			retValue = NetCommon.XmlDeserialize(typeof(UnitConversions), fileSpec)
+			retValue = LJC.XmlDeserialize(typeof(UnitConversions), fileSpec)
 				as UnitConversions;
 			return retValue;
 		}
@@ -70,7 +69,7 @@ namespace LJCUnitMeasureDAL
 			UnitConversion retValue = null;
 
 			if (fromUnitID > 0 && toUnitID > 0
-				&& NetString.HasValue(expression))
+				&& LJC.HasText(expression))
 			{
 				retValue = LJCSearch(fromUnitID, toUnitID);
 				if (null == retValue)
@@ -112,11 +111,11 @@ namespace LJCUnitMeasureDAL
 		/// <include path='items/LJCSerialize/*' file='../../../CoreUtilities/LJCGenDoc/Common/Collection.xml'/>
 		public void LJCSerialize(string fileSpec = null)
 		{
-			if (!NetString.HasValue(fileSpec))
+			if (!LJC.HasText(fileSpec))
 			{
 				fileSpec = LJCDefaultFileName;
 			}
-			NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
 		}
 		#endregion
 

@@ -5,7 +5,6 @@ using System.Windows.Forms;
 using LJCNetCommon;
 using LJCUnitMeasureDAL;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCUnitMeasure
 {

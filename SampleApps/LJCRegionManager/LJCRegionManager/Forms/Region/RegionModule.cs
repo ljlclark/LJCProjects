@@ -10,7 +10,6 @@ using LJCNetCommon;
 using LJCRegionDAL;
 using LJCWinFormCommon;
 using LJCWinFormControls;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCRegionManager
 {
@@ -32,7 +31,7 @@ namespace LJCRegionManager
       Cursor = Cursors.WaitCursor;
       InitializeComponent();
       string errorText = CheckDependencies();
-      if (NetString.HasValue(errorText))
+      if (LJC.HasText(errorText))
       {
         MessageBox.Show(errorText);
       }
@@ -63,7 +62,7 @@ namespace LJCRegionManager
     {
       string retValue = null;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         retValue = $"{fileTypeName} name is missing.";
       }
@@ -101,7 +100,8 @@ namespace LJCRegionManager
         {
           RegionCombo.Items.Add(regionData);
         }
-        if (LJCRegionID < 1 && !NetString.HasValue(LJCRegionName))
+        if (LJCRegionID < 1
+          && !LJC.HasText(LJCRegionName))
         {
           RegionCombo.SelectedIndex = RegionCombo.Items.Count - 1;
         }
@@ -145,7 +145,7 @@ namespace LJCRegionManager
       Cursor = Cursors.WaitCursor;
       ProvinceGrid.LJCRowsClear();
 
-      if (NetString.HasValue(RegionCombo.Text)
+      if (LJC.HasText(RegionCombo.Text)
         && RegionCombo.SelectedItem is RegionData regionData)
       {
         var keyColumns = new LJCDataColumns()
@@ -1174,7 +1174,7 @@ namespace LJCRegionManager
       }
 
       // Set initial control values.
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ControlValues");
       mControlValuesFileName = @"ControlValues\Region.xml";
 
       ProvinceToolPanel.BackColor = mSettings.BeginColor;
@@ -1244,7 +1244,7 @@ namespace LJCRegionManager
 
       if (File.Exists(mControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , mControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -1296,7 +1296,7 @@ namespace LJCRegionManager
           , parent.Width, parent.Height);
       }
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , mControlValuesFileName);
     }
 

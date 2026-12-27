@@ -79,14 +79,14 @@ namespace LJCRegionDAL
 
     // Creates the KeyItem object.
     /// <include path='items/GetKeyItem/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public KeyItem GetKeyItem(string propertyName, long id)
+    public LJCKeyItem GetKeyItem(string propertyName, long id)
     {
-      KeyItem retValue = null;
+      LJCKeyItem retValue = null;
 
       var record = RetrieveWithID((int)id);
       if (record != null)
       {
-        retValue = new KeyItem
+        retValue = new LJCKeyItem
         {
           Description = record.Name,
           ID = id,
@@ -101,15 +101,15 @@ namespace LJCRegionDAL
 
     // Creates the KeyItems collection.
     /// <include path='items/GetKeyItems/*' file='../../../CoreUtilities/LJCGenDoc/Common/Manager.xml'/>
-    public KeyItems GetKeyItems(string propertyName
+    public LJCKeyItems GetKeyItems(string propertyName
       , LJCDataColumns keyColumns = null)
     {
-      KeyItems retValue = null;
+      LJCKeyItems retValue = null;
 
       var records = Load(keyColumns);
       if (records != null)
       {
-        retValue = new KeyItems();
+        retValue = new LJCKeyItems();
         foreach (RegionData record in records)
         {
           retValue.Add(propertyName, record.ID, record.Name

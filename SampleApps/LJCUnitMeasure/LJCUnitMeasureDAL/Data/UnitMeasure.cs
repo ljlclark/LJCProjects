@@ -127,7 +127,7 @@ namespace LJCUnitMeasureDAL
 			get { return mCode; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mCode = ChangedNames.Add(ColumnCode, mCode, value);
 			}
 		}
@@ -141,7 +141,7 @@ namespace LJCUnitMeasureDAL
 			get { return mName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mName = ChangedNames.Add(ColumnName, mName, value);
 			}
 		}
@@ -154,7 +154,7 @@ namespace LJCUnitMeasureDAL
 			get { return mAltName; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mAltName = ChangedNames.Add(ColumnAltName, mAltName, value);
 			}
 		}
@@ -180,7 +180,7 @@ namespace LJCUnitMeasureDAL
 			get { return mDescription; }
 			set
 			{
-				value = NetString.InitString(value);
+				value = LJCNetString.InitString(value);
 				mDescription = ChangedNames.Add(ColumnDescription, mDescription, value);
 			}
 		}
@@ -262,10 +262,10 @@ namespace LJCUnitMeasureDAL
 		{
 			int retValue;
 
-			retValue = NetCommon.CompareNull(x, y);
+			retValue = LJC.CompareNull(x, y);
 			if (-2 == retValue)
 			{
-				retValue = NetCommon.CompareNull(x.Name, y.Name);
+				retValue = LJC.CompareNull(x.Name, y.Name);
 				if (-2 == retValue)
 				{
 					// Case sensitive.
