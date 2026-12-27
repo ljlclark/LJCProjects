@@ -325,7 +325,7 @@ namespace LJCViewEditor
     private string mHelpPageName;
 
     // Gets or sets the ID value.
-    internal int LJCID { get; set; }
+    internal long LJCID { get; set; }
 
     // Gets the IsUpdate value.
     internal bool LJCIsUpdate { get; private set; }

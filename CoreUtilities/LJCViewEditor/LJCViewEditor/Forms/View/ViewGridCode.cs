@@ -116,7 +116,7 @@ namespace LJCViewEditor
         ViewEditorList.Cursor = Cursors.WaitCursor;
         foreach (LJCGridRow row in ViewGrid.Rows)
         {
-          var rowID = row.LJCGetInt32(ViewData.ColumnID);
+          var rowID = row.LJCGetInt64(ViewData.ColumnID);
           if (rowID == dataRecord.ID)
           {
             // LJCSetCurrentRow sets the LJCAllowSelectionChange property.
@@ -179,7 +179,7 @@ namespace LJCViewEditor
       if (ViewGrid.CurrentRow is LJCGridRow row)
       {
         // Data from list items.
-        int id = row.LJCGetInt32(ViewData.ColumnID);
+        long id = row.LJCGetInt64(ViewData.ColumnID);
         string tableName = ViewEditorList.TableCombo.Text;
         var viewTable = TableManager.RetrieveWithUniqueKey(tableName);
 
@@ -218,7 +218,7 @@ namespace LJCViewEditor
       {
         var keyColumns = new LJCDataColumns()
         {
-          { ViewData.ColumnID, row.LJCGetInt32(ViewData.ColumnID) }
+          { ViewData.ColumnID, row.LJCGetInt64(ViewData.ColumnID) }
         };
         ViewManager.Delete(keyColumns);
         if (0 == ViewManager.AffectedCount)
@@ -241,11 +241,11 @@ namespace LJCViewEditor
     internal void DoRefresh()
     {
       ViewEditorList.Cursor = Cursors.WaitCursor;
-      int id = 0;
+      long id = 0;
       if (ViewGrid.CurrentRow is LJCGridRow row)
       {
         // Save the original row.
-        id = row.LJCGetInt32(ViewData.ColumnID);
+        id = row.LJCGetInt64(ViewData.ColumnID);
       }
       ViewGrid.Rows.Clear();
       DataRetrieve(false);
