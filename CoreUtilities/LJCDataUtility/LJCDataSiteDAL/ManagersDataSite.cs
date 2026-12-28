@@ -15,7 +15,7 @@ namespace LJCDataSiteDAL
     /// <include path='members/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public ManagersDataSite()
     {
-      mArgError = new ArgError("LJCDataUtility.ManagersDataSite");
+      mArgError = new LJCArgError("LJCDataUtility.ManagersDataSite");
     }
 
     /// <summary>
@@ -83,19 +83,19 @@ namespace LJCDataSiteDAL
         mArgError.MethodName = methodName;
         var message = $"Param {argument} must be greater than zero.\r\n";
         mArgError.Add(message);
-        NetString.ThrowArgError(mArgError.ToString());
+        LJCNetString.ThrowArgError(mArgError.ToString());
       }
     }
 
     // Throws a Name error if name is missing.
     private void NameError(string name, string methodName, string argument)
     {
-      if (!NetString.HasValue(name))
+      if (!LJC.HasText(name))
       {
         mArgError.MethodName = methodName;
         var message = $"Param {argument} must not be null.\r\n";
         mArgError.Add(message);
-        NetString.ThrowArgError(mArgError.ToString());
+        LJCNetString.ThrowArgError(mArgError.ToString());
       }
     }
     #endregion
@@ -150,7 +150,7 @@ namespace LJCDataSiteDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private DbServiceRef mDbServiceRef;
     private string mDataConfigName;
     #endregion

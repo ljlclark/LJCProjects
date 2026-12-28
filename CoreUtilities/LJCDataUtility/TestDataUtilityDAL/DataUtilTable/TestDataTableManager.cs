@@ -19,7 +19,7 @@ namespace TestDataUtilityDAL
     ///  path='members/Constructor/*'/>
     public TestDataTableManager()
     {
-      TestCommon = new TestCommon("TestDataTableManager");
+      TestCommon = new LJCTestCommon("TestDataTableManager");
       Run();
     }
     #endregion
@@ -682,7 +682,7 @@ namespace TestDataUtilityDAL
     #region Properties
 
     // Gets or sets the TestCommon reference.
-    private TestCommon TestCommon { get; set; }
+    private LJCTestCommon TestCommon { get; set; }
     #endregion
   }
 }

@@ -29,10 +29,10 @@ namespace LJCDataUtility
     // Creates the HTML Table document from a DataObject.
     /// <include path='members/DataHTML/*' file='Doc/GenHTMLTable.xml'/>
     internal string DataHTML(List<object> dataObjects
-      , string heading, List<string> propertyNames, TextState textState)
+      , string heading, List<string> propertyNames, LJCTextState textState)
     {
       // GetText Method Begin
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Create custom beginning of document.
       var text = CreateHTMLDocBegin(textState);
@@ -60,9 +60,9 @@ namespace LJCDataUtility
     // Creates the HTML Table document from DataTable.
     /// <include path='members/DataTableHTML/*' file='Doc/GenHTMLTable.xml'/>
     internal string DataTableHTML(DataTable dataTable, string heading
-      , TextState textState)
+      , LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Create custom beginning of document.
       var text = CreateHTMLDocBegin(textState);
@@ -90,9 +90,9 @@ namespace LJCDataUtility
     // Creates the HTML Table document from DbResult.
     /// <include path='members/ResultHTML/*' file='Doc/GenHTMLTable.xml'/>
     internal string ResultHTML(DbResult dbResult, string heading
-      , TextState textState)
+      , LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Create custom beginning of document.
       var createText = CreateHTMLDocBegin(textState);
@@ -120,9 +120,9 @@ namespace LJCDataUtility
     // Creates the HTML Table document from a DataGridView.
     /// <include path='members/DataGridHTML/*' file='Doc/GenHTMLTable.xml'/>
     internal string DataGridHTML(DataGridView grid, string heading
-      , TextState textState)
+      , LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Create custom beginning of document.
       var createText = CreateHTMLDocBegin(textState);
@@ -151,9 +151,9 @@ namespace LJCDataUtility
     #region Private Methods
 
     // Creates the Header div.
-    private string CreateHeading(string text, TextState textState)
+    private string CreateHeading(string text, LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Adds indents based on textState
       hb.Create("br", null, textState, isEmpty: true);
@@ -168,9 +168,9 @@ namespace LJCDataUtility
     }
 
     // Gets beginning of HTML including <body> tag.
-    private string CreateHTMLDocBegin(TextState textState)
+    private string CreateHTMLDocBegin(LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Creates to including <head>.
       string[] copyright = new string[]
@@ -189,9 +189,9 @@ namespace LJCDataUtility
     }
 
     // The custom HTML Head method.
-    private string CreateHTMLDocHead(TextState textState)
+    private string CreateHTMLDocHead(LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       var title = "Creates an HTML Document";
       var description = "Creates an HTML Document";
@@ -218,9 +218,9 @@ namespace LJCDataUtility
     }
 
     // Creates the Page div start.
-    private string CreatePage(TextState textState)
+    private string CreatePage(LJCTextState textState)
     {
-      var hb = new HTMLBuilder(textState);
+      var hb = new LJCHTMLBuilder(textState);
 
       // Adds indents based on textState
       var attribs = hb.Attribs("page");

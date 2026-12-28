@@ -14,7 +14,7 @@ namespace TestDataUtilityDAL
     // Initializes an object instance.
     public TestDataTables2()
     {
-      TestCommon = new TestCommon("TestDataTables2");
+      TestCommon = new LJCTestCommon("TestDataTables2");
       Run();
     }
 
@@ -77,7 +77,7 @@ namespace TestDataUtilityDAL
 
       if (testDataTable != null)
       {
-        var result = testDataTable.LJCGetString("Name");
+        var result = testDataTable.LJCString("Name");
         var compare = "Name";
         TestCommon.Write($"{methodName}2", result, compare);
       }
@@ -116,7 +116,7 @@ namespace TestDataUtilityDAL
       var testDataTables = new DataTables2(dataTables);
 
       var testDataTable = testDataTables[3, 4, "Name"];
-      var result = testDataTable.LJCGetString("Name");
+      var result = testDataTable.LJCString("Name");
       var compare = "Name";
       TestCommon.Write($"{methodName}", result, compare);
     }
@@ -163,7 +163,7 @@ namespace TestDataUtilityDAL
 
       if (testDataTable != null)
       {
-        var result = testDataTable.LJCGetString("Name");
+        var result = testDataTable.LJCString("Name");
         var compare = "Name";
         TestCommon.Write($"{methodName}2", result, compare);
       }
@@ -221,39 +221,39 @@ namespace TestDataUtilityDAL
 
       if (testDataTable != null)
       {
-        var result = testDataTable.LJCGetString(ColumnID);
+        var result = testDataTable.LJCString(ColumnID);
         var compare = "1";
         TestCommon.Write($"{methodName}2", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnDataSiteID);
+        result = testDataTable.LJCString(ColumnDataSiteID);
         compare = "2";
         TestCommon.Write($"{methodName}3", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnDataModuleID);
+        result = testDataTable.LJCString(ColumnDataModuleID);
         compare = "3";
         TestCommon.Write($"{methodName}4", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnDataModuleSiteID);
+        result = testDataTable.LJCString(ColumnDataModuleSiteID);
         compare = "4";
         TestCommon.Write($"{methodName}5", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnName);
+        result = testDataTable.LJCString(ColumnName);
         compare = "Name";
         TestCommon.Write($"{methodName}6", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnDescription);
+        result = testDataTable.LJCString(ColumnDescription);
         compare = "Description";
         TestCommon.Write($"{methodName}7", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnSequence);
+        result = testDataTable.LJCString(ColumnSequence);
         compare = "1";
         TestCommon.Write($"{methodName}8", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnSchemaName);
+        result = testDataTable.LJCString(ColumnSchemaName);
         compare = "SchemaName";
         TestCommon.Write($"{methodName}9", result, compare);
 
-        result = testDataTable.LJCGetString(ColumnNewName);
+        result = testDataTable.LJCString(ColumnNewName);
         compare = "NewName";
         TestCommon.Write($"{methodName}10", result, compare);
       }
@@ -300,7 +300,7 @@ namespace TestDataUtilityDAL
 
       if (testDataTable != null)
       {
-        var result = testDataTable.LJCGetString("Name");
+        var result = testDataTable.LJCString("Name");
         var compare = "Name";
         TestCommon.Write($"{methodName}", result, compare);
       }
@@ -310,7 +310,7 @@ namespace TestDataUtilityDAL
     #region Properties
 
     // Gets or sets the TestCommon object.
-    private TestCommon TestCommon { get; set; }
+    private LJCTestCommon TestCommon { get; set; }
     #endregion
   }
 }

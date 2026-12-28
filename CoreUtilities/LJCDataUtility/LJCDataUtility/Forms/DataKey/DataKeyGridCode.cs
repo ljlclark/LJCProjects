@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using LJCDataAccessConfig;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -365,10 +364,10 @@ namespace LJCDataUtility
         var fkName = dataKey.Name;
         var tableRow = ParentObject.DataTableRow();
         var sourceTableName = ParentObject.DataTableRowName(tableRow);
-        var sourceNames = NetString.DelimitValues(dataKey.SourceColumnName
+        var sourceNames = LJCNetString.DelimitValues(dataKey.SourceColumnName
           , "[", "]");
         var targetTableName = dataKey.TargetTableName;
-        var targetNames = NetString.DelimitValues(dataKey.TargetColumnName
+        var targetNames = LJCNetString.DelimitValues(dataKey.TargetColumnName
           , "[", "]");
 
         var proc = new ProcBuilder(ParentObject, Config.Database

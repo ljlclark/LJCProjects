@@ -4,7 +4,6 @@
 using System.Collections.Generic;
 using LJCDBClientLib;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtilityDAL
 {
@@ -17,7 +16,7 @@ namespace LJCDataUtilityDAL
     /// <include path='members/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public ManagersDataUtility()
     {
-      mArgError = new ArgError("LJCDataUtility.ManagersDataUtility");
+      mArgError = new LJCArgError("LJCDataUtility.ManagersDataUtility");
     }
 
     // Sets the DB properties.
@@ -118,7 +117,7 @@ namespace LJCDataUtilityDAL
         mArgError.MethodName = methodName;
         var message = $"Param {argument} must be greater than zero.\r\n";
         mArgError.Add(message);
-        NetString.ThrowArgError(mArgError.ToString());
+        LJCNetString.ThrowArgError(mArgError.ToString());
       }
     }
     #endregion
@@ -188,7 +187,7 @@ namespace LJCDataUtilityDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private DbServiceRef mDbServiceRef;
     private string mDataConfigName;
     #endregion

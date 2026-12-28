@@ -5,7 +5,6 @@ using LJCNetCommon;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtilityDAL
 {
@@ -24,7 +23,7 @@ namespace LJCDataUtilityDAL
     {
       DataKeys retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -35,7 +34,7 @@ namespace LJCDataUtilityDAL
       }
       else
       {
-        retValue = NetCommon.XmlDeserialize(typeof(DataKeys), fileSpec)
+        retValue = LJC.XmlDeserialize(typeof(DataKeys), fileSpec)
         as DataKeys;
       }
       return retValue;
@@ -67,7 +66,7 @@ namespace LJCDataUtilityDAL
     ///  path='members/Constructor/*'/>
     public DataKeys()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.DataKeys");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.DataKeys");
       mPrevCount = -1;
     }
 
@@ -120,11 +119,11 @@ namespace LJCDataUtilityDAL
     ///  path='members/LJCSerialize/*'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -157,7 +156,7 @@ namespace LJCDataUtilityDAL
       }
       mArgError.Add(message);
       mArgError.Add(name, "name");
-      NetString.ThrowArgError(mArgError.ToString());
+      LJCNetString.ThrowArgError(mArgError.ToString());
 
       retValue = LJCGetWithUnique(dataTableDbId, dataTableId, name);
       if (null == retValue)
@@ -287,7 +286,7 @@ namespace LJCDataUtilityDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private int mPrevCount;
     private SortType mSortType;
 

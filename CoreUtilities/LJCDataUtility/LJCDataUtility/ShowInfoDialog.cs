@@ -37,7 +37,7 @@ namespace LJCDataUtility
       Point? location = null;
       if (retValue != null)
       {
-        location = new Point(retValue.Left, retValue.Top);
+        location = new Point((int)retValue.Left, retValue.Top);
       }
       var infoWindow = new InfoWindow(text, contents, location);
       if (retValue != null)

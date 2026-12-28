@@ -95,7 +95,7 @@ namespace LJCDataUtility
         DescriptionText.Text = data.Description;
         SequenceText.Text = data.Sequence.ToString();
         SchemaText.Text = data.SchemaName;
-        if (!NetString.HasValue(data.SchemaName))
+        if (!LJC.HasText(data.SchemaName))
         {
           SchemaText.Text = "dbo";
         }
@@ -117,7 +117,7 @@ namespace LJCDataUtility
       retData.Name = NameText.Text;
       retData.Description
         = FormCommon.SetString(DescriptionText.Text);
-      retData.Sequence = NetCommon.ToInt32(SequenceText.Text);
+      retData.Sequence = LJC.ToInt32(SequenceText.Text);
       retData.SchemaName = SchemaText.Text;
       retData.NewName
         = FormCommon.SetString(NewNameText.Text);
@@ -216,7 +216,7 @@ namespace LJCDataUtility
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
@@ -283,7 +283,7 @@ namespace LJCDataUtility
     // Handles the Leave event.
     private void NameText_Leave(object sender, EventArgs e)
     {
-      if (!NetString.HasValue(DescriptionText.Text))
+      if (!LJC.HasText(DescriptionText.Text))
       {
         DescriptionText.Text = NameText.Text;
       }
@@ -327,7 +327,7 @@ namespace LJCDataUtility
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

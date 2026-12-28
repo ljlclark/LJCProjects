@@ -3,7 +3,7 @@
 // CreateData.cs
 using LJCDataAccessConfig;
 using LJCDataUtilityDAL;
-using LJC = LJCNetCommon.NetCommon;
+using LJCNetCommon;
 
 namespace LJCDataUtility
 {

@@ -3,7 +3,6 @@
 // TableKeyGroup.cs
 using LJCDataUtilityDAL;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -47,7 +46,7 @@ namespace LJCDataUtility
             if (mPrevConstraintName == sourceKey.ConstraintName)
             {
               CurrentTableKey = sourceKey;
-              NetString.AddDelimitedValue(ref retNames, sourceKey.ColumnName);
+              LJCNetString.AddDelimitedValue(ref retNames, sourceKey.ColumnName);
               UsedKeys.Add(sourceKey);
             }
             else

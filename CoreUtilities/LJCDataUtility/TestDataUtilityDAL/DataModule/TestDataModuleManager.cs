@@ -29,7 +29,7 @@ namespace TestDataUtilityDAL
       CreateManagersNoDataConfigs();
       CreateOnlyManager();
 
-      TestCommon = new TestCommon("TestDataModuleManager");
+      TestCommon = new LJCTestCommon("TestDataModuleManager");
       Run();
     }
 
@@ -39,7 +39,7 @@ namespace TestDataUtilityDAL
       var values = ValuesDataUtility.Instance;
       values.SetConfigFile("LJCDataUtility.exe.config");
       var errors = values.Errors;
-      if (NetString.HasValue(errors))
+      if (LJC.HasText(errors))
       {
         throw new System.Exception(errors);
       }
@@ -674,7 +674,7 @@ namespace TestDataUtilityDAL
     #region Properties
 
     // Gets or sets the TestCommon reference.
-    private TestCommon TestCommon { get; set; }
+    private LJCTestCommon TestCommon { get; set; }
     #endregion
   }
 }

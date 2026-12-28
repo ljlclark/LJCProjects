@@ -6,7 +6,6 @@ using LJCDBClientLib;
 using LJCDBDataAccess;
 using LJCNetCommon;
 using System.Windows.Forms;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -292,7 +291,7 @@ namespace LJCDataUtility
 
       // Data name letter case does not match table.
       // Propose update to Name.
-      if (dataUtilColumn.Name.CompareTo(dbColumn.ColumnName) != NetString.CompareEqual)
+      if (dataUtilColumn.Name.CompareTo(dbColumn.ColumnName) != LJCNetString.CompareEqual)
       {
         updateColumn.Name = dbColumn.ColumnName;
         compareText += $"DataColumn.Name: {dataUtilColumn.Name}";
@@ -325,7 +324,7 @@ namespace LJCDataUtility
       }
 
       // Show proposed changes.
-      if (NetString.HasValue(compareText))
+      if (LJC.HasText(compareText))
       {
         var message = $"Update {dataUtilColumn.Name}\r\n {compareText}";
         if (DialogResult.Yes == MessageBox.Show(message, "Update"
@@ -481,7 +480,7 @@ namespace LJCDataUtility
             , uniqueConstraintName);
           var targetKeyGroup = new TableKeyGroup(primaryTableKeys);
           var targetColumnNames = targetKeyGroup.NextGroupNames();
-          if (NetString.HasValue(targetColumnNames))
+          if (LJC.HasText(targetColumnNames))
           {
             workForeignTableKey.TargetColumn = targetColumnNames;
 
@@ -524,7 +523,7 @@ namespace LJCDataUtility
         string sourceColumnNames = "";
         foreach (var key in primaryKeys)
         {
-          NetString.AddDelimitedValue(ref sourceColumnNames, key.ColumnName);
+          LJCNetString.AddDelimitedValue(ref sourceColumnNames, key.ColumnName);
         }
 
         var primaryKey = primaryKeys[0];
@@ -560,7 +559,7 @@ namespace LJCDataUtility
         string sourceColumnNames = "";
         foreach (var key in uniqueKeys)
         {
-          NetString.AddDelimitedValue(ref sourceColumnNames, key.ColumnName);
+          LJCNetString.AddDelimitedValue(ref sourceColumnNames, key.ColumnName);
         }
 
         var uniqueKey = uniqueKeys[0];
@@ -615,7 +614,7 @@ namespace LJCDataUtility
       }
 
       // Show proposed changes.
-      if (NetString.HasValue(compareText))
+      if (LJC.HasText(compareText))
       {
         var message = $"Update {dataKey.Name}\r\n {compareText}";
         if (DialogResult.Yes == MessageBox.Show(message, "Update"

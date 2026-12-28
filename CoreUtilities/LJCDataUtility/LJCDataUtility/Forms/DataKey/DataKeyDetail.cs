@@ -213,7 +213,7 @@ namespace LJCDataUtility
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
@@ -367,7 +367,7 @@ namespace LJCDataUtility
           TargetColumnText.Text = "";
 
           var sourceColumnText = SourceColumnText.Text.Trim();
-          if (!NetString.HasValue(TargetTableText.Text)
+          if (!LJC.HasText(TargetTableText.Text)
             && sourceColumnText.ToLower() != "id"
             && sourceColumnText.EndsWith("ID"))
           {
@@ -413,7 +413,7 @@ namespace LJCDataUtility
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

@@ -71,12 +71,12 @@ namespace LJCDataUtilityDAL
         if (null == other)
         {
           // This object is greater than null.
-          retValue = NetString.CompareGreater;
+          retValue = LJCNetString.CompareGreater;
           break;
         }
 
         retValue = string.Compare(ConstraintName, other.ConstraintName, true);
-        if (retValue != NetString.CompareEqual)
+        if (retValue != LJCNetString.CompareEqual)
         {
           break;
         }

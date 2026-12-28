@@ -93,7 +93,7 @@ namespace LJCDataUtility
     /// <param name="text">The next append value.</param>
     public void NextValue(string text)
     {
-      if (NetString.HasValue(text))
+      if (LJC.HasText(text))
       {
         Length += text.Length;
       }

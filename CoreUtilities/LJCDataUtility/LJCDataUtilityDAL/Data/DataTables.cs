@@ -5,7 +5,6 @@ using LJCNetCommon;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtilityDAL
 {
@@ -24,7 +23,7 @@ namespace LJCDataUtilityDAL
     {
       DataTables retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -35,7 +34,7 @@ namespace LJCDataUtilityDAL
       }
       else
       {
-        retValue = NetCommon.XmlDeserialize(typeof(DataTables), fileSpec)
+        retValue = LJC.XmlDeserialize(typeof(DataTables), fileSpec)
          as DataTables;
       }
       return retValue;
@@ -67,7 +66,7 @@ namespace LJCDataUtilityDAL
     ///  path='members/Constructor/*'/>
     public DataTables()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.DataTables");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.DataTables");
       mPrevCount = -1;
     }
 
@@ -123,11 +122,11 @@ namespace LJCDataUtilityDAL
     ///  path='members/LJCSerialize/*'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -160,7 +159,7 @@ namespace LJCDataUtilityDAL
       }
       mArgError.Add(message);
       mArgError.Add(name, "name");
-      NetString.ThrowArgError(message);
+      LJCNetString.ThrowArgError(message);
 
       // Prevent search from sorting current items.
       var checkTables = Clone();
@@ -300,7 +299,7 @@ namespace LJCDataUtilityDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private int mPrevCount;
     private SortType mSortType;
 

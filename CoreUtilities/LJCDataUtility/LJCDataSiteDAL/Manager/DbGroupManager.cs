@@ -114,7 +114,7 @@ namespace LJCDataSiteDAL
       if (result.HasRows())
       {
         var row = result.Rows[0];
-        retValue = row.Values.LJCGetInt16("DbID");
+        retValue = row.Values.LJCInt16("DbID");
       }
       return retValue;
     }

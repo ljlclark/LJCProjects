@@ -61,16 +61,16 @@ namespace LJCDataUtilityDAL
     ///  path='members/CopyConstructor/*'/>
     public DataTable2(DataTable2 item) : this()
     {
-      LJCSetValue(ColumnID, item.LJCGetValue(ColumnID));
-      LJCSetValue(ColumnDataSiteID, item.LJCGetValue(ColumnDataSiteID));
-      LJCSetValue(ColumnDataModuleID, item.LJCGetValue(ColumnDataModuleID));
-      LJCSetValue(ColumnDataModuleSiteID, item.LJCGetValue(ColumnDataModuleSiteID));
-      LJCSetValue(ColumnName, item.LJCGetValue(ColumnName));
-      LJCSetValue(ColumnDescription, item.LJCGetValue(ColumnDescription));
+      LJCSetValue(ColumnID, item.LJCValue(ColumnID));
+      LJCSetValue(ColumnDataSiteID, item.LJCValue(ColumnDataSiteID));
+      LJCSetValue(ColumnDataModuleID, item.LJCValue(ColumnDataModuleID));
+      LJCSetValue(ColumnDataModuleSiteID, item.LJCValue(ColumnDataModuleSiteID));
+      LJCSetValue(ColumnName, item.LJCValue(ColumnName));
+      LJCSetValue(ColumnDescription, item.LJCValue(ColumnDescription));
 
-      LJCSetValue(ColumnSequence, item.LJCGetValue(ColumnSequence));
-      LJCSetValue(ColumnSchemaName, item.LJCGetValue(ColumnSchemaName));
-      LJCSetValue(ColumnNewName, item.LJCGetValue(ColumnNewName));
+      LJCSetValue(ColumnSequence, item.LJCValue(ColumnSequence));
+      LJCSetValue(ColumnSchemaName, item.LJCValue(ColumnSchemaName));
+      LJCSetValue(ColumnNewName, item.LJCValue(ColumnNewName));
     }
     #endregion
 
@@ -124,13 +124,13 @@ namespace LJCDataUtilityDAL
       int retValue;
 
       // Check for null objects.
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
 
       while (true)
       {
         // End if one of the objects is null.
         if (null == LJCColumnNames
-          || retValue != NetString.CompareNotNullOrEqual)
+          || retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
@@ -139,19 +139,19 @@ namespace LJCDataUtilityDAL
         // Check for null values.
         foreach (string columnName in LJCColumnNames)
         {
-          var xValue = x.LJCGetString(columnName);
-          var yValue = y.LJCGetString(columnName);
-          retValue = NetCommon.CompareNull(xValue, yValue);
+          var xValue = x.LJCString(columnName);
+          var yValue = y.LJCString(columnName);
+          retValue = LJC.CompareNull(xValue, yValue);
 
           // Break if one of the values is null.
-          if (retValue != NetString.CompareNotNullOrEqual)
+          if (retValue != LJCNetString.CompareNotNullFinal)
           {
             break;
           }
         }
 
         // End if one of the values is null.
-        if (retValue != NetString.CompareNotNullOrEqual)
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
@@ -159,14 +159,14 @@ namespace LJCDataUtilityDAL
         for (int index = 0; index < LJCColumnNames.Count; index++)
         {
           var columnName = LJCColumnNames[index];
-          var xValue = x.LJCGetString(columnName);
-          var yValue = y.LJCGetString(columnName);
+          var xValue = x.LJCString(columnName);
+          var yValue = y.LJCString(columnName);
 
           if (index < LJCColumnNames.Count - 1)
           {
             // Compare parent keys.
             retValue = xValue.CompareTo(yValue);
-            if (retValue != NetString.CompareEqual)
+            if (retValue != LJCNetString.CompareEqual)
             {
               break;
             }

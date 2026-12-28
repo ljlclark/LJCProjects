@@ -86,7 +86,7 @@ namespace LJCDataUtilityDAL
     // Gets the table foreign key values SQL.
     private string ForeignKeySql(string tableName)
     {
-      TextBuilder tb = new TextBuilder();
+      LJCTextBuilder tb = new LJCTextBuilder();
 
       tb.Line("select");
       tb.Line("rc.CONSTRAINT_CATALOG as DBName, ");
@@ -118,7 +118,7 @@ namespace LJCDataUtilityDAL
     private string TableKeySql(string tableName
       , string keyType = "PRIMARY KEY", string uniqueConstraintName = null)
     {
-      TextBuilder tb = new TextBuilder();
+      LJCTextBuilder tb = new LJCTextBuilder();
 
       tb.Line("SELECT");
       tb.Line(" tc.[CONSTRAINT_NAME] as ConstraintName, ");
@@ -134,7 +134,7 @@ namespace LJCDataUtilityDAL
       tb.Line(" ON tc.[CONSTRAINT_NAME] = kcu.[CONSTRAINT_NAME] ");
       tb.Line("LEFT JOIN INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS as rc ");
       tb.Line(" ON tc.CONSTRAINT_NAME = rc.CONSTRAINT_NAME");
-      if (NetString.HasValue(uniqueConstraintName))
+      if (LJC.HasText(uniqueConstraintName))
       {
         tb.Line($"WHERE tc.[CONSTRAINT_NAME] = '{uniqueConstraintName}'");
       }

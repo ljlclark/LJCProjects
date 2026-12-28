@@ -14,7 +14,7 @@ namespace TestDataUtilityDAL
     // Initializes an object instance.
     public TestDataUtilColumn()
     {
-      TestCommon = new TestCommon("TestDataUtilColumn");
+      TestCommon = new LJCTestCommon("TestDataUtilColumn");
       Run();
     }
 
@@ -580,7 +580,7 @@ namespace TestDataUtilityDAL
     #region Properties
 
     // Gets or sets the TestCommon object.
-    private TestCommon TestCommon { get; set; }
+    private LJCTestCommon TestCommon { get; set; }
     #endregion
   }
 }

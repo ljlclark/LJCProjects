@@ -5,7 +5,6 @@ using LJCDataAccessConfig;
 using LJCDataUtilityDAL;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -47,7 +46,7 @@ namespace LJCDataUtility
 
         //var connectionType = ParentObject.DataConfigItemValue("ConnectionType");
         var connectionType = Config.ConnectionType;
-        if (!NetString.HasValue(connectionType))
+        if (!LJC.HasText(connectionType))
         {
           // Default value.
           connectionType = "SQLServer";
@@ -142,7 +141,7 @@ namespace LJCDataUtility
         var insertList = proc.ColumnsList(data.TableColumns);
         proc.Line(insertList);
 
-        var valuesBuilder = new TextBuilder()
+        var valuesBuilder = new LJCTextBuilder()
         {
           WrapEnabled = true,
         };
@@ -196,7 +195,7 @@ namespace LJCDataUtility
 
           foreach (var targetUniqueKey in targetUniqueKeys)
           {
-            if (!NetString.HasValue(targetUniqueKey.SourceColumnName))
+            if (!LJC.HasText(targetUniqueKey.SourceColumnName))
               continue;
 
             // Name
@@ -358,8 +357,8 @@ namespace LJCDataUtility
     {
       var retItems = new List<string>();
 
-      var nameItems = NetString.Split(nameList, separator);
-      if (NetCommon.HasElements(nameItems))
+      var nameItems = LJCNetString.Split(nameList, separator);
+      if (LJC.HasArrayElements(nameItems))
       {
         foreach (var name in nameItems)
         {

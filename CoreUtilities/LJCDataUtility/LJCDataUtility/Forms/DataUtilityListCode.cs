@@ -330,7 +330,7 @@ namespace LJCDataUtility
       var values = ValuesDataUtility.Instance;
       values.SetConfigFile("LJCDataUtility.exe.config");
       var errors = values.Errors;
-      if (NetString.HasValue(errors))
+      if (LJC.HasText(errors))
       {
         MessageBox.Show(errors, "Config Errors", MessageBoxButtons.OK
           , MessageBoxIcon.Error);
@@ -378,8 +378,8 @@ namespace LJCDataUtility
     // Set initial Control values.
     private void InitialControlValues()
     {
-      NetFile.CreateFolder("ExportFiles");
-      NetFile.CreateFolder("ControlValues");
+      LJCNetFile.CreateFolder("ExportFiles");
+      LJCNetFile.CreateFolder("ControlValues");
       ControlValuesFileName = @"ControlValues\DataUtility.xml";
     }
 
@@ -401,7 +401,7 @@ namespace LJCDataUtility
 
       if (File.Exists(ControlValuesFileName))
       {
-        ControlValues = NetCommon.XmlDeserialize(typeof(ControlValues)
+        ControlValues = LJC.XmlDeserialize(typeof(ControlValues)
           , ControlValuesFileName) as ControlValues;
 
         if (ControlValues != null)
@@ -410,7 +410,7 @@ namespace LJCDataUtility
           controlValue = ControlValues.LJCSearchName(Name);
           if (controlValue != null)
           {
-            Left = controlValue.Left;
+            Left = (int)controlValue.Left;
             Top = controlValue.Top;
             Width = controlValue.Width;
             Height = controlValue.Height;
@@ -469,7 +469,7 @@ namespace LJCDataUtility
         , MainSplit.SplitterDistance);
       controlValues.Add(InfoValue);
 
-      NetCommon.XmlSerialize(controlValues.GetType(), controlValues, null
+      LJC.XmlSerialize(controlValues.GetType(), controlValues, null
         , ControlValuesFileName);
     }
 

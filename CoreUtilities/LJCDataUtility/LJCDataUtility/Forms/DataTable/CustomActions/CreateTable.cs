@@ -6,7 +6,6 @@ using LJCDataAccessConfig;
 using LJCDataUtilityDAL;
 using LJCNetCommon;
 using System.Collections.Generic;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -43,7 +42,7 @@ namespace LJCDataUtility
         var parentTableName = ParentObject.DataTableRowName();
         var dbName = Config.Database;
         var connectionType = Config.ConnectionType;
-        if (!NetString.HasValue(connectionType))
+        if (!LJC.HasText(connectionType))
         {
           // Default value.
           connectionType = "SQLServer";

@@ -7,7 +7,6 @@ using LJCDBClientLib;
 using LJCNetCommon;
 using System.Collections.Generic;
 using System.Text;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -48,7 +47,7 @@ namespace LJCDataUtility
 
         var dataConfigName = Config.Name;
         var connectionType = Config.ConnectionType;
-        if (!NetString.HasValue(connectionType))
+        if (!LJC.HasText(connectionType))
         {
           // Default value.
           connectionType = "SQLServer";
@@ -85,7 +84,7 @@ namespace LJCDataUtility
       var columnLists = ColumnLists(insertColumns, selectColumns, "  "
         , "MySql");
 
-      TextBuilder b = new TextBuilder();
+      LJCTextBuilder b = new LJCTextBuilder();
       string toTableName = $"New{tableName}";
 
       // Create new Table.
@@ -112,7 +111,7 @@ namespace LJCDataUtility
       var selectColumns = manager.BaseDefinition;
       var columnLists = ColumnLists(insertColumns, selectColumns, "  ");
 
-      TextBuilder b = new TextBuilder();
+      LJCTextBuilder b = new LJCTextBuilder();
       string toTableName = $"New{tableName}";
       var dbName = Config.Database;
       b.Line($"USE [{dbName}]");
@@ -147,8 +146,8 @@ namespace LJCDataUtility
         && LJC.HasListItems(selectColumns))
       {
         retLists = new ColumnLists();
-        InsertBuilder = new TextBuilder();
-        SelectBuilder = new TextBuilder();
+        InsertBuilder = new LJCTextBuilder();
+        SelectBuilder = new LJCTextBuilder();
 
         // Add beginning value.
         InsertBuilder.Text($"{indent}(");
@@ -162,7 +161,7 @@ namespace LJCDataUtility
         {
           // Get Insert list value.
           var insertName = insertColumn.Name;
-          if (NetString.HasValue(insertColumn.NewName))
+          if (LJC.HasText(insertColumn.NewName))
           {
             // Rename column.
             insertName = insertColumn.NewName;
@@ -236,7 +235,7 @@ namespace LJCDataUtility
       {
         retValue = insertColumn.DefaultValue;
       }
-      if (!NetString.HasValue(retValue))
+      if (!LJC.HasText(retValue))
       {
         switch (insertColumn.TypeName)
         {
@@ -340,11 +339,11 @@ namespace LJCDataUtility
 
     private string Indent { get; set; }
 
-    private TextBuilder InsertBuilder { get; set; }
+    private LJCTextBuilder InsertBuilder { get; set; }
 
     private int InsertLength { get; set; }
 
-    private TextBuilder SelectBuilder { get; set; }
+    private LJCTextBuilder SelectBuilder { get; set; }
 
     private int SelectLength { get; set; }
 

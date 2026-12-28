@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataSiteDAL
 {
@@ -22,7 +21,7 @@ namespace LJCDataSiteDAL
     {
       DataEntries retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -31,7 +30,7 @@ namespace LJCDataSiteDAL
         string errorText = $"File '{fileSpec}' was not found.";
         throw new FileNotFoundException(errorText);
       }
-      retValue = NetCommon.XmlDeserialize(typeof(DataEntries), fileSpec)
+      retValue = LJC.XmlDeserialize(typeof(DataEntries), fileSpec)
         as DataEntries;
       return retValue;
     }
@@ -43,7 +42,7 @@ namespace LJCDataSiteDAL
     /// <include path='members/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public DataEntries()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.DataEntries");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.DataEntries");
       mPrevCount = -1;
     }
 
@@ -80,7 +79,7 @@ namespace LJCDataSiteDAL
         message += "dataSiteID must be greater than zero.\r\n";
       }
       mArgError.Add(message);
-      NetString.ThrowArgError(message);
+      LJCNetString.ThrowArgError(message);
 
       retValue = LJCSearchUnique(dataSiteID, entryTime);
       if (null == retValue)
@@ -152,11 +151,11 @@ namespace LJCDataSiteDAL
     /// <include path='members/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -239,7 +238,7 @@ namespace LJCDataSiteDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private int mPrevCount;
     private SortType mSortType;
 

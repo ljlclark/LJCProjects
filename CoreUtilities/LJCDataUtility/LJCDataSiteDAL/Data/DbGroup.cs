@@ -226,14 +226,14 @@ namespace LJCDataSiteDAL
 
       while (true)
       {
-        retValue = NetCommon.CompareNull(x, y);
-        if (retValue != NetString.CompareNotNullOrEqual)
+        retValue = LJC.CompareNull(x, y);
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
 
-        retValue = NetCommon.CompareNull(x.Name, y.Name);
-        if (retValue != NetString.CompareNotNullOrEqual)
+        retValue = LJC.CompareNull(x.Name, y.Name);
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

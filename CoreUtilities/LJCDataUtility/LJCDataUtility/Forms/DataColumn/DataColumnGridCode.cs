@@ -13,7 +13,6 @@ using System.Windows.Forms;
 using System.IO;
 using System.Data;
 using System.Linq;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -202,7 +201,7 @@ namespace LJCDataUtility
         var genHTML = new GenHTMLTable(fileName);
         var columnHTML = new ColumnHTMLTable(ParentObject);
 
-        var textState = new TextState();
+        var textState = new LJCTextState();
         DataTable dataTable;
         var heading = "Data Columns";
 
@@ -226,7 +225,7 @@ namespace LJCDataUtility
 
         File.WriteAllText(fileName, gridHTML);
         ParentObject.Cursor = Cursors.Default;
-        NetFile.ShellProgram(null, fileName);
+        LJCNetFile.ShellProgram(null, fileName);
       }
       ParentObject.Cursor = Cursors.Default;
     }

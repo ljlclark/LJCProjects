@@ -80,12 +80,12 @@ namespace LJCDataUtilityDAL
         if (null == other)
         {
           // This object is greater than null.
-          retValue = NetString.CompareGreater;
+          retValue = LJCNetString.CompareGreater;
           break;
         }
 
         retValue = DbId.CompareTo(other.DbId);
-        if (retValue != NetString.CompareEqual)
+        if (retValue != LJCNetString.CompareEqual)
         {
           break;
         }
@@ -269,14 +269,14 @@ namespace LJCDataUtilityDAL
 
       while (true)
       {
-        retValue = NetCommon.CompareNull(x, y);
-        if (retValue != NetString.CompareNotNull)
+        retValue = LJC.CompareNull(x, y);
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }
 
-        retValue = NetCommon.CompareNull(x.Name, y.Name);
-        if (retValue != NetString.CompareNotNull)
+        retValue = LJC.CompareNull(x.Name, y.Name);
+        if (retValue != LJCNetString.CompareNotNullFinal)
         {
           break;
         }

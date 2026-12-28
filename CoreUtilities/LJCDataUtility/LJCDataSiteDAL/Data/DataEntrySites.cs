@@ -5,7 +5,6 @@ using LJCNetCommon;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataSiteDAL
 {
@@ -21,7 +20,7 @@ namespace LJCDataSiteDAL
     {
       DataEntrySites retValue;
 
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
@@ -30,7 +29,7 @@ namespace LJCDataSiteDAL
         string errorText = $"File '{fileSpec}' was not found.";
         throw new FileNotFoundException(errorText);
       }
-      retValue = NetCommon.XmlDeserialize(typeof(DataEntrySites), fileSpec)
+      retValue = LJC.XmlDeserialize(typeof(DataEntrySites), fileSpec)
         as DataEntrySites;
       return retValue;
     }
@@ -42,7 +41,7 @@ namespace LJCDataSiteDAL
     /// <include path='members/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public DataEntrySites()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.DataEntrySites");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.DataEntrySites");
       mPrevCount = -1;
     }
 
@@ -83,7 +82,7 @@ namespace LJCDataSiteDAL
         message += "dataSiteID must be greater than zero.\r\n";
       }
       mArgError.Add(message);
-      NetString.ThrowArgError(message);
+      LJCNetString.ThrowArgError(message);
 
       retValue = LJCSearchPrimary(dataEntryID, dataEntrySiteID, dataSiteID);
       if (null == retValue)
@@ -156,11 +155,11 @@ namespace LJCDataSiteDAL
     /// <include path='members/LJCSerialize/*' file='../../LJCGenDoc/Common/Collection.xml'/>
     public void LJCSerialize(string fileSpec = null)
     {
-      if (!NetString.HasValue(fileSpec))
+      if (!LJC.HasText(fileSpec))
       {
         fileSpec = LJCDefaultFileName;
       }
-      NetCommon.XmlSerialize(GetType(), this, null, fileSpec);
+      LJC.XmlSerialize(GetType(), this, null, fileSpec);
     }
     #endregion
 
@@ -210,7 +209,7 @@ namespace LJCDataSiteDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
     private int mPrevCount;
     #endregion
   }

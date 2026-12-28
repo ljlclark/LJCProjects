@@ -13,7 +13,7 @@ namespace TestDataUtilityDAL
     // Initializes an object instance.
     public TestDataTable2()
     {
-      TestCommon = new TestCommon("TestDataUtilTableNew");
+      TestCommon = new LJCTestCommon("TestDataUtilTableNew");
       Run();
     }
 
@@ -44,39 +44,39 @@ namespace TestDataUtilityDAL
 
       var newDataTable = new DataTable2(dataTable);
 
-      var result = newDataTable.LJCGetString(ColumnID);
+      var result = newDataTable.LJCString(ColumnID);
       var compare = "1";
       TestCommon.Write($"{methodName}1", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnDataSiteID);
+      result = newDataTable.LJCString(ColumnDataSiteID);
       compare = "2";
       TestCommon.Write($"{methodName}1", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnDataModuleID);
+      result = newDataTable.LJCString(ColumnDataModuleID);
       compare = "3";
       TestCommon.Write($"{methodName}2", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnDataModuleSiteID);
+      result = newDataTable.LJCString(ColumnDataModuleSiteID);
       compare = "4";
       TestCommon.Write($"{methodName}1", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnName);
+      result = newDataTable.LJCString(ColumnName);
       compare = "Name";
       TestCommon.Write($"{methodName}3", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnDescription);
+      result = newDataTable.LJCString(ColumnDescription);
       compare = "Description";
       TestCommon.Write($"{methodName}4", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnSequence);
+      result = newDataTable.LJCString(ColumnSequence);
       compare = "1";
       TestCommon.Write($"{methodName}5", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnSchemaName);
+      result = newDataTable.LJCString(ColumnSchemaName);
       compare = "SchemaName";
       TestCommon.Write($"{methodName}6", result, compare);
 
-      result = newDataTable.LJCGetString(ColumnNewName);
+      result = newDataTable.LJCString(ColumnNewName);
       compare = "NewName";
       TestCommon.Write($"{methodName}7", result, compare);
     }
@@ -85,7 +85,7 @@ namespace TestDataUtilityDAL
     #region Properties
 
     // Gets or sets the TestCommon object.
-    private TestCommon TestCommon { get; set; }
+    private LJCTestCommon TestCommon { get; set; }
     #endregion
   }
 }

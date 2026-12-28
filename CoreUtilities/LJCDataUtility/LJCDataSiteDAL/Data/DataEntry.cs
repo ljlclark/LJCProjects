@@ -123,7 +123,7 @@ namespace LJCDataSiteDAL
       get { return mEntryData; }
       set
       {
-        value = NetString.InitString(value);
+        value = LJCNetString.InitString(value);
         mEntryData = ChangedNames.Add(ColumnEntryData, mEntryData, value);
       }
     }
@@ -170,7 +170,7 @@ namespace LJCDataSiteDAL
       int retValue;
 
       var isContinue = true;
-      retValue = NetCommon.CompareNull(x, y);
+      retValue = LJC.CompareNull(x, y);
       if (retValue != -2)
       {
         isContinue = false;

@@ -133,14 +133,14 @@ namespace LJCDataUtility
       retData.Name = NameText.Text;
       retData.NewName = FormCommon.SetString(NewNameText.Text);
       retData.Description = FormCommon.SetString(DescriptionText.Text);
-      retData.Sequence = NetCommon.ToInt32(SequenceText.Text);
+      retData.Sequence = LJC.ToInt32(SequenceText.Text);
       retData.TypeName = TypeNameCombo.Text;
-      retData.MaxLength = NetCommon.ToInt16(MaxLengthText.Text);
-      retData.NewMaxLength = NetCommon.ToInt16(NewMaxLengthText.Text);
+      retData.MaxLength = LJC.ToInt16(MaxLengthText.Text);
+      retData.NewMaxLength = LJC.ToInt16(NewMaxLengthText.Text);
       retData.DefaultValue = FormCommon.SetString(DefaultText.Text);
-      retData.IdentityStart = NetCommon.ToInt16(IdentityStartText.Text);
+      retData.IdentityStart = LJC.ToInt16(IdentityStartText.Text);
       retData.IdentityIncrement
-        = NetCommon.ToInt16(IdentityIncrementText.Text);
+        = LJC.ToInt16(IdentityIncrementText.Text);
       retData.AllowNull = AllowNullCheck.Checked;
 
       // Get Reference key values.
@@ -235,7 +235,7 @@ namespace LJCDataUtility
       var builder = new StringBuilder(64);
       builder.AppendLine("Invalid or Missing Data:");
 
-      if (!NetString.HasValue(NameText.Text))
+      if (!LJC.HasText(NameText.Text))
       {
         retValue = false;
         builder.AppendLine($"  {NameLabel.Text}");
@@ -377,7 +377,7 @@ namespace LJCDataUtility
     {
       // Set missing description the same as column name.
       var columnName = NameText.Text.Trim();
-      if (!NetString.HasValue(DescriptionText.Text))
+      if (!LJC.HasText(DescriptionText.Text))
       {
         DescriptionText.Text = columnName;
       }
@@ -459,12 +459,12 @@ namespace LJCDataUtility
         IdentityEnable();
         var maxLength = MaxLengthText.Text.Trim();
         if ("-1" == maxLength
-          || !NetString.HasValue(maxLength))
+          || !LJC.HasText(maxLength))
         {
           switch (columnName)
           {
             case "Name":
-              if (!NetString.HasValue(MaxLengthText.Text))
+              if (!LJC.HasText(MaxLengthText.Text))
               {
                 MaxLengthText.Text = "60";
               }
@@ -472,7 +472,7 @@ namespace LJCDataUtility
               break;
 
             case "Description":
-              if (!NetString.HasValue(MaxLengthText.Text))
+              if (!LJC.HasText(MaxLengthText.Text))
               {
                 MaxLengthText.Text = "80";
               }
@@ -480,7 +480,7 @@ namespace LJCDataUtility
               break;
 
             default:
-              if (!NetString.HasValue(MaxLengthText.Text))
+              if (!LJC.HasText(MaxLengthText.Text))
               {
                 MaxLengthText.Text = "60";
               }
@@ -522,7 +522,7 @@ namespace LJCDataUtility
     internal string LJCParentName
     {
       get { return mParentName; }
-      set { mParentName = NetString.InitString(value); }
+      set { mParentName = LJCNetString.InitString(value); }
     }
     private string mParentName;
 

@@ -19,7 +19,7 @@ namespace LJCDataUtilityDAL
     /// <include path='members/DefaultConstructor/*' file='../../LJCGenDoc/Common/Data.xml'/>
     public ValuesDataUtility()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.ValuesDataUtility");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.ValuesDataUtility");
       Errors = "";
       StandardSettings = new StandardUISettings();
     }
@@ -39,7 +39,7 @@ namespace LJCDataUtilityDAL
       {
         // Update for changed file name.
         fileSpec = fileSpec.Trim();
-        if (!NetString.IsEqual(fileSpec, FileSpec))
+        if (!LJCNetString.IsEqual(fileSpec, FileSpec))
         {
           FileSpec = fileSpec;
           StandardSettings.SetProperties(fileSpec);
@@ -98,7 +98,7 @@ namespace LJCDataUtilityDAL
     #region Class Data
 
     // Represents Argument errors.
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
 
     // Initialize Singleton.
     private static readonly ValuesDataUtility mInstance

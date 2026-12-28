@@ -45,15 +45,13 @@ namespace LJCGenDoc
         var settings = configValues.StandardSettings;
         LJC.ConsoleConfig(settings.DataConfigName);
 
-        var managers = configValues.Managers;
-        var assemblyGroupManager = managers.DocAssemblyGroupManager;
-        var assemblyGroups = assemblyGroupManager.Load();
-
         File.WriteAllText("Missing.txt", null);
 
         // Creates the LJCDocObjLib.DataRoot.DataAssemblies collection with
         // the deserialized "Doc" XML converted to the "Data" XML format.
-        
+        var managers = configValues.Managers;
+        var assemblyGroupManager = managers.DocAssemblyGroupManager;
+        var assemblyGroups = assemblyGroupManager.Load();
         DataRoot dataRoot = new DataRoot(assemblyGroups);
 
         // * Create XML Data from "Doc" XML data

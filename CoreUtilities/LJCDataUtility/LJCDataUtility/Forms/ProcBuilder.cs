@@ -3,7 +3,6 @@
 // ProcBuilder.cs
 using LJCDataUtilityDAL;
 using LJCNetCommon;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtility
 {
@@ -42,12 +41,12 @@ namespace LJCDataUtility
     /// <include path='members/Reset/*' file='Doc/ProcBuilder.xml'/>
     internal void Reset(string dbName = null, string tableName = null)
     {
-      if (NetString.HasValue(dbName))
+      if (LJC.HasText(dbName))
       {
         DBName = dbName;
       }
 
-      if (NetString.HasValue(tableName))
+      if (LJC.HasText(tableName))
       {
         TableName = tableName;
         AddProcName = $"sp_{TableName}Add";
@@ -60,7 +59,7 @@ namespace LJCDataUtility
 
       BeginDelimiter = "[";
       EndDelimiter = "]";
-      Builder = new TextBuilder();
+      Builder = new LJCTextBuilder();
       HasColumns = false;
       IsFirst = true;
     }
@@ -80,7 +79,7 @@ namespace LJCDataUtility
     // Clears the Builder text.
     internal void ClearText()
     {
-      Builder = new TextBuilder();
+      Builder = new LJCTextBuilder();
       IsFirst = true;
     }
 
@@ -131,7 +130,7 @@ namespace LJCDataUtility
     /// <include path='members/Begin/*' file='Doc/ProcBuilder.xml'/>
     internal string Begin(string procedureName)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line("/* Copyright(c) Lester J. Clark and Contributors. */");
       b.Line("/* Licensed under the MIT License. */");
       b.Line($"/* {procedureName}.sql */");
@@ -156,7 +155,7 @@ namespace LJCDataUtility
     /// <summary>Creates the Proc body code.</summary>
     internal string BodyBegin()
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line("AS");
       b.Line("BEGIN");
       var retValue = b.ToString();
@@ -171,7 +170,7 @@ namespace LJCDataUtility
       , bool includeParens = true, bool useNewNames = false
       , bool includeID = false)
     {
-      var b = new TextBuilder()
+      var b = new LJCTextBuilder()
       {
         WrapAtDelimiter = true,
         WrapEnabled = true,
@@ -198,7 +197,7 @@ namespace LJCDataUtility
 
           var nameValue = dataColumn.Name;
           if (useNewNames
-            && NetString.HasValue(dataColumn.NewName))
+            && LJC.HasText(dataColumn.NewName))
           {
             nameValue = dataColumn.NewName;
           }
@@ -222,7 +221,7 @@ namespace LJCDataUtility
     {
       var varRefName = SQLVarName(parentIDColumnName);
 
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Text($"DECLARE {varRefName} bigint = ");
       b.Line($"(SELECT {parentIDColumnName} FROM {parentTableName}");
       b.Line($" WHERE {parentFindColumnName} = {parmFindName});");
@@ -234,7 +233,7 @@ namespace LJCDataUtility
     /// <include path='members/Parameters/*' file='Doc/ProcBuilder.xml'/>
     internal string Parameters(DataColumns dataColumns, bool isFirst = true)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       foreach (DataUtilColumn dataColumn in dataColumns)
       {
         if (!dataColumn.Name.EndsWith("ID"))
@@ -273,10 +272,10 @@ namespace LJCDataUtility
     internal string ValuesList(DataColumns dataColumns
       , string varRefName = null)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Text("    VALUES(");
 
-      if (NetString.HasValue(varRefName))
+      if (LJC.HasText(varRefName))
       {
         b.Text($"{varRefName}, ");
       }
@@ -310,9 +309,9 @@ namespace LJCDataUtility
       , string objectName, string sourceColumnList
       , string targetTableName, string targetColumnList)
     {
-      var sourceNames = NetString.DelimitValues(sourceColumnList, "[", "]");
-      var targetNames = NetString.DelimitValues(targetColumnList, "[", "]");
-      var b = new TextBuilder();
+      var sourceNames = LJCNetString.DelimitValues(sourceColumnList, "[", "]");
+      var targetNames = LJCNetString.DelimitValues(targetColumnList, "[", "]");
+      var b = new LJCTextBuilder();
       b.Line(Check(objectName, ObjectType.Foreign));
       b.Line($" ALTER TABLE [dbo].[{tableName}]");
       b.Line($"  ADD CONSTRAINT [{objectName}]");
@@ -330,8 +329,8 @@ namespace LJCDataUtility
     internal string AddPrimaryKey(string tableName
       , string objectName, string columnList)
     {
-      var columnNames = NetString.DelimitValues(columnList, "[", "]");
-      var b = new TextBuilder();
+      var columnNames = LJCNetString.DelimitValues(columnList, "[", "]");
+      var b = new LJCTextBuilder();
       b.Line(Check(objectName, ObjectType.Primary));
       b.Line($" ALTER TABLE [dbo].[{tableName}]");
       b.Line($"  ADD CONSTRAINT [{objectName}]");
@@ -348,8 +347,8 @@ namespace LJCDataUtility
     internal string AddUniqueKey(string tableName
       , string objectName, string columnList)
     {
-      var columnNames = NetString.DelimitValues(columnList, "[", "]");
-      var b = new TextBuilder();
+      var columnNames = LJCNetString.DelimitValues(columnList, "[", "]");
+      var b = new LJCTextBuilder();
       b.Line(Check(objectName, ObjectType.Unique));
       b.Line($" ALTER TABLE [dbo].[{tableName}]");
       b.Line($"  ADD CONSTRAINT [{objectName}]");
@@ -395,7 +394,7 @@ namespace LJCDataUtility
       CreateTable(dataColumns);
 
       var keyValues = ParentObject.PrimaryKeyColumns();
-      if (NetString.HasValue(keyValues))
+      if (LJC.HasText(keyValues))
       {
         Line();
         var text = AddPrimaryKey(TableName, PKName, keyValues);
@@ -403,7 +402,7 @@ namespace LJCDataUtility
       }
 
       keyValues = ParentObject.UniqueKeyColumns();
-      if (NetString.HasValue(keyValues))
+      if (LJC.HasText(keyValues))
       {
         Line();
         var text = AddUniqueKey(TableName, UQName, keyValues);
@@ -421,7 +420,7 @@ namespace LJCDataUtility
     internal string DropConstraint(string tableName
       , string objectName, ObjectType objectType)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line(Check(objectName, objectType, true));
       b.Line($" ALTER TABLE[dbo].[{tableName}]");
       b.Line($"  DROP CONSTRAINT[{objectName}]");
@@ -434,7 +433,7 @@ namespace LJCDataUtility
     /// <include path='members/NameAndType/*' file='Doc/ProcBuilder.xml'/>
     internal string NameAndType(DataUtilColumn dataColumn)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
 
       // Column Name
       b.Text($"  {BeginDelimiter}");
@@ -454,7 +453,7 @@ namespace LJCDataUtility
     /// <include path='members/RenameTableSQL/*' file='Doc/ProcBuilder.xml'/>
     internal string RenameTableSQL(long tableID, long siteID, DataKeys dataKeys)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line($"USE [{DBName}]");
       b.Line();
       b.Line("/*");
@@ -538,7 +537,7 @@ namespace LJCDataUtility
     /// <returns>The table begin SQL text.</returns>
     internal string TableBegin()
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line();
       b.Text("/* Create Table */");
       b.AddLine(Check(TableName, ObjectType.Table));
@@ -553,7 +552,7 @@ namespace LJCDataUtility
     /// <include path='members/TableColumn/*' file='Doc/ProcBuilder.xml'/>
     internal string TableColumn(DataUtilColumn dataColumn)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText(ItemEnd(HasColumns));
       b.Text(NameAndType(dataColumn));
 
@@ -587,7 +586,7 @@ namespace LJCDataUtility
     /// <returns>The table end SQL text.</returns>
     internal string TableEnd()
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.Line(" )");
       b.Line("END");
       string retString = b.ToString();
@@ -600,7 +599,7 @@ namespace LJCDataUtility
     /// <include path='members/TableIdentity/*' file='Doc/ProcBuilder.xml'/>
     internal string TableIdentity(DataUtilColumn dataColumn)
     {
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       b.AddText(ItemEnd(HasColumns));
       b.Text(NameAndType(dataColumn));
       b.AddText($" IDENTITY ({dataColumn.IdentityStart}");
@@ -638,7 +637,7 @@ namespace LJCDataUtility
       {
         not = " NOT";
       }
-      var b = new TextBuilder();
+      var b = new LJCTextBuilder();
       if (!EndsWith("\r\n\r\n"))
       {
         b.Line();
@@ -758,7 +757,7 @@ namespace LJCDataUtility
     }
 
     // Gets or sets the TextBuilder object.
-    private TextBuilder Builder { get; set; }
+    private LJCTextBuilder Builder { get; set; }
     #endregion
   }
 

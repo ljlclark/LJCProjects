@@ -4,7 +4,6 @@
 using LJCNetCommon;
 using System.Collections.Generic;
 using System.Xml.Serialization;
-using LJC = LJCNetCommon.NetCommon;
 
 namespace LJCDataUtilityDAL
 {
@@ -42,7 +41,7 @@ namespace LJCDataUtilityDAL
     ///  path='members/Constructor/*'/>
     public DataTables2()
     {
-      mArgError = new ArgError("LJCDataUtilityDAL.DataTables2");
+      mArgError = new LJCArgError("LJCDataUtilityDAL.DataTables2");
       mPrevCount = -1;
     }
 
@@ -139,7 +138,7 @@ namespace LJCDataUtilityDAL
 
     #region Class Data
 
-    private readonly ArgError mArgError;
+    private readonly LJCArgError mArgError;
 
     private int mPrevCount;
     private SortType mSortType;
