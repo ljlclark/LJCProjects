@@ -1,8 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <!-- Copyright (c) Lester J. Clark and Contributors. -->
 <!-- Licensed under the MIT License. -->
-<!-- LJC.xml -->
-<!-- Members, Name, Summary and Param verified. -->
+<!-- LJC5.xml -->
 <members>
   <!-- Class -->
   <LJC>
@@ -157,7 +156,7 @@
       Format the date value for display.
     </summary>
     <param name="dateTime">The DateTime value.</param>
-    <returns>The display date string.</returns>
+    <returns>The UI formatted date string "MM/dd/yyyy".</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -465,7 +464,7 @@
       Checks an IList collection for items.
     </summary>
     <param name="list">The IList interface.</param>
-    <returns>true if the collection contains items; otherwise false.</returns>
+    <returns>true if the collection contains items; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -529,9 +528,7 @@
       Checks if a text value exists.
     </summary>
     <param name="text">The text value.</param>
-    <returns>
-      true if the text has a value; otherwise false.
-    </returns>
+    <returns>true if the text has a value; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -738,7 +735,7 @@
       Get a console character option value.
     </summary>
     <param name="prompt">The prompt string.</param>
-    <param name="options">The available options value.</param>
+    <param name="options">The available option values.</param>
     <returns>The valid selected option.</returns>
     <parentGroup>console</parentGroup>
     <example>
@@ -798,8 +795,8 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The byte value or the byte default if the object is null.
-      Also returns false if the object is not type "byte".
+      The byte value or byte default if the object is null.
+      Also returns the byte default if the object is not type "byte".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -859,7 +856,7 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The char value or the char default if the object is null.
+      The char value or char default if the object is null.
       Also returns the char default if the object is not type "char".
     </returns>
     <parentGroup>value</parentGroup>
@@ -1184,7 +1181,7 @@
       Gets an instantiated object value.
     </summary>
     <param name="value">The value object.</param>
-    <returns>The instantiated object.</returns>
+    <returns>The instantiated object or null.</returns>
     <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -1271,7 +1268,7 @@
     </example>
   </GetDbDateTime>
 
-  <!-- Project Config Values Methods -->
+  <!-- Configuration Methods -->
   <ConfigBool>
     <summary>
       Retrieves the Config bool value.
@@ -1933,7 +1930,6 @@
         // Creates a memory stream from a string.
         private static void StringToMemStream()
         {
-          // Creates a memory stream from a string.
           using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Check the text.

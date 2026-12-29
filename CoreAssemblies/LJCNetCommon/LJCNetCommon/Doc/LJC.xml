@@ -25,7 +25,7 @@
     <group name="dataType">DataType Names</group>
   </LJC>
 
-  <!--  Common Methods -->
+  <!-- Common Methods -->
   <DbDateTimeString>
     <summary>
       Formats the DateTime value to a date/time string in database format.
@@ -52,7 +52,7 @@
     <summary>
       Creates the keys collection.
     </summary>
-    <param name="propertyName">The property name.</param>
+    <param name="propertyName">The object property name.</param>
     <param name="searchValue">The search value.</param>
     <returns>The data value keys.</returns>
     <parentGroup>common</parentGroup>
@@ -79,7 +79,7 @@
   </Keys>
   <MinSqlDate>
     <summary>
-      Get the minimum date value.
+      Gets the minimum date value.
     </summary>
     <returns>The SQL minimum date/time string.</returns>
     <parentGroup>common</parentGroup>
@@ -103,7 +103,7 @@
       Gets a short from a text string.
     </summary>
     <param name="text">The text value.</param>
-    <returns>The short value.</returns>
+    <returns>The short int value.</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -156,7 +156,7 @@
     <summary>
       Format the date value for display.
     </summary>
-    <param name="dateTime">The DataTime value.</param>
+    <param name="dateTime">The DateTime value.</param>
     <returns>The UI formatted date string "MM/dd/yyyy".</returns>
     <parentGroup>common</parentGroup>
     <example>
@@ -179,7 +179,7 @@
     <summary>
       Format the date/time value for display.
     </summary>
-    <param name="dateTime">The DataTime value.</param>
+    <param name="dateTime">The DateTime value.</param>
     <returns>The date/time string "MM/dd/yyyy HH:mm:ss".</returns>
     <parentGroup>common</parentGroup>
     <example>
@@ -202,7 +202,7 @@
     <summary>
       Format the date/time to time for display.
     </summary>
-    <param name="dateTime">The DataTime value.</param>
+    <param name="dateTime">The DateTime value.</param>
     <returns>The time string "HH:mm:ss".</returns>
     <parentGroup>common</parentGroup>
     <example>
@@ -222,7 +222,7 @@
     </example>
   </UITimeString>
 
-  <!-- Check Values Functions -->
+  <!-- Check Values Methods -->
   <CheckArgument>
     <summary>
       Check for missing argument of type: string with no value, null,
@@ -400,7 +400,7 @@
     </returns>
     <parentGroup>check</parentGroup>
     <remarks>
-      This allows a single if statement where the DataTable value may be null.
+      This allows a single "if" statement where the DataTable value may be null.
     </remarks>
     <example>
       <code xml:space="preserve">
@@ -434,7 +434,7 @@
       Checks an array for elements.
     </summary>
     <param name="array">The array object.</param>
-    <returns>true if an array and it has elements.</returns>
+    <returns>true if an array and it has elements; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -650,13 +650,13 @@
     </example>
   </IsDbMinDate>
 
-  <!--  Console Methods -->
+  <!-- Console Methods -->
   <ClearReadKey>
     <summary>
       Clears an invalid ReadKey() selection.
     </summary>
-    <param name="prompt">The text prompt.</param>
-    <param name="value">The character value.</param>
+    <param name="prompt">The prompt string.</param>
+    <param name="value">The entered character value.</param>
     <parentGroup>console</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -706,8 +706,8 @@
     <summary>
       Clears an invalid ReadLine() selection.
     </summary>
-    <param name="prompt">The text prompt.</param>
-    <param name="value">The character value.</param>
+    <param name="prompt">The prompt string.</param>
+    <param name="value">The entered string value.</param>
     <parentGroup>console</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -736,8 +736,8 @@
     <summary>
       Get a console character option value.
     </summary>
-    <param name="prompt">The text prompt.</param>
-    <param name="options">The valid option characters.</param>
+    <param name="prompt">The prompt string.</param>
+    <param name="options">The available option values.</param>
     <returns>The valid selected option.</returns>
     <parentGroup>console</parentGroup>
     <example>
@@ -762,7 +762,7 @@
     </example>
   </KeyOption>
 
-  <!-- Object Data Functions -->
+  <!-- Object Data Methods -->
   <GetBoolean>
     <summary>
       Gets a boolean value from an object.
@@ -854,7 +854,7 @@
   </GetBytes>
   <GetChar>
     <summary>
-      Gets a byte value from an object.
+      Gets a character value from an object.
     </summary>
     <param name="value">The value object.</param>
     <returns>
@@ -886,7 +886,7 @@
       Gets a character array from an object.
     </summary>
     <param name="value">The value object.</param>
-    <returns>The char array.</returns>
+    <returns>The character array.</returns>
     <parentGroup>value</parentGroup>
     <remarks>
       Returns an empty array if the value is null or not type character array.
@@ -1035,9 +1035,9 @@
       </code>
     </example>
   </GetFloat>
-  <GetGuid>
+  <GetGUID>
     <summary>
-      Returns the Guid value of the data field with the specified name.
+      Gets a GUID value from an object.
     </summary>
     <param name="value">The value object.</param>
     <returns>
@@ -1064,7 +1064,7 @@
         }
       </code>
     </example>
-  </GetGuid>
+  </GetGUID>
   <GetInt16>
     <summary>
       Gets a short value from an object.
@@ -1145,6 +1145,7 @@
 
           // Gets a long value from an object.
           long value = LJC.GetInt64(obj);
+          // value = 3
         }
       </code>
     </example>
@@ -1303,7 +1304,7 @@
         using LJCNetCommon;
 
         // This returns true.
-        bool localDbAccess = NetCommon.ConfigBool("LocalDbDataAccess");
+        bool localDbAccess = LJC.ConfigBool("LocalDbDataAccess");
       </code>
     </example>
   </ConfigBool>
@@ -1342,7 +1343,7 @@
 
         // This returns var beginColor that is Color.AliceBlue.
         // If the key is not found it returns Color.Black.
-        NetCommon.ConfigColor("BeginColor", out Color beginColor);
+        LJC.ConfigColor("BeginColor", out Color beginColor);
       </code>
     </example>
   </ConfigColor>
@@ -1379,7 +1380,7 @@
         using LJCNetCommon;
 
         // This returns "MySql".
-        string dbType = NetCommon.ConfigString("ConnectionType");
+        string dbType = LJC.ConfigString("ConnectionType");
       </code>
     </example>
   </ConfigString>
@@ -1400,7 +1401,7 @@
   <!-- Serialization Methods -->
   <XmlDeserialize>
     <summary>
-      Deserialize an XML message file to an object. (E)
+      Deserialize an XML message file to an object.
     </summary>
     <param name="type">The object type.</param>
     <param name="fileSpec">The input file spec.</param>
@@ -1440,7 +1441,7 @@
   </XmlDeserialize>
   <XmlDeserializeMessage>
     <summary>
-      Deserialize an XML message string to an object. (E)
+      Deserialize an XML message string to an object.
     </summary>
     <param name="type">The object type.</param>
     <param name="message">The message string.</param>
@@ -1478,7 +1479,7 @@
   </XmlDeserializeMessage>
   <XmlSerialize>
     <summary>
-      Serialize an object to an XML message file. (E)
+      Serialize an object to an XML message file.
     </summary>
     <param name="type">The object type.</param>
     <param name="data">The object reference.</param>
@@ -1521,7 +1522,7 @@
   </XmlSerialize>
   <XmlSerializeToString>
     <summary>
-      Serialize an object to an XML message string. (E)
+      Serialize an object to an XML message string.
     </summary>
     <param name="type">The object type.</param>
     <param name="data">The object reference.</param>
@@ -1559,7 +1560,7 @@
     </example>
   </XmlSerializeToString>
 
-  <!-- Text Transform Functions -->
+  <!-- Text Conversion Functions -->
   <Base64BytesToText>
     <summary>
       Decodes a Base64 byte array to a Text value.
@@ -1575,10 +1576,12 @@
         private static void Base64BytesToText()
         {
           // Setup
+          // Encodes a Text value to a Base64 byte array.
           byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Decodes a Base64 byte array to a Text value.
           string text = LJC.Base64BytesToText(base64Bytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1588,7 +1591,7 @@
       Encodes a Text value to a Base64 byte array.
     </summary>
     <param name="text">The Text value.</param>
-    <returns>Tye Base64 byte array.</returns>
+    <returns>The Base64 byte array.</returns>
     <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -1602,6 +1605,7 @@
 
           // Check the text.
           string text = LJC.Base64BytesToText(base64Bytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1622,13 +1626,15 @@
         private static void Base64BytesToTextBytes()
         {
           // Setup
+          // Encodes a Text value to a Base64 byte array.
           byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Decodes a Base64 byte array to a Text byte array.
           byte[] textBytes = LJC.Base64BytesToTextBytes(base64Bytes);
 
           // Check the text.
-          string text = NetCommon.BytesToText(textBytes);
+          string text = LJC.BytesToText(textBytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1648,6 +1654,7 @@
         private static void TextBytesToBase64Bytes()
         {
           // Setup
+          // Creates a byte array from text.
           byte[] textBytes = LJC.TextToBytes("Text");
 
           // Encodes a byte array to a Base64 byte array.
@@ -1655,6 +1662,7 @@
 
           // Check the text.
           string text = LJC.Base64BytesToText(base64Bytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1675,10 +1683,12 @@
         private static void Base64ToText()
         {
           // Setup
+          // Encodes a Text value to a Base64 value.
           string base64 = LJC.TextToBase64("Text");
 
           // Decodes a Base64 string to Text.
           string text = LJC.Base64ToText(base64);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1704,6 +1714,7 @@
 
           // Check the text.
           text = LJC.Base64ToText(base64);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1724,6 +1735,7 @@
         public static void Base64ToTextBytes()
         {
           // Setup
+          // Encodes a Text value to a Base64 value.
           string base64 = LJC.TextToBase64("Text");
 
           // Decodes a Base64 value to a Text byte array.
@@ -1731,6 +1743,7 @@
 
           // Check the text.
           string text = LJC.BytesToText(textBytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1750,6 +1763,7 @@
         public static void TextBytesToBase64()
         {
           // Setup
+          // Creates a byte array from text.
           byte[] TextBytes = LJC.TextToBytes("Text");
 
           // Encodes a Text byte array to a Base64 value.
@@ -1757,6 +1771,7 @@
 
           // Check the text.
           string text = LJC.Base64ToText(base64);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1777,10 +1792,12 @@
         private static void BytesToText()
         {
           // Setup
+          // Creates a byte array from text.
           byte[] bytes = LJC.TextToBytes("Text");
 
           // Creates text from a byte array.
           string text = LJC.BytesToText(bytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1807,6 +1824,7 @@
 
           // Check the text.
           text = LJC.BytesToText(bytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1829,14 +1847,16 @@
         {
           // Setup
           byte[] textBytes;
-          using (Stream stream = NetCommon.StringToMemStream("Text"))
+          // Creates a memory stream from a string.
+          using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Copies a memory stream to a byte array.
-            textBytes = NetCommon.MemStreamToBytes(stream);
+            textBytes = LJC.MemStreamToBytes(stream);
           }
 
           // Check the text.
-          string text = NetCommon.BytesToText(textBytes);
+          string text = LJC.BytesToText(textBytes);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1857,6 +1877,7 @@
         private static void BytesToMemStream()
         {
           // Setup
+          // Creates a byte array from text.
           byte[] bytes = LJC.TextToBytes("Text");
 
           // Copies a byte array to a memory stream.
@@ -1864,6 +1885,7 @@
           {
             // Check the text.
             string text = LJC.MemStreamToString(stream);
+            // text = "Text"
           }
         }
       </code>
@@ -1886,10 +1908,12 @@
         private static void MemStreamToString()
         {
           // Setup
+          // Creates a memory stream from a string.
           using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Creates a string from a memory stream.
             string text = LJC.MemStreamToString(stream);
+            // text = "Text"
           }
         }
       </code>
@@ -1901,6 +1925,7 @@
     </summary>
     <param name="text">The Text value.</param>
     <returns>The reference to the memory stream.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using System.IO;
@@ -1913,6 +1938,7 @@
           {
             // Check the text.
             string text = LJC.MemStreamToString(stream);
+            // text = "Text"
           }
         }
       </code>
@@ -1935,10 +1961,12 @@
         {
           // Setup
           string xml = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
+          // Encodes a string with XML escape values.
           string encoded = LJC.XmlEncode(xml);
 
           // Decodes an encoded XML string.
           string text = LJC.XmlDecode(encoded);
+          // text = "Text"
         }
       </code>
     </example>
@@ -1965,6 +1993,7 @@
 
           // Check the text.
           string text = LJC.XmlDecode(encoded);
+          // text = "Text"
         }
       </code>
     </example>
@@ -2037,4 +2066,10 @@
     </summary>
     <parentGroup>dataType</parentGroup>
   </TypeString>
+  <IgnoreCase>
+    <summary>
+      The ignore case constant.
+    </summary>
+    <parentGroup>dataType</parentGroup>
+  </IgnoreCase>
 </members>

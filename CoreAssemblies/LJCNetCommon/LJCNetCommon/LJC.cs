@@ -43,7 +43,7 @@ namespace LJCNetCommon
       };
     }
 
-    // Get the minimum date value.
+    // Gets the minimum date value.
     /// <include file='Doc/LJC.xml'
     ///  path='members/MinSqlDate/*'/>
     public static string MinSqlDate()
@@ -72,7 +72,7 @@ namespace LJCNetCommon
     // Format the date value for display.
     /// <include file='Doc/LJC.xml'
     ///  path='members/UIDateString/*'/>
-    public static string UIDateString(DateTime? dateTime)
+    public static string UIDateString(DateTime dateTime)
     {
       string retValue = null;
 
@@ -121,7 +121,7 @@ namespace LJCNetCommon
     #region Check Values Methods
 
     // Check for missing argument of type: string with no value, null, 
-    //   , numeric, IList, DataTable.
+    //   integer = 0, IList with no items, decimal = 0 or DataTable with no rows.
     /// <include file='Doc/LJC.xml'
     ///  path='members/CheckArgument/*'/>
     public static bool CheckArgument<T>(T argument
@@ -130,13 +130,11 @@ namespace LJCNetCommon
       var retValue = true;
 
       if (argument != null
-        && typeof(string) == argument.GetType())
+        && typeof(string) == argument.GetType()
+        && !HasText(GetString(argument)))
       {
-        if (!HasText(GetString(argument)))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
 
       if (null == argument)
@@ -156,13 +154,11 @@ namespace LJCNetCommon
         }
       }
 
-      if (typeof(IList) == argument.GetType())
+      if (typeof(IList) == argument.GetType()
+        && HasListItems((IList)argument))
       {
-        if (HasListItems((IList)argument))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
 
       if (typeof(decimal) == argument.GetType()
@@ -176,14 +172,12 @@ namespace LJCNetCommon
         }
       }
 
-      if (typeof(DataTable) == argument.GetType())
+      if (typeof(DataTable) == argument.GetType()
+        && argument is DataTable dataTable
+        && HasTableData(dataTable))
       {
-        if (argument is DataTable dataTable
-          && HasTableData(dataTable))
-        {
-          var message = $"Missing argument {argName}.";
-          throw new ArgumentNullException(message);
-        }
+        var message = $"Missing argument {argName}.";
+        throw new ArgumentNullException(message);
       }
       return retValue;
     }
@@ -218,7 +212,7 @@ namespace LJCNetCommon
       return retValue;
     }
 
-    // Checks a DataColumnCollection for items.
+    // Checks an ADO DataColumn Collection for items.
     /// <include file='Doc/LJC.xml'
     ///  path='members/HasTableColumns1/*'/>
     public static bool HasTableColumns(DataColumnCollection adoColumns)
@@ -605,7 +599,7 @@ namespace LJCNetCommon
       return retValue;
     }
 
-    // Gets a decimal value from an object.
+    // Gets a double value from an object.
     /// <include file='Doc/LJC.xml'
     ///  path='members/GetDouble/*'/>
     public static double GetDouble(object value)
@@ -649,7 +643,7 @@ namespace LJCNetCommon
       return retValue;
     }
 
-    // Returns the Guid value of the data field with the specified name. 
+    // Gets a GUID value from an object. 
     /// <include file='Doc/LJC.xml'
     ///  path='members/GetGuid/*'/>
     public static Guid GetGuid(object value)

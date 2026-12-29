@@ -25,8 +25,7 @@ namespace LJCNetCommon5
     {
       string retValue;
 
-      var value = dateTime.ToString("yyyy/MM/dd HH:mm:ss");
-      retValue = $"'{value}'";
+      retValue = dateTime.ToString("yyyy/MM/dd HH:mm:ss");
       return retValue;
     }
 
@@ -1113,7 +1112,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Encodes a byte array to a Base64 byte array.
+    // Encodes a Text byte array to a Base64 byte array.
     /// <include file='Doc/LJC.xml'
     ///  path='members/TextBytesToBase64Bytes/*'/>
     public static byte[] TextBytesToBase64Bytes(byte[] bytes)
