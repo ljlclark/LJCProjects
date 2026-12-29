@@ -76,10 +76,20 @@ namespace LJCDocObjLib
       var assemblyManager = Managers.DocAssemblyManager;
       foreach (DocAssemblyGroup assemblyGroup in AssemblyGroups)
       {
+        if (false == assemblyGroup.ActiveFlag)
+        {
+          continue;
+        }
+
         // Process each group DocAssembly.
         var groupAssemblies = assemblyManager.LoadWithParentID(assemblyGroup.ID);
         foreach (DocAssembly groupAssembly in groupAssemblies)
         {
+          if (false == groupAssembly.ActiveFlag)
+          {
+            continue;
+          }
+
           // Check if assembly file is HTML.
           success = true;
           bool isHtml = ".html" == Path.GetExtension(groupAssembly.FileSpec).ToLower();

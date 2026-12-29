@@ -119,7 +119,7 @@ namespace LJCNetCommon5
     #region Check Values Methods
 
     // Check for missing argument of type: string with no value, null, 
-    //   , numeric, IList, DataTable.
+    //   integer = 0, IList with no items, decimal = 0 or DataTable with no rows.
     /// <include file='Doc/LJC.xml'
     ///  path='members/CheckArgument/*'/>
     public static bool CheckArgument<T>([NotNullWhen(true)] T? argument
@@ -210,7 +210,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Checks a DataColumnCollection for items.
+    // Checks an ADO DataColumn Collection for items.
     /// <include file='Doc/LJC.xml'
     ///  path='members/HasTableColumns1/*'/>
     public static bool HasTableColumns([NotNullWhen(true)]
@@ -598,7 +598,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Gets a decimal value from an object.
+    // Gets a double value from an object.
     /// <include file='Doc/LJC.xml'
     ///  path='members/GetDouble/*'/>
     public static double GetDouble(object? value)
@@ -642,7 +642,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Returns the Guid value of the data field with the specified name. 
+    // Gets a GUID value from an object.
     /// <include file='Doc/LJC.xml'
     ///  path='members/GetGuid/*'/>
     public static Guid GetGuid(object? value)
@@ -1113,7 +1113,7 @@ namespace LJCNetCommon5
       return retValue;
     }
 
-    // Encodes a Text byte array to a Base64 byte array.
+    // Encodes a byte array to a Base64 byte array.
     /// <include file='Doc/LJC.xml'
     ///  path='members/TextBytesToBase64Bytes/*'/>
     public static byte[] TextBytesToBase64Bytes(byte[] bytes)

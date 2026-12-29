@@ -70,10 +70,10 @@ namespace LJCGenDoc
         // LJCDocGenLib.GenType.GetTypePage();
         // LJCDocGenLib.CreateTypeXML.GetXMLData();
         // LJCDocGenLib.GenMethod.GenMethodPage();
-        // LJCDocGenLib.CrerateMethodXML.GetXMLData();
+        // LJCDocGenLib.CreateMethodXML.GetXMLData();
         // LJCGenTextLib.GenerateText.GenRepeatItem();
         var pageCount = ValuesGenDoc.Instance.GenPageCount.ToString();
-        File.WriteAllText("HTMLPageCount.txt", pageCount); ;
+        File.WriteAllText("HTMLPageCount.txt", pageCount);
       }
     }
 

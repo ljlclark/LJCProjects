@@ -76,10 +76,21 @@ namespace LJCGenDocLib
     {
       StringBuilder builder = new StringBuilder(128);
 
-      builder.Append(CreateHTMLSection(HTMLSection.Head));
+      var sectionCreated = false;
+      //builder.Append(CreateHTMLSection(HTMLSection.Head));
       var assemblyGroups = DataRoot.AssemblyGroups.OrderBy(g => g.Sequence).ToList();
       foreach (DocAssemblyGroup assemblyGroup in assemblyGroups)
       {
+        if (false == assemblyGroup.ActiveFlag)
+        {
+          continue;
+        }
+
+        if (false == sectionCreated)
+        {
+          sectionCreated = true;
+          builder.Append(CreateHTMLSection(HTMLSection.Head));
+        }
         builder.Append(CreateGroupSection(HTMLSection.Head
           , assemblyGroup.Heading));
 

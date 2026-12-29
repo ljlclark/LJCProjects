@@ -10,10 +10,19 @@
     </summary>
     <remarks>
       <para>
-        The NetCommon class contains static methods for all .NET Framework
-        program types.
+        The LJC class contains static methods for all .NET Framework program
+        types.
       </para>
     </remarks>
+    <group name="common">Common</group>
+    <group name="check">Check Values</group>
+    <group name="console">Console</group>
+    <group name="value">Values</group>
+    <group name="additional">Additional Values</group>
+    <group name="config">Project Config Value</group>
+    <group name="serialize">Serialization</group>
+    <group name="convert">Text Conversion</group>
+    <group name="dataType">DataType Names</group>
   </LJC>
 
   <!--  Common Methods -->
@@ -22,7 +31,22 @@
       Formats the DateTime value to a date/time string in database format.
     </summary>
     <param name="dateTime">The DataTime value.</param>
-    <returns>The database input date/time string.</returns>
+    <returns>A SQL compatible format date/time string.</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Formats the DateTime value to a date/time string in database format.
+        private void DbDateTimeString()
+        {
+          // Test Method
+          var dateTime = new DateTime(2025, 12, 25, 21, 30, 0);
+          var result = LJC.DbDateTimeString(dateTime);
+          // result = "2025/12/25 21:30:00";
+        }
+      </code>
+    </example>
   </DbDateTimeString>
   <Keys>
     <summary>
@@ -31,12 +55,48 @@
     <param name="propertyName">The property name.</param>
     <param name="searchValue">The search value.</param>
     <returns>The data value keys.</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Creates the keys collection.
+        private void Keys()
+        {
+          // Test Method
+          var keys = LJC.Keys("PropertyName", "SearchValue");
+
+          var value = keys[0].Value;
+          var result = "";
+          if (value != null)
+          {
+            result = value.ToString();
+          }
+          // result = "SearchValue";
+        }
+      </code>
+    </example>
   </Keys>
   <MinSqlDate>
     <summary>
       Get the minimum date value.
     </summary>
     <returns>The SQL minimum date/time string.</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Get the minimum date value.
+        private void MinSqlDate()
+        {
+          // Test Method
+          var result = LJC.MinSqlDate();
+
+          // result = "1753/01/01 00:00:00";
+        }
+      </code>
+    </example>
   </MinSqlDate>
   <ToInt16>
     <summary>
@@ -44,6 +104,26 @@
     </summary>
     <param name="text">The text value.</param>
     <returns>The short value.</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a short from a text string.
+        private void ToInt16()
+        {
+          // Test Method
+          var value = LJC.ToInt16("3");
+
+          var result = "";
+          if (value > 0)
+          {
+            result = value.ToString();
+          }
+          // result = "3";
+        }
+      </code>
+    </example>
   </ToInt16>
   <ToInt32>
     <summary>
@@ -51,6 +131,26 @@
     </summary>
     <param name="text">The text value.</param>
     <returns>The int value.</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets an int from a text string.
+        private void ToInt32()
+        {
+          // Test Method
+          var value = LJC.ToInt32("3");
+
+          var result = "";
+          if (value > 0)
+          {
+            result = value.ToString();
+          }
+          // result = "3";
+        }
+      </code>
+    </example>
   </ToInt32>
   <UIDateString>
     <summary>
@@ -58,20 +158,68 @@
     </summary>
     <param name="dateTime">The DataTime value.</param>
     <returns>The UI formatted date string "MM/dd/yyyy".</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Format the date value for display.
+        private void UIDateString()
+        {
+          var dateTime = new DateTime(2025, 12, 25, 12, 30, 10);
+
+          // Test Method
+          var result = LJC.UIDateString(dateTime);
+          // result = "12/25/2025";
+        }
+      </code>
+    </example>
   </UIDateString>
   <UIDateTimeString>
     <summary>
       Format the date/time value for display.
     </summary>
     <param name="dateTime">The DataTime value.</param>
-    <returns>The UI formatted date/time string "MM/dd/yyyy HH:mm:ss".</returns>
+    <returns>The date/time string "MM/dd/yyyy HH:mm:ss".</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Format the date/time value for display.
+        private void UIDateTimeString()
+        {
+          var dateTime = new DateTime(2025, 12, 25, 12, 30, 10);
+
+          // Test Method
+          var result = LJC.UIDateTimeString(dateTime);
+          // result = "12/25/2025 12:30:10";
+        }
+      </code>
+    </example>
   </UIDateTimeString>
   <UITimeString>
     <summary>
       Format the date/time to time for display.
     </summary>
     <param name="dateTime">The DataTime value.</param>
-    <returns>The UI formatted time string "HH:mm:ss".</returns>
+    <returns>The time string "HH:mm:ss".</returns>
+    <parentGroup>common</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Format the date/time to time for display.
+        private void UITimeString()
+        {
+          var dateTime = new DateTime(2025, 12, 25, 12, 30, 10);
+
+          // Test Method
+          var result = LJC.UITimeString(dateTime);
+          // result = "12:30 PM";
+        }
+      </code>
+    </example>
   </UITimeString>
 
   <!-- Check Values Functions -->
@@ -85,7 +233,43 @@
     <param name="argName">The argument name.</param>
     <exception cref="ArgumentNullException">Argument Null Exception</exception>
     <exception cref="ArgumentException">Argument Exception</exception>
-    <returns>true if argument is valid; otherwise, false.</returns>
+    <returns>true if a valid value; otherwise throws an exception.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Check for missing argument of type: string with no value, null, 
+        private void CheckArgument()
+        {
+          var methodName = "CheckArgument()";
+
+          // Test Method
+          var value = LJC.CheckArgument("X", "StringArg");
+
+          var result = value.ToString();
+          // result = "True";
+
+          value = LJC.CheckArgument(3, "IntArg");
+          result = value.ToString();
+          // result = "True";
+
+          value = LJC.CheckArgument(3.14, "FloatArg");
+          result = value.ToString();
+          // result = "True";
+
+          List&lt;string&gt; list = [];
+          value = LJC.CheckArgument(list, "ListArg");
+          result = value.ToString();
+          // result = "True";
+
+          DataTable dataTable = new();
+          value = LJC.CheckArgument(dataTable, "DataTableArg");
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </CheckArgument>
   <CompareNull>
     <summary>
@@ -96,11 +280,15 @@
     <returns>
       The integer that indicates the order relationship of the objects.
     </returns>
+    <parentGroup>check</parentGroup>
     <remarks>
-      -2    - Neither object is null.&lt;br /&gt;
-      -1    - Null object x precedes object y.&lt;br /&gt;
-      0     - Object x and object y are both null.&lt;br /&gt;
-      1     - Object x follows null object y.
+      LJCNetString.CompareNotNullFinal (-2) - Neither object is null.
+      &lt;br /&gt;
+      LJCNetString.CompareLess (-1) - Null object x precedes object y.
+      &lt;br /&gt;
+      LJCNetString.CompareEqual (0) - Object x and object y are both null.
+      &lt;br /&gt;
+      LJCNetString.CompareGreater (1) - Object x follows null object y.
     </remarks>
     <example>
       <code xml:space="preserve">
@@ -111,22 +299,23 @@
         public class NameComparer : IComparer&lt;ClassName&gt;
         {
           // Compares two objects.
-          /// &lt;include path='members/Compare/*' file='../../../CoreUtilities/LJCGenDoc/Common/Data.xml'/&gt;
+          /// &lt;include file='../../../CoreUtilities/LJCGenDoc/Common/Data.xml'
+          ///   path='members/Compare/*'/&gt;
           public int Compare(ClassName x, ClassName y)
           {
             int retValue;
 
-            retValue = NetCommon.CompareNull(x, y);
-            if (-2 == retValue)
+            retValue = LJC.CompareNull(x, y);
+            if (LJCNetString.CompareNotNullFinal == retValue)
             {
-              retValue = NetCommon.CompareNull(x.Name, y.Name);
-              if (-2 == retValue)
+              retValue = LJC.CompareNull(x.Name, y.Name);
+              if (LJCNetString.CompareNotNullFinal == retValue)
               {
-              // Case sensitive.
-              //retValue = x.Name.CompareTo(y.Name);
+                // Case sensitive.
+                //retValue = x.Name.CompareTo(y.Name);
 
-              // Not case sensitive.
-              retValue = string.Compare(x.Name, y.Name, true);
+                // Not case sensitive.
+                retValue = string.Compare(x.Name, y.Name, true);
               }
             }
             return retValue;
@@ -137,38 +326,105 @@
   </CompareNull>
   <HasTableColumns1>
     <summary>
-      Checks a DataColumns collection for items.
+      Checks an ADO DataColumns collection for items.
     </summary>
-    <param name="adoColumns">The DataColumns collection.</param>
+    <param name="adoColumns">The ADO DataColumns collection.</param>
     <returns>true if the collection has items; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        using System.Data;
+
+        // Checks a DataColumnCollection for items.
+        private void HasTableColumns1()
+        {
+          var methodName = "HasTableColumns1()";
+
+          DataTable dataTable = new();
+
+          // Test Method
+          var value = LJC.HasTableColumns(dataTable.Columns);
+
+          var result = value.ToString();
+          // result = "False";
+
+          dataTable.Columns.Add("Name", typeof(string));
+          value = LJC.HasTableColumns(dataTable.Columns);
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </HasTableColumns1>
   <HasTableColumns2>
     <summary>
-      Checks a data table for columns definitions.
+      Checks a data table for columns.
     </summary>
     <param name="dataTable">The data table object.</param>
     <returns>true if the data table contains Columns; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        using System.Data;
+
+        // Checks a table for data columns.
+        private void HasTableColumns2()
+        {
+          var methodName = "HasTableColumns2()";
+
+          DataTable dataTable = new();
+
+          // Test Method
+          var value = LJC.HasTableColumns(dataTable);
+
+          var result = value.ToString();
+          // result = "False";
+
+          dataTable.Columns.Add("Name", typeof(string));
+          value = LJC.HasTableColumns(dataTable);
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </HasTableColumns2>
   <HasTableData>
     <summary>
       Checks a data table for rows.
     </summary>
     <param name="dataTable">The data table object.</param>
-    <returns>true if the data table contains rows; otherwise, false.</returns>
+    <returns>
+      true if a data table and it contains rows; otherwise, false.
+    </returns>
+    <parentGroup>check</parentGroup>
     <remarks>
       This allows a single if statement where the DataTable value may be null.
     </remarks>
     <example>
       <code xml:space="preserve">
-        using System.Data;
         using LJCNetCommon;
+        using System.Data;
 
-        private static void HasData()
+        // Checks a data table for rows.
+        private void HasTableData()
         {
-          DataTable dataTable = new DataTable();
+          var methodName = "HasTableData()";
 
-          // Returns false.
-          bool result = NetCommon.HasData(dataTable);
+          DataTable dataTable = new();
+          dataTable.Columns.Add("Name", typeof(string));
+
+          // Test Method
+          var value = LJC.HasTableData(dataTable);
+
+          var result = value.ToString();
+          // result = "False";
+
+          dataTable.Rows.Add(["NameValue"]);
+          value = LJC.HasTableData(dataTable);
+          result = value.ToString();
+          // result = "True";
         }
       </code>
     </example>
@@ -179,6 +435,31 @@
     </summary>
     <param name="array">The array object.</param>
     <returns>true if an array and it has elements.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks an array for elements.
+        private void HasArrayElements()
+        {
+          var methodName = "HasArrayElements()";
+
+          string[] array = [];
+
+          // Test Method
+          var value = LJC.HasArrayElements(array);
+
+          var result = value.ToString();
+          // result = "False";
+
+          array = ["Value1", "Value1"];
+          value = LJC.HasArrayElements(array);
+          result = value.ToString();
+          result = "True";
+        }
+      </code>
+    </example>
   </HasArrayElements>
   <HasListItems>
     <summary>
@@ -186,6 +467,31 @@
     </summary>
     <param name="list">The IList interface.</param>
     <returns>true if the collection contains items; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks an IList collection for items.
+        private void HasListItems()
+        {
+          var methodName = "HasListItems()";
+
+          List&lt;string&gt; list = [];
+
+          // Test Method
+          var value = LJC.HasListItems(list);
+
+          var result = value.ToString();
+          // result = "False";
+
+          list.Add("Value");
+          value = LJC.HasListItems(list);
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </HasListItems>
   <HasTables>
     <summary>
@@ -193,6 +499,31 @@
     </summary>
     <param name="dataSet">The DataSet object.</param>
     <returns>true if the DataSet has tables; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks a DataSet for tables.
+        private void HasTables()
+        {
+          var methodName = "HasTables()";
+
+          DataSet dataSet = new();
+
+          // Test Method
+          var value = LJC.HasTables(dataSet);
+
+          var result = value.ToString();
+          // result = "False";
+
+          dataSet.Tables.Add(new DataTable("Name"));
+          value = LJC.HasTables(dataSet);
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </HasTables>
   <HasText>
     <summary>
@@ -200,20 +531,83 @@
     </summary>
     <param name="text">The text value.</param>
     <returns>true if there is text; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks if a text value exists.
+        private void HasText()
+        {
+          var methodName = "HasText()";
+
+          var text = "";
+
+          // Test Method
+          var value = LJC.HasText(text);
+
+          var result = value.ToString();
+          // result = "False";
+
+          text = "Text";
+          value = LJC.HasText(text);
+          result = value.ToString();
+          // result = "True";
+        }
+      </code>
+    </example>
   </HasText>
   <IsEqual>
     <summary>
       Checks if two values are equal.
     </summary>
-    <typeparam name="T"></typeparam>
-    <param name="compareValue">The previous value.</param>
-    <param name="compareToValue">The new value.</param>
-    <param name="caseSensitive"></param>
+    <typeparam name="T">The argument type.</typeparam>
+    <param name="compareValue">The compare value.</param>
+    <param name="compareToValue">The compare to value.</param>
+    <param name="caseSensitive">
+      Indicates if the comparison is case sensitive.
+    </param>
     <returns>true if equal; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
     <remarks>
       Performs a strongly-typed value check of two objects where those
       objects are built-in system types.
     </remarks>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks if two values are equal.
+        private void IsEqual()
+        {
+          var methodName = "IsEqual()";
+
+          string compareValue = null;
+          string compareTo = null;
+
+          // Test Method
+          var value = LJC.IsEqual(compareValue, compareTo);
+
+          var result = value.ToString();
+          // result = "True";
+
+          compareTo = "X";
+          value = LJC.IsEqual(compareValue, compareTo);
+          result = value.ToString();
+          // result = "False";
+
+          compareValue = "x";
+          value = LJC.IsEqual(compareValue, compareTo);
+          result = value.ToString();
+          // result = "True";
+
+          compareValue = "x";
+          value = LJC.IsEqual(compareValue, compareTo, true);
+          result = value.ToString();
+          // result = "False";
+        }
+      </code>
+    </example>
   </IsEqual>
   <IsDbMinDate>
     <summary>
@@ -223,7 +617,37 @@
       The &lt;span class="userType"&gt;DateTime&lt;/span&gt;
       value.
     </param>
-    <returns>true if minimum; otherwise, false.</returns>
+    <returns>true if minimum or less; otherwise, false.</returns>
+    <parentGroup>check</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Checks if two values are equal.
+        private void IsDbMinDate()
+        {
+          var methodName = "IsDbMinDate()";
+
+          DateTime dateTime = new(1752, 1, 1);
+
+          // Test Method
+          var value = LJC.IsDbMinDate(dateTime);
+
+          var result = value.ToString();
+          // result = "True";
+
+          dateTime = new DateTime(1753, 1, 1);
+          value = LJC.IsDbMinDate(dateTime);
+          result = value.ToString();
+          // result = "True";
+
+          dateTime = new DateTime(1753, 1, 2);
+          value = LJC.IsDbMinDate(dateTime);
+          result = value.ToString();
+          // result = "False";
+        }
+      </code>
+    </example>
   </IsDbMinDate>
 
   <!--  Console Methods -->
@@ -233,6 +657,50 @@
     </summary>
     <param name="prompt">The text prompt.</param>
     <param name="value">The character value.</param>
+    <parentGroup>console</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Clears an invalid ReadKey() selection.
+        private static void ClearReadKey()
+        {
+          Console.WriteLine();
+          Console.WriteLine("TestLJC.ClearReadKey()");
+
+          Console.Write("Press the [backspace] key: ");
+          Console.ReadKey();
+          var charValue = '\b';
+
+          // Test Method
+          LJC.ClearReadKey("Press the [backspace] key: ", charValue);
+
+          Console.ReadKey();
+          Console.WriteLine();
+          Console.Write("Press the [space] key: ");
+          Console.ReadKey();
+          charValue = ' ';
+          LJC.ClearReadKey("Press the [space] key: ", charValue);
+
+          Console.ReadKey();
+          Console.WriteLine();
+          Console.Write("Press the [tab] key: ");
+          Console.ReadKey();
+          charValue = '\t';
+          LJC.ClearReadKey("Press the [tab] key: ", charValue);
+
+          Console.ReadKey();
+          Console.WriteLine();
+          Console.Write("Press the [enter] key: ");
+          Console.ReadKey();
+          charValue = '\r';
+          LJC.ClearReadKey("Press the [enter] key: ", charValue);
+
+          Console.ReadKey();
+          Console.WriteLine();
+        }
+      </code>
+    </example>
   </ClearReadKey>
   <ClearReadLine>
     <summary>
@@ -240,6 +708,29 @@
     </summary>
     <param name="prompt">The text prompt.</param>
     <param name="value">The character value.</param>
+    <parentGroup>console</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Clears an invalid ReadLine() selection.
+        private static void ClearReadLine()
+        {
+          Console.WriteLine();
+          Console.WriteLine("TestLJC.ClearReadLine()");
+
+          Console.Write("Press the [enter] key: X");
+          Console.ReadLine();
+          var value = "X";
+
+          // Test Method
+          LJC.ClearReadLine("Press the [enter] key: ", value);
+
+          Console.ReadKey();
+          Console.WriteLine();
+        }
+      </code>
+    </example>
   </ClearReadLine>
   <KeyOption>
     <summary>
@@ -248,6 +739,27 @@
     <param name="prompt">The text prompt.</param>
     <param name="options">The valid option characters.</param>
     <returns>The valid selected option.</returns>
+    <parentGroup>console</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Get a console character option value.
+        private static void KeyOption()
+        {
+          Console.WriteLine();
+          Console.WriteLine("TestLJC.KeyOption()");
+
+          var options = "X";
+          Console.WriteLine("Valid options are 'X'.");
+          Console.WriteLine();
+          Console.Write("Enter an option: ");
+
+          // Test Method
+          LJC.KeyOption("Enter an option: ", options);
+        }
+      </code>
+    </example>
   </KeyOption>
 
   <!-- Object Data Functions -->
@@ -260,6 +772,7 @@
       The boolean value or false if the object is null.
       Also returns false if the object is not type "bool".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -272,10 +785,8 @@
           object obj = setup;
 
           // Gets a short value from an object.
-          var result = NetCommon.GetBoolean(obj);
-
-          result:
-          // True
+          var result = LJC.GetBoolean(obj);
+          // result = True
         }
       </code>
     </example>
@@ -289,6 +800,7 @@
       The byte value or byte default if the object is null.
       Also returns the byte default if the object is not type "byte".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -301,11 +813,9 @@
           object obj = setup;
 
           // Gets a byte value from an object.
-          byte value = NetCommon.GetByte(obj);
+          byte value = LJC.GetByte(obj);
           var result = value.ToString();
-
-          // result:
-          // 65
+          // result = "65"
         }
       </code>
     </example>
@@ -316,6 +826,31 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>The byte array.</returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets an array of bytes from an object.
+        private void GetBytes()
+        {
+          var methodName = "GetBytes()";
+
+          // Simulates an Object value.
+          byte[] a = LJC.TextToBytes("A");
+          byte[] b = LJC.TextToBytes("B");
+          byte[] setup = [a[0], b[0]];
+          object obj = setup;
+
+          // Test Method
+          byte[] value = LJC.GetBytes(obj);
+
+          var resultValue = value[0];
+          var result = resultValue.ToString();
+          // result = "65";
+        }
+      </code>
+    </example>
   </GetBytes>
   <GetChar>
     <summary>
@@ -326,6 +861,7 @@
       The char value or char default if the object is null.
       Also returns the char default if the object is not type "char".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -338,10 +874,9 @@
           object obj = setup;
 
           // Gets a byte value from an object.
-          char value = NetCommon.GetChar(obj);
+          char value = LJC.GetChar(obj);
           var result = value.ToString();
-          var compare = "A";
-          TestCommon?.Write("GetChar()", result, compare);
+          // result = "A";
         }
       </code>
     </example>
@@ -352,6 +887,32 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>The char array.</returns>
+    <parentGroup>value</parentGroup>
+    <remarks>
+      Returns an empty array if the value is null or not type character array.
+    </remarks>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a character array from an object.
+        private void GetChars()
+        {
+          var methodName = "GetChars()";
+
+          // Simulates an Object value like that received from a DataTable.
+          char[] setup = ['A', 'B'];
+          object obj = setup;
+
+          // Test Method
+          char[] value = LJC.GetChars(obj);
+
+          var resultValue = value[0];
+          var result = resultValue.ToString();
+          // result = "A";
+        }
+      </code>
+    </example>
   </GetChars>
   <GetDateTime>
     <summary>
@@ -362,6 +923,30 @@
       The DateTime value or DateTime minimum if the object is null.
       Also returns the DataTime minimum if the object is not type "DateTime".
     </returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a DateTime value from an object.
+        private static void GetDateTime()
+        {
+          // Simulates an Object value like that received from a DataTable.
+          string setup = "2026/06/15 12:30:00 PM";
+          object obj = setup;
+
+          // Gets a decimal value from an object.
+          DateTime? returnValue = LJC.GetDateTime(obj);
+          if (returnValue != null)
+          {
+            DateTime value = (DateTime)returnValue;
+            var result = $"{value:yyyy/MM/dd HH:mm:ss tt}";
+            //result = value.ToString("yyyy/MM/dd HH:mm:ss tt");
+            // result = "2026/06/15 12:30:00 PM";
+          }
+        }
+      </code>
+    </example>
   </GetDateTime>
   <GetDecimal>
     <summary>
@@ -373,6 +958,7 @@
       Also returns the decimal default if the object is not type "decimal",
       "long", "int" or "short".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -385,7 +971,8 @@
           object obj = setup;
 
           // Gets a decimal value from an object.
-          decimal value = NetCommon.GetDecimal(obj);
+          decimal value = LJC.GetDecimal(obj);
+          // value = 3.14
         }
       </code>
     </example>
@@ -400,6 +987,24 @@
       Also returns the double default if the object is not type "double",
       "decimal", "long", "int" or "short".
     </returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a double value from an object.
+        private static void GetDouble()
+        {
+          // Simulates an Object value like that received from a DataTable.
+          double setup = 3.14d;
+          object obj = setup;
+
+          // Gets a decimal value from an object.
+          double result = LJC.GetDouble(obj);
+          // result = 3.14;
+        }
+      </code>
+    </example>
   </GetDouble>
   <GetFloat>
     <summary>
@@ -411,6 +1016,24 @@
       Also returns the float default if the object is not type "single", "long",
       "int" or "short".
     </returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a float (single) value from an object.
+        private static void GetFloat()
+        {
+          // Simulates an Object value like that received from a DataTable.
+          float setup = 3.14f;
+          object obj = setup;
+
+          // Gets a decimal value from an object.
+          float result = LJC.GetSingle(obj);
+          result = 3.14;
+        }
+      </code>
+    </example>
   </GetFloat>
   <GetGuid>
     <summary>
@@ -421,6 +1044,26 @@
       The Guid value or Guid default if the object is null.
       Also returns the Guid default if the object is not type "guid".
     </returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+
+        // Gets a GUID value from an object.
+        private void GetGuid()
+        {
+          var methodName = "GetGuid()";
+
+          // Simulates an Object value.
+          var guid = Guid.NewGuid();
+          object obj = guid;
+
+          // Test Method
+          var value = LJC.GetGuid(obj);
+          var result = value.ToString();
+        }
+      </code>
+    </example>
   </GetGuid>
   <GetInt16>
     <summary>
@@ -431,6 +1074,7 @@
       The long value or short default if the object is null.
       Also returns the short default if the object is not type "short".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -443,7 +1087,8 @@
           object obj = setup;
 
           // Gets a short value from an object.
-          short value = NetCommon.GetInt16(obj);
+          short value = LJC.GetInt16(obj);
+          // value = 3
         }
       </code>
     </example>
@@ -457,6 +1102,7 @@
       The integer value or int default if the object is null.
       Also returns the int default if the object is not type "int" or "short".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -469,7 +1115,8 @@
           object obj = setup;
 
           // Gets an int value from an object.
-          int value = NetCommon.GetInt32(obj);
+          int value = LJC.GetInt32(obj);
+          // value = 3
         }
       </code>
     </example>
@@ -484,6 +1131,7 @@
       Also returns the long default if the object is not type "long", "int" or
       "short".
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -496,20 +1144,21 @@
           object obj = setup;
 
           // Gets a long value from an object.
-          long value = NetCommon.GetInt64(obj);
+          long value = LJC.GetInt64(obj);
         }
       </code>
     </example>
   </GetInt64>
   <GetString>
     <summary>
-      Gets a trimmed string value from an object. (E)
+      Gets a trimmed string value from an object.
     </summary>
     <param name="value">The value object.</param>
     <returns>
       The trimmed string value or string default if the object is null or does
       not have text.
     </returns>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -522,7 +1171,8 @@
           object obj = setup;
 
           // Gets a string value from an object.
-          string value = NetCommon.GetString(obj);
+          string value = LJC.GetString(obj);
+          // value = "3"
         }
       </code>
     </example>
@@ -533,6 +1183,26 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>The instantiated object or null.</returns>
+    <parentGroup>value</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        
+        // Gets an instantiated object value.
+        private void GetValue()
+        {
+          var methodName = "GetValue()";
+
+          object setup = "A";
+
+          // Test Method
+          var value = LJC.GetValue(setup);
+
+          var result = LJC.GetString(value);
+          // result = "A";
+        }
+      </code>
+    </example>
   </GetValue>
 
   <!--  Additional Value Methods -->
@@ -542,6 +1212,27 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>The date/time string value.</returns>
+    <parentGroup>additional</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        
+        // Gets a database DateTime string value from an object.
+        private void GetDbDateString()
+        {
+          var methodName = "GetDbDateString()";
+
+          // Simulates an Object value.
+          DateTime dateTime = new(2026, 10, 1);
+          object obj = dateTime;
+
+          // Test Method
+          var result = LJC.GetDbDateString(obj);
+
+          // result = "2026/10/01 00:00:00";
+        }
+      </code>
+    </example>
   </GetDbDateString>
   <GetDbDateTime>
     <summary>
@@ -549,6 +1240,33 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>The DataTime value.</returns>
+    <parentGroup>additional</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        
+        // Gets a DateTime value from an object.
+        private void GetDbDateTime()
+        {
+          var methodName = "GetDbDateTime()";
+
+          var setup = "10/1/2026 00:00:00";
+          object obj = setup;
+
+          // Test Method
+          var value = LJC.GetDbDateTime(obj);
+
+          var result = LJC.GetDbDateString(value);
+          // result = "2026/10/01 00:00:00";
+
+          setup = "2026/10/1 00:00:00";
+          obj = setup;
+          value = LJC.GetDbDateTime(obj);
+          result = LJC.GetDbDateString(value);
+          // result = "2026/10/01 00:00:00";
+        }
+      </code>
+    </example>
   </GetDbDateTime>
 
   <!-- Configuration Methods -->
@@ -558,6 +1276,7 @@
     </summary>
     <param name="key">The key value.</param>
     <returns>The bool config value.</returns>
+    <parentGroup>config</parentGroup>
     <remarks>
       <para>
         This uses the program config file which is the name of the program plus
@@ -595,6 +1314,7 @@
     <param name="key">The key value.</param>
     <param name="color">The default color value.</param>
     <returns>The Color setting value.</returns>
+    <parentGroup>config</parentGroup>
     <remarks>
       <para>
         This uses the program config file which is the name of the program plus
@@ -632,6 +1352,7 @@
     </summary>
     <param name="key">The key value.</param>
     <returns>The string config value.</returns>
+    <parentGroup>config</parentGroup>
     <remarks>
       <para>
         This uses the program config file which is the name of the program plus
@@ -667,6 +1388,13 @@
       Accept or Select the DataConfig.
     </summary>
     <param name="dataConfigName">The DataConfig name.</param>
+    <parentGroup>config</parentGroup>
+    <example>
+      <code xml:space="preserve">
+        using LJCNetCommon;
+        
+      </code>
+    </example>
   </ConsoleConfig>
 
   <!-- Serialization Methods -->
@@ -678,6 +1406,7 @@
     <param name="fileSpec">The input file spec.</param>
     <param name="rootName">The Root Name value.</param>
     <returns>The deserialized object.</returns>
+    <parentGroup>serialize</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -700,11 +1429,11 @@
             PrincipleFlag = true
           };
           string file = "Text.xml";
-          NetCommon.XmlSerialize(person.GetType(), person, null, file);
+          LJC.XmlSerialize(person.GetType(), person, null, file);
 
           // Deserialize an XML message file to an object.
           Person newPerson;
-          newPerson = NetCommon.XmlDeserialize(typeof(Person), file) as Person;
+          newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
         }
       </code>
     </example>
@@ -716,6 +1445,7 @@
     <param name="type">The object type.</param>
     <param name="message">The message string.</param>
     <returns>The deserialized object.</returns>
+    <parentGroup>serialize</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -737,11 +1467,11 @@
             Name = "Text",
             PrincipleFlag = true
           };
-          string message = NetCommon.XmlSerializeToString(person.GetType(), person, null);
+          string message = LJC.XmlSerializeToString(person.GetType(), person, null);
 
           // Deserialize an XML message string to an object.
           Person newPerson;
-          newPerson = NetCommon.XmlDeserializeMessage(typeof(Person), message) as Person;
+          newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
         }
       </code>
     </example>
@@ -755,9 +1485,10 @@
     <param name="namespaces">The XML namespaces.</param>
     <param name="fileSpec">The output file spec.</param>
     <param name="rootName">The Root Name value.</param>
+    <parentGroup>serialize</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon
+        using LJCNetCommon;
 
         public class Person
         {
@@ -779,11 +1510,11 @@
           string file = "Text.xml";
 
           // Serialize an object to an XML message file.
-          NetCommon.XmlSerialize(person.GetType(), person, null, file);
+          LJC.XmlSerialize(person.GetType(), person, null, file);
 
           // Check the object.
           Person newPerson;
-          newPerson = NetCommon.XmlDeserialize(typeof(Person), file) as Person;
+          newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
         }
       </code>
     </example>
@@ -796,6 +1527,7 @@
     <param name="data">The object reference.</param>
     <param name="namespaces">The XML namespaces.</param>
     <returns>The XML message string.</returns>
+    <parentGroup>serialize</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -817,11 +1549,11 @@
             Name = "Text",
             PrincipleFlag = true
           };
-          string message = NetCommon.XmlSerializeToString(person.GetType(), person, null);
+          string message = LJC.XmlSerializeToString(person.GetType(), person, null);
 
           // Check the object.
           Person newPerson;
-          newPerson = NetCommon.XmlDeserializeMessage(typeof(Person), message) as Person;
+          newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
         }
       </code>
     </example>
@@ -834,6 +1566,7 @@
     </summary>
     <param name="bytes">The Base64 byte array.</param>
     <returns>The Text value.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -842,10 +1575,10 @@
         private static void Base64BytesToText()
         {
           // Setup
-          byte[] base64Bytes = NetCommon.TextToBase64Bytes("Text");
+          byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Decodes a Base64 byte array to a Text value.
-          string text = NetCommon.Base64BytesToText(base64Bytes);
+          string text = LJC.Base64BytesToText(base64Bytes);
         }
       </code>
     </example>
@@ -856,6 +1589,7 @@
     </summary>
     <param name="text">The Text value.</param>
     <returns>Tye Base64 byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -864,10 +1598,10 @@
         private static void TextToBase64Bytes()
         {
           // Create Text from Base64 byte array.
-          byte[] base64Bytes = NetCommon.TextToBase64Bytes("Text");
+          byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Check the text.
-          string text = NetCommon.Base64BytesToText(base64Bytes);
+          string text = LJC.Base64BytesToText(base64Bytes);
         }
       </code>
     </example>
@@ -879,6 +1613,7 @@
     </summary>
     <param name="bytes">The base64 byte array.</param>
     <returns>The Text byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -887,10 +1622,10 @@
         private static void Base64BytesToTextBytes()
         {
           // Setup
-          byte[] base64Bytes = NetCommon.TextToBase64Bytes("Text");
+          byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Decodes a Base64 byte array to a Text byte array.
-          byte[] textBytes = NetCommon.Base64BytesToTextBytes(base64Bytes);
+          byte[] textBytes = LJC.Base64BytesToTextBytes(base64Bytes);
 
           // Check the text.
           string text = NetCommon.BytesToText(textBytes);
@@ -904,6 +1639,7 @@
     </summary>
     <param name="bytes">The byte array.</param>
     <returns>The Base64 byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -912,13 +1648,13 @@
         private static void TextBytesToBase64Bytes()
         {
           // Setup
-          byte[] textBytes = NetCommon.TextToBytes("Text");
+          byte[] textBytes = LJC.TextToBytes("Text");
 
           // Encodes a byte array to a Base64 byte array.
-          byte[] base64Bytes = NetCommon.TextBytesToBase64Bytes(textBytes);
+          byte[] base64Bytes = LJC.TextBytesToBase64Bytes(textBytes);
 
           // Check the text.
-          string text = NetCommon.Base64BytesToText(base64Bytes);
+          string text = LJC.Base64BytesToText(base64Bytes);
         }
       </code>
     </example>
@@ -930,6 +1666,7 @@
     </summary>
     <param name="base64Text">The Base64 string.</param>
     <returns>The Text value.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -938,10 +1675,10 @@
         private static void Base64ToText()
         {
           // Setup
-          string base64 = NetCommon.TextToBase64("Text");
+          string base64 = LJC.TextToBase64("Text");
 
           // Decodes a Base64 string to Text.
-          string text = NetCommon.Base64ToText(base64);
+          string text = LJC.Base64ToText(base64);
         }
       </code>
     </example>
@@ -952,6 +1689,7 @@
     </summary>
     <param name="text">The Text value.</param>
     <returns>The Base64 string.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -962,10 +1700,10 @@
           string text = "Text";
 
           // Encodes text to a Base64 string.
-          string base64 = NetCommon.TextToBase64(text);
+          string base64 = LJC.TextToBase64(text);
 
           // Check the text.
-          text = NetCommon.Base64ToText(base64);
+          text = LJC.Base64ToText(base64);
         }
       </code>
     </example>
@@ -977,6 +1715,7 @@
     </summary>
     <param name="base64">The Base64 value.</param>
     <returns>The Text byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -985,13 +1724,13 @@
         public static void Base64ToTextBytes()
         {
           // Setup
-          string base64 = NetCommon.TextToBase64("Text");
+          string base64 = LJC.TextToBase64("Text");
 
           // Decodes a Base64 value to a Text byte array.
-          byte[] textBytes = NetCommon.Base64ToTextBytes(base64);
+          byte[] textBytes = LJC.Base64ToTextBytes(base64);
 
           // Check the text.
-          string text = NetCommon.BytesToText(textBytes);
+          string text = LJC.BytesToText(textBytes);
         }
       </code>
     </example>
@@ -1002,6 +1741,7 @@
     </summary>
     <param name="bytes">The Text byte array.</param>
     <returns>The Base64 string.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -1010,13 +1750,13 @@
         public static void TextBytesToBase64()
         {
           // Setup
-          byte[] TextBytes = NetCommon.TextToBytes("Text");
+          byte[] TextBytes = LJC.TextToBytes("Text");
 
           // Encodes a Text byte array to a Base64 value.
-          string base64 = NetCommon.TextBytesToBase64(TextBytes);
+          string base64 = LJC.TextBytesToBase64(TextBytes);
 
           // Check the text.
-          string text = NetCommon.Base64ToText(base64);
+          string text = LJC.Base64ToText(base64);
         }
       </code>
     </example>
@@ -1028,6 +1768,7 @@
     </summary>
     <param name="bytes">The byte array.</param>
     <returns>The Text value.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -1036,10 +1777,10 @@
         private static void BytesToText()
         {
           // Setup
-          byte[] bytes = NetCommon.TextToBytes("Text");
+          byte[] bytes = LJC.TextToBytes("Text");
 
           // Creates text from a byte array.
-          string text = NetCommon.BytesToText(bytes);
+          string text = LJC.BytesToText(bytes);
         }
       </code>
     </example>
@@ -1050,6 +1791,7 @@
     </summary>
     <param name="text">The Text value.</param>
     <returns>The new byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -1061,10 +1803,10 @@
           string text = "Text";
 
           // Creates a byte array from text.
-          byte[] bytes = NetCommon.TextToBytes(text);
+          byte[] bytes = LJC.TextToBytes(text);
 
           // Check the text.
-          text = NetCommon.BytesToText(bytes);
+          text = LJC.BytesToText(bytes);
         }
       </code>
     </example>
@@ -1076,6 +1818,7 @@
     </summary>
     <param name="stream">The stream object.</param>
     <returns>The byte array.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using System.IO;
@@ -1104,6 +1847,7 @@
     </summary>
     <param name="bytes">The byte array.</param>
     <returns>The reference to the memory stream.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using System.IO;
@@ -1113,13 +1857,13 @@
         private static void BytesToMemStream()
         {
           // Setup
-          byte[] bytes = NetCommon.TextToBytes("Text");
+          byte[] bytes = LJC.TextToBytes("Text");
 
           // Copies a byte array to a memory stream.
-          using (Stream stream = NetCommon.BytesToMemStream(bytes))
+          using (Stream stream = LJC.BytesToMemStream(bytes))
           {
             // Check the text.
-            string text = NetCommon.MemStreamToString(stream);
+            string text = LJC.MemStreamToString(stream);
           }
         }
       </code>
@@ -1132,6 +1876,7 @@
     </summary>
     <param name="stream">The stream object.</param>
     <returns>The string value.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using System.IO;
@@ -1141,10 +1886,10 @@
         private static void MemStreamToString()
         {
           // Setup
-          using (Stream stream = NetCommon.StringToMemStream("Text"))
+          using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Creates a string from a memory stream.
-            string text = NetCommon.MemStreamToString(stream);
+            string text = LJC.MemStreamToString(stream);
           }
         }
       </code>
@@ -1164,10 +1909,10 @@
         // Creates a memory stream from a string.
         private static void StringToMemStream()
         {
-          using (Stream stream = NetCommon.StringToMemStream("Text"))
+          using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Check the text.
-            string text = NetCommon.MemStreamToString(stream);
+            string text = LJC.MemStreamToString(stream);
           }
         }
       </code>
@@ -1180,6 +1925,7 @@
     </summary>
     <param name="text">The encoded text.</param>
     <returns>The decoded text.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -1189,10 +1935,10 @@
         {
           // Setup
           string xml = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
-          string encoded = NetCommon.XmlEncode(xml);
+          string encoded = LJC.XmlEncode(xml);
 
           // Decodes an encoded XML string.
-          string text = NetCommon.XmlDecode(encoded);
+          string text = LJC.XmlDecode(encoded);
         }
       </code>
     </example>
@@ -1203,6 +1949,7 @@
     </summary>
     <param name="text">The text to be encoded.</param>
     <returns>The encoded text.</returns>
+    <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon;
@@ -1214,10 +1961,10 @@
           string xml = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
 
           // Encodes a string with XML escape values.
-          string encoded = NetCommon.XmlEncode(xml);
+          string encoded = LJC.XmlEncode(xml);
 
           // Check the text.
-          string text = NetCommon.XmlDecode(encoded);
+          string text = LJC.XmlDecode(encoded);
         }
       </code>
     </example>
@@ -1228,55 +1975,66 @@
     <summary>
       The Boolean type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeBoolean>
   <TypeByte>
     <summary>
       The Byte type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeByte>
   <TypeChar>
     <summary>
       The Char type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeChar>
   <TypeDateTime>
     <summary>
       The DateTime type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeDateTime>
   <TypeDecimal>
     <summary>
       Type Decimal type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeDecimal>
   <TypeDouble>
     <summary>
       The Double type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeDouble>
   <TypeInt16>
     <summary>
       The Int16 type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeInt16>
   <TypeInt32>
     <summary>
       The Int32 type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeInt32>
   <TypeInt64>
     <summary>
       The Int64 type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeInt64>
   <TypeSingle>
     <summary>
       The Single type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeSingle>
   <TypeString>
     <summary>
       The String type name.
     </summary>
+    <parentGroup>dataType</parentGroup>
   </TypeString>
 </members>

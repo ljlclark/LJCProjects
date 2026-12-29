@@ -2,6 +2,7 @@
 <!-- Copyright (c) Lester J. Clark and Contributors. -->
 <!-- Licensed under the MIT License. -->
 <!-- LJC.xml -->
+<!-- Members, Name, Summary and Param verified. -->
 <members>
   <!-- Class -->
   <LJC>
@@ -42,7 +43,7 @@
           // Test Method
           var dateTime = new DateTime(2025, 12, 25, 21, 30, 0);
           var result = LJC.DbDateTimeString(dateTime);
-          var compare = "2025/12/25 21:30:00";
+          // result = "2025/12/25 21:30:00";
         }
       </code>
     </example>
@@ -53,7 +54,7 @@
     </summary>
     <param name="propertyName">The object property name.</param>
     <param name="searchValue">The search value.</param>
-    <returns>The keys collection.</returns>
+    <returns>The data value keys.</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -71,7 +72,7 @@
           {
             result = value.ToString();
           }
-          var compare = "SearchValue";
+          // result = "SearchValue";
         }
       </code>
     </example>
@@ -92,7 +93,7 @@
           // Test Method
           var result = LJC.MinSqlDate();
 
-          var compare = "1753/01/01 00:00:00";
+          // result = "1753/01/01 00:00:00";
         }
       </code>
     </example>
@@ -119,7 +120,7 @@
           {
             result = value.ToString();
           }
-          var compare = "3";
+          // result = "3";
         }
       </code>
     </example>
@@ -146,7 +147,7 @@
           {
             result = value.ToString();
           }
-          var compare = "3";
+          // result = "3";
         }
       </code>
     </example>
@@ -169,7 +170,7 @@
 
           // Test Method
           var result = LJC.UIDateString(dateTime);
-          var compare = "12/25/2025";
+          // result = "12/25/2025";
         }
       </code>
     </example>
@@ -179,7 +180,7 @@
       Format the date/time value for display.
     </summary>
     <param name="dateTime">The DateTime value.</param>
-    <returns>The display date/time string.</returns>
+    <returns>The date/time string "MM/dd/yyyy HH:mm:ss".</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -192,7 +193,7 @@
 
           // Test Method
           var result = LJC.UIDateTimeString(dateTime);
-          var compare = "12/25/2025 12:30:10";
+          // result = "12/25/2025 12:30:10";
         }
       </code>
     </example>
@@ -202,7 +203,7 @@
       Format the date/time to time for display.
     </summary>
     <param name="dateTime">The DateTime value.</param>
-    <returns>The display time string.</returns>
+    <returns>The time string "HH:mm:ss".</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -215,7 +216,7 @@
 
           // Test Method
           var result = LJC.UITimeString(dateTime);
-          var compare = "12:30 PM";
+          // result = "12:30 PM";
         }
       </code>
     </example>
@@ -247,30 +248,25 @@
           var value = LJC.CheckArgument("X", "StringArg");
 
           var result = value.ToString();
-          var compare = "True";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "True";
 
           value = LJC.CheckArgument(3, "IntArg");
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
 
           value = LJC.CheckArgument(3.14, "FloatArg");
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}3", result, compare);
+          // result = "True";
 
           List&lt;string&gt; list = [];
           value = LJC.CheckArgument(list, "ListArg");
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}4", result, compare);
+          // result = "True";
 
           DataTable dataTable = new();
           value = LJC.CheckArgument(dataTable, "DataTableArg");
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}5", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -284,8 +280,9 @@
     <returns>
       The integer that indicates the order relationship of the objects.
     </returns>
+    <parentGroup>check</parentGroup>
     <remarks>
-      LJCNetString.CompareNotNullOrEqual (-2) - Neither object is null.
+      LJCNetString.CompareNotNullFinal (-2) - Neither object is null.
       &lt;br /&gt;
       LJCNetString.CompareLess (-1) - Null object x precedes object y.
       &lt;br /&gt;
@@ -293,7 +290,6 @@
       &lt;br /&gt;
       LJCNetString.CompareGreater (1) - Object x follows null object y.
     </remarks>
-    <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -302,16 +298,17 @@
         public class NameComparer : IComparer&lt;ClassName&gt;
         {
           // Compares two objects.
-          /// &lt;include path='members/Compare/*' file='../../../LJCUtilities/LJCGenDoc5/Common/Data.xml'/&gt;
+          /// &lt;include file='../../../LJCUtilities/LJCGenDoc5/Common/Data.xml'
+          ///   path='members/Compare/*'/&gt;
           public int Compare(ClassName x, ClassName y)
           {
             int retValue;
 
             retValue = LJC.CompareNull(x, y);
-            if (LJCNetString.CompareNotNullOrEqual == retValue)
+            if (LJCNetString.CompareNotNullFinal == retValue)
             {
               retValue = LJC.CompareNull(x?.Name, y?.Name);
-              if (LJCNetString.CompareNotNullOrEqual == retValue)
+              if (LJCNetString.CompareNotNullFinal == retValue)
               {
                 // Case sensitive.
                 //retValue = x!.Name!.CompareTo(y?.Name);
@@ -328,7 +325,7 @@
   </CompareNull>
   <HasTableColumns1>
     <summary>
-      Checks a DataColumns collection for items.
+      Checks an ADO DataColumns collection for items.
     </summary>
     <param name="adoColumns">The ADO DataColumns collection.</param>
     <returns>true if the collection has items; otherwise, false.</returns>
@@ -349,21 +346,19 @@
           var value = LJC.HasTableColumns(dataTable.Columns);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           dataTable.Columns.Add("Name", typeof(string));
           value = LJC.HasTableColumns(dataTable.Columns);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
         }
       </code>
     </example>
   </HasTableColumns1>
   <HasTableColumns2>
     <summary>
-      Checks a data table for columns definitions.
+      Checks a data table for columns.
     </summary>
     <param name="dataTable">The data table object.</param>
     <returns>true if the data table contains Columns; otherwise, false.</returns>
@@ -384,14 +379,12 @@
           var value = LJC.HasTableColumns(dataTable);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           dataTable.Columns.Add("Name", typeof(string));
           value = LJC.HasTableColumns(dataTable);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -401,11 +394,13 @@
       Checks a data table for rows.
     </summary>
     <param name="dataTable">The data table object.</param>
-    <returns>true if a data table and it contains rows; otherwise, false.</returns>
-    <remarks>
-      This allows a single if statement where the DataTable value may be null.
-    </remarks>
+    <returns>
+      true if a data table and it contains rows; otherwise, false.
+    </returns>
     <parentGroup>check</parentGroup>
+    <remarks>
+      This allows a single "if" statement where the DataTable value may be null.
+    </remarks>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -423,14 +418,12 @@
           var value = LJC.HasTableData(dataTable);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           dataTable.Rows.Add(["NameValue"]);
           value = LJC.HasTableData(dataTable);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -457,14 +450,12 @@
           var value = LJC.HasArrayElements(array);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           array = ["Value1", "Value1"];
           value = LJC.HasArrayElements(array);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          result = "True";
         }
       </code>
     </example>
@@ -491,14 +482,12 @@
           var value = LJC.HasListItems(list);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           list.Add("Value");
           value = LJC.HasListItems(list);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -525,14 +514,12 @@
           var value = LJC.HasTables(dataSet);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           dataSet.Tables.Add(new DataTable("Name"));
           value = LJC.HasTables(dataSet);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -561,14 +548,12 @@
           var value = LJC.HasText(text);
 
           var result = value.ToString();
-          var compare = "False";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "False";
 
           text = "Text";
           value = LJC.HasText(text);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
         }
       </code>
     </example>
@@ -605,26 +590,22 @@
           var value = LJC.IsEqual(compareValue, compareTo);
 
           var result = value.ToString();
-          var compare = "True";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "True";
 
           compareTo = "X";
           value = LJC.IsEqual(compareValue, compareTo);
           result = value.ToString();
-          compare = "False";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "False";
 
           compareValue = "x";
           value = LJC.IsEqual(compareValue, compareTo);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}3", result, compare);
+          // result = "True";
 
           compareValue = "x";
           value = LJC.IsEqual(compareValue, compareTo, true);
           result = value.ToString();
-          compare = "False";
-          TestCommon.Write($"{methodName}4", result, compare);
+          // result = "False";
         }
       </code>
     </example>
@@ -637,7 +618,7 @@
       The &lt;span class="userType"&gt;DateTime&lt;/span&gt;
       value.
     </param>
-    <returns>true if minimum; otherwise, false.</returns>
+    <returns>true if minimum or less; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -654,20 +635,17 @@
           var value = LJC.IsDbMinDate(dateTime);
 
           var result = value.ToString();
-          var compare = "True";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "True";
 
           dateTime = new DateTime(1753, 1, 1);
           value = LJC.IsDbMinDate(dateTime);
           result = value.ToString();
-          compare = "True";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "True";
 
           dateTime = new DateTime(1753, 1, 2);
           value = LJC.IsDbMinDate(dateTime);
           result = value.ToString();
-          compare = "False";
-          TestCommon.Write($"{methodName}3", result, compare);
+          // result = "False";
         }
       </code>
     </example>
@@ -680,6 +658,7 @@
     </summary>
     <param name="prompt">The prompt string.</param>
     <param name="value">The entered character value.</param>
+    <parentGroup>console</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -730,6 +709,7 @@
     </summary>
     <param name="prompt">The prompt string.</param>
     <param name="value">The entered string value.</param>
+    <parentGroup>console</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -759,6 +739,8 @@
     </summary>
     <param name="prompt">The prompt string.</param>
     <param name="options">The available options value.</param>
+    <returns>The valid selected option.</returns>
+    <parentGroup>console</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -844,6 +826,7 @@
       Gets an array of bytes from an object.
     </summary>
     <param name="value">The value object.</param>
+    <returns>The byte array.</returns>
     <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -865,8 +848,7 @@
 
           var resultValue = value[0];
           var result = resultValue.ToString();
-          var compare = "65";
-          TestCommon.Write($"{methodName}", result, compare);
+          // result = "65";
         }
       </code>
     </example>
@@ -878,7 +860,7 @@
     <param name="value">The value object.</param>
     <returns>
       The char value or the char default if the object is null.
-      Also returns false if the object is not type "char".
+      Also returns the char default if the object is not type "char".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -905,9 +887,8 @@
       Gets a character array from an object.
     </summary>
     <param name="value">The value object.</param>
-    <returns>
-      The character array.
-    </returns>
+    <returns>The character array.</returns>
+    <parentGroup>value</parentGroup>
     <remarks>
       Returns an empty array if the value is null or not type character array.
     </remarks>
@@ -929,8 +910,7 @@
 
           var resultValue = value[0];
           var result = resultValue.ToString();
-          var compare = "A";
-          TestCommon.Write($"{methodName}", result, compare);
+          // result = "A";
         }
       </code>
     </example>
@@ -941,8 +921,8 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The DateTime value or null if the object is null.
-      Also returns null if the object is not type "DateTime".
+      The DateTime value or DateTime minimum if the object is null.
+      Also returns the DataTime minimum if the object is not type "DateTime".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -975,9 +955,9 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The decimal value or zero if the object is null.
-      Also returns zero if the object is not type "decimal", "long", "int"
-      or "short".
+      The decimal value or decimal default if the object is null.
+      Also returns the decimal default if the object is not type "decimal",
+      "long", "int" or "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1004,9 +984,9 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The double value or zero if the object is null.
-      Also returns zero if the object is not type "double", "decimal", "long"
-      , "int" or "short".
+      The double value or double default if the object is null.
+      Also returns the double default if the object is not type "double",
+      "decimal", "long", "int" or "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1033,9 +1013,9 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The single value or zero if the object is null.
-      Also returns zero if the object is not type "single", "long", "int"
-      or "short".
+      The single value or float default if the object is null.
+      Also returns the float default if the object is not type "single", "long",
+      "int" or "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1062,11 +1042,10 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The GUID value.
+      The Guid value or Guid default if the object is null.
+      Also returns the Guid default if the object is not type "guid".
     </returns>
-    <remarks>
-      The default value if the object is null or not type "GUID".
-    </remarks>
+    <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
         using LJCNetCommon5;
@@ -1083,8 +1062,6 @@
           // Test Method
           var value = LJC.GetGuid(obj);
           var result = value.ToString();
-          var compare = result;
-          TestCommon.Write($"{methodName}", result, compare);
         }
       </code>
     </example>
@@ -1095,8 +1072,8 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The long value or zero if the object is null.
-      Also returns zero if the object is not type "short".
+      The long value or short default if the object is null.
+      Also returns the short default if the object is not type "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1123,8 +1100,8 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The integer value or zero if the object is null.
-      Also returns zero if the object is not type "int" or "short".
+      The integer value or int default if the object is null.
+      Also returns the int default if the object is not type "int" or "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1151,8 +1128,9 @@
     </summary>
     <param name="value">The value object.</param>
     <returns>
-      The long value or zero if the object is null.
-      Also returns zero if the object is not type "long", "int" or "short".
+      The long value or long default if the object is null.
+      Also returns the long default if the object is not type "long", "int" or
+      "short".
     </returns>
     <parentGroup>value</parentGroup>
     <example>
@@ -1178,7 +1156,10 @@
       Gets a trimmed string value from an object.
     </summary>
     <param name="value">The value object.</param>
-    <returns>The trimmed string value or null if the object is null.</returns>
+    <returns>
+      The trimmed string value or string default if the object is null or does
+      not have text.
+    </returns>
     <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -1207,7 +1188,7 @@
     <parentGroup>value</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon5
+        using LJCNetCommon5;
         
         // Gets an instantiated object value.
         private void GetValue()
@@ -1220,8 +1201,7 @@
           var value = LJC.GetValue(setup);
 
           var result = LJC.GetString(value);
-          var compare = "A";
-          TestCommon.Write($"{methodName}", result, compare);
+          // result = "A";
         }
       </code>
     </example>
@@ -1233,9 +1213,11 @@
       Gets a database DateTime string value from an object.
     </summary>
     <param name="value">The value object.</param>
+    <returns>The date/time string value.</returns>
+    <parentGroup>additional</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon5
+        using LJCNetCommon5;
         
         // Gets a database DateTime string value from an object.
         private void GetDbDateString()
@@ -1249,8 +1231,7 @@
           // Test Method
           var result = LJC.GetDbDateString(obj);
 
-          var compare = "2026/10/01 00:00:00";
-          TestCommon.Write($"{methodName}", result, compare);
+          // result = "2026/10/01 00:00:00";
         }
       </code>
     </example>
@@ -1260,9 +1241,11 @@
       Gets a DateTime value from an object.
     </summary>
     <param name="value">The value object.</param>
+    <returns>The DataTime value.</returns>
+    <parentGroup>additional</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon5
+        using LJCNetCommon5;
         
         // Gets a DateTime value from an object.
         private void GetDbDateTime()
@@ -1276,15 +1259,13 @@
           var value = LJC.GetDbDateTime(obj);
 
           var result = LJC.GetDbDateString(value);
-          var compare = "2026/10/01 00:00:00";
-          TestCommon.Write($"{methodName}1", result, compare);
+          // result = "2026/10/01 00:00:00";
 
           setup = "2026/10/1 00:00:00";
           obj = setup;
           value = LJC.GetDbDateTime(obj);
           result = LJC.GetDbDateString(value);
-          compare = "2026/10/01 00:00:00";
-          TestCommon.Write($"{methodName}2", result, compare);
+          // result = "2026/10/01 00:00:00";
         }
       </code>
     </example>
@@ -1412,7 +1393,7 @@
     <parentGroup>config</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon5
+        using LJCNetCommon5;
         
       </code>
     </example>
@@ -1611,7 +1592,7 @@
       Encodes a Text value to a Base64 byte array.
     </summary>
     <param name="text">The Text value.</param>
-    <returns>Tye Base64 byte array.</returns>
+    <returns>The Base64 byte array.</returns>
     <parentGroup>convert</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -1928,10 +1909,10 @@
         {
           // Setup
           // Creates a memory stream from a string.
-          using (Stream stream = LJCLJC.StringToMemStream("Text"))
+          using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Creates a string from a memory stream.
-            string text = LJCLJC.MemStreamToString(stream);
+            string text = LJC.MemStreamToString(stream);
             // text = "Text"
           }
         }
@@ -1953,10 +1934,10 @@
         private static void StringToMemStream()
         {
           // Creates a memory stream from a string.
-          using (Stream stream = LJCLJC.StringToMemStream("Text"))
+          using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Check the text.
-            string text = LJCLJC.MemStreamToString(stream);
+            string text = LJC.MemStreamToString(stream);
             // text = "Text"
           }
         }
@@ -1981,10 +1962,10 @@
           // Setup
           string xml = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
           // Encodes a string with XML escape values.
-          string encoded = LJCLJC.XmlEncode(xml);
+          string encoded = LJC.XmlEncode(xml);
 
           // Decodes an encoded XML string.
-          string text = LJCLJC.XmlDecode(encoded);
+          string text = LJC.XmlDecode(encoded);
           // text = "Text"
         }
       </code>
