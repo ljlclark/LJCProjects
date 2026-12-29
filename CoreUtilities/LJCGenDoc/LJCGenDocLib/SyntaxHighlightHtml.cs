@@ -187,7 +187,7 @@ namespace LJCGenDocLib
 
       for (int lineIndex = 0; lineIndex < lines.Length; lineIndex++)
       {
-        string saveWhiteSpace;
+        //string saveWhiteSpace;
         string line = lines[lineIndex];
         if (stripLeadingSpaces)
         {
@@ -195,17 +195,15 @@ namespace LJCGenDocLib
           int length = line.Replace("\t", "  ").Length;
           if (length > stripLength)
           {
-            // Remove and save the leading spaces.
+            // Remove the leading spaces.
             line = StripExtraLeadingWhiteSpace(line, stripLength);
-            saveWhiteSpace = SaveLeadingWhiteSpace(line);
+            //saveWhiteSpace = SaveLeadingWhiteSpace(line);
 
             if (LJC.HasText(line))
             {
               line = AddSyntaxHighlight(line);
             }
-
-            // Add the leading white space back in.
-            line = $"{saveWhiteSpace}{line}";
+            //line = $"{saveWhiteSpace}{line}";
           }
         }
         builder.AppendLine(line);
