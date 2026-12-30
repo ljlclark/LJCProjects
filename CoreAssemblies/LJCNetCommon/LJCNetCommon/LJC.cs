@@ -643,9 +643,9 @@ namespace LJCNetCommon
       return retValue;
     }
 
-    // Gets a GUID value from an object. 
+    // Gets a GUID value from an object.
     /// <include file='Doc/LJC.xml'
-    ///  path='members/GetGUID/*'/>
+    ///  path='members/GetGuid/*'/>
     public static Guid GetGuid(object value)
     {
       Guid retValue = default;

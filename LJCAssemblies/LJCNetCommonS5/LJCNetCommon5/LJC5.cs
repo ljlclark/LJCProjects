@@ -12,14 +12,14 @@ using System.Xml.Serialization;
 namespace LJCNetCommon5
 {
   // Contains common static methods.
-  /// <include file='Doc/LJC.xml'
+  /// <include file='Doc/LJC5.xml'
   ///  path='members/LJC/*'/>
   public class LJC
   {
     #region Common Methods
 
     // Formats the DateTime value to a date/time string in database format.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/DbDateTimeString/*'/>
     public static string DbDateTimeString(DateTime dateTime)
     {
@@ -30,7 +30,7 @@ namespace LJCNetCommon5
     }
 
     // Creates the keys collection.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/Keys/*'/>
     public static LJCDataValues Keys(string propertyName, string searchValue)
     {
@@ -41,7 +41,7 @@ namespace LJCNetCommon5
     }
 
     // Gets the minimum date value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/MinSqlDate/*'/>
     public static string MinSqlDate()
     {
@@ -49,7 +49,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a short from a text string.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ToInt16/*'/>
     public static short ToInt16(string text)
     {
@@ -58,7 +58,7 @@ namespace LJCNetCommon5
     }
 
     // Gets an int from a text string.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ToInt32/*'/>
     public static int ToInt32(string text)
     {
@@ -67,7 +67,7 @@ namespace LJCNetCommon5
     }
 
     // Format the date value for display.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/UIDateString/*'/>
     public static string? UIDateString(DateTime? dateTime)
     {
@@ -83,7 +83,7 @@ namespace LJCNetCommon5
     }
 
     // Format the date/time value for display.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/UIDateTimeString/*'/>
     public static string? UIDateTimeString(DateTime dateTime)
     {
@@ -97,7 +97,7 @@ namespace LJCNetCommon5
     }
 
     // Format the date/time to time for display.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/UITimeString/*'/>
     public static string? UITimeString(DateTime dateTime)
     {
@@ -119,7 +119,7 @@ namespace LJCNetCommon5
 
     // Check for missing argument of type: string with no value, null, 
     //   integer = 0, IList with no items, decimal = 0 or DataTable with no rows.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/CheckArgument/*'/>
     public static bool CheckArgument<T>([NotNullWhen(true)] T? argument
       , string argName)
@@ -180,7 +180,7 @@ namespace LJCNetCommon5
     }
 
     // Compare null values.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/CompareNull/*'/>
     public static int CompareNull(object? x, object? y)
     {
@@ -210,7 +210,7 @@ namespace LJCNetCommon5
     }
 
     // Checks an ADO DataColumn Collection for items.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasTableColumns1/*'/>
     public static bool HasTableColumns([NotNullWhen(true)]
       DataColumnCollection? adoColumns)
@@ -226,7 +226,7 @@ namespace LJCNetCommon5
     }
 
     // Checks a table for data columns.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasTableColumns2/*'/>
     public static bool HasTableColumns([NotNullWhen(true)] DataTable? dataTable)
     {
@@ -240,7 +240,7 @@ namespace LJCNetCommon5
     }
 
     // Checks a data table for rows.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasTableData/*'/>
     public static bool HasTableData([NotNullWhen(true)] DataTable? dataTable)
     {
@@ -256,7 +256,7 @@ namespace LJCNetCommon5
     }
 
     // Checks an array for elements.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasArrayElements/*'/>
     public static bool HasArrayElements([NotNullWhen(true)] object? array)
     {
@@ -277,7 +277,7 @@ namespace LJCNetCommon5
     }
 
     // Checks an IList collection for items.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasListItems/*'/>
     public static bool HasListItems([NotNullWhen(true)] IList? list)
     {
@@ -292,7 +292,7 @@ namespace LJCNetCommon5
     }
 
     // Checks a DataSet for tables.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasTables/*'/>
     public static bool HasTables([NotNullWhen(true)] DataSet? dataSet)
     {
@@ -308,7 +308,7 @@ namespace LJCNetCommon5
     }
 
     // Checks if a text value exists.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/HasText/*'/>
     public static bool HasText([NotNullWhen(true)] string? text)
     {
@@ -316,7 +316,7 @@ namespace LJCNetCommon5
     }
 
     // Checks if two values are equal.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/IsEqual/*'/>
     public static bool IsEqual<T>(T compareValue, T compareToValue
       , bool caseSensitive = false)
@@ -344,7 +344,7 @@ namespace LJCNetCommon5
     }
 
     // Check for DB Minimum date or less.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/IsDbMinDate/*'/>
     public static bool IsDbMinDate(DateTime? dateTime)
     {
@@ -370,7 +370,7 @@ namespace LJCNetCommon5
     #region Console Methods
 
     // Clears an invalid ReadKey() selection.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ClearReadKey/*'/>
     public static void ClearReadKey(string prompt, char value)
     {
@@ -397,7 +397,7 @@ namespace LJCNetCommon5
     }
 
     // Clears an invalid ReadLine() selection.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ClearReadLine/*'/>
     public static void ClearReadLine(string prompt, string value)
     {
@@ -411,7 +411,7 @@ namespace LJCNetCommon5
     }
 
     // Get a console character option value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/KeyOption/*'/>
     public static char KeyOption(string prompt, string options)
     {
@@ -466,7 +466,7 @@ namespace LJCNetCommon5
     #region Object Value Methods
 
     // Gets a decimal value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetBoolean/*'/>
     public static bool GetBoolean(object? value)
     {
@@ -485,7 +485,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a byte value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetByte/*'/>
     public static byte GetByte(object? value)
     {
@@ -503,7 +503,7 @@ namespace LJCNetCommon5
     }
 
     // Gets an array of bytes from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetBytes/*'/>
     public static byte[] GetBytes(object? value)
     {
@@ -521,7 +521,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a character value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetChar/*'/>
     public static char GetChar(object? value)
     {
@@ -539,7 +539,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a character array from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetChars/*'/>
     public static char[] GetChars(object? value)
     {
@@ -557,7 +557,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a DateTime value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetDateTime/*'/>
     public static DateTime GetDateTime(object? value)
     {
@@ -576,7 +576,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a decimal value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetDecimal/*'/>
     public static decimal GetDecimal(object? value)
     {
@@ -598,7 +598,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a double value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetDouble/*'/>
     public static double GetDouble(object? value)
     {
@@ -621,7 +621,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a float value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetFloat/*'/>
     public static float GetFloat(object? value)
     {
@@ -642,7 +642,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a GUID value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetGuid/*'/>
     public static Guid GetGuid(object? value)
     {
@@ -661,7 +661,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a short value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetInt16/*'/>
     public static short GetInt16(object? value)
     {
@@ -679,7 +679,7 @@ namespace LJCNetCommon5
     }
 
     // Gets an integer value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetInt32/*'/>
     public static int GetInt32(object? value)
     {
@@ -698,7 +698,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a long value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetInt64/*'/>
     public static long GetInt64(object? value)
     {
@@ -718,7 +718,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a trimmed string value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetString/*'/>
     public static string? GetString(object? value)
     {
@@ -736,7 +736,7 @@ namespace LJCNetCommon5
     }
 
     // Gets an instantiated object value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetValue/*'/>
     public static object? GetValue(object value)
     {
@@ -799,7 +799,7 @@ namespace LJCNetCommon5
     #region Additional Value Methods
 
     // Gets a database DateTime string value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetDbDateString/*'/>
     public static string? GetDbDateString(object? value)
     {
@@ -819,7 +819,7 @@ namespace LJCNetCommon5
     }
 
     // Gets a DateTime value from an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/GetDbDateTime/*'/>
     public static DateTime GetDbDateTime(object? value)
     {
@@ -851,7 +851,7 @@ namespace LJCNetCommon5
     #region Project Config Values Methods
 
     // Retrieves the Config bool value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ConfigBool/*'/>
     public static bool ConfigBool(string key)
     {
@@ -869,7 +869,7 @@ namespace LJCNetCommon5
     }
 
     // Retrieves the Config Color value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ConfigColor/*'/>
     public static bool ConfigColor(string key, out Color color)
     {
@@ -893,7 +893,7 @@ namespace LJCNetCommon5
     }
 
     // Retrieves the Config string value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ConfigString/*'/>
     public static string? ConfigString(string key)
     {
@@ -907,7 +907,7 @@ namespace LJCNetCommon5
     }
 
     // Accept or Select the DataConfig.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/ConsoleConfig/*'/>
     public static void ConsoleConfig(string dataConfigName)
     {
@@ -924,7 +924,7 @@ namespace LJCNetCommon5
     #region Serialization Methods
 
     // Deserialize an XML message file to an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlDeserialize/*'/>
     public static object? XmlDeserialize(Type type, string? fileSpec
       , string? rootName = null)
@@ -972,7 +972,7 @@ namespace LJCNetCommon5
     }
 
     // Deserialize an XML message string to an object.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlDeserializeMessage/*'/>
     public static object? XmlDeserializeMessage(Type type, string message)
     {
@@ -993,7 +993,7 @@ namespace LJCNetCommon5
     }
 
     // Serialize an object to an XML message file.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlSerialize/*'/>
     public static void XmlSerialize(Type type, object data
       , XmlSerializerNamespaces? namespaces, string? fileSpec
@@ -1045,7 +1045,7 @@ namespace LJCNetCommon5
     }
 
     // Serialize an object to an XML message string.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlSerializeToString/*'/>
     public static string XmlSerializeToString(Type type, object data
       , XmlSerializerNamespaces? namespaces)
@@ -1076,7 +1076,7 @@ namespace LJCNetCommon5
 
     // ** Base64 Bytes and Text
     // Decodes a Base64 byte array to a Text value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/Base64BytesToText/*'/>
     public static string? Base64BytesToText(byte[] bytes)
     {
@@ -1085,7 +1085,7 @@ namespace LJCNetCommon5
     }
 
     // Encodes a Text value to a Base64 byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TextToBase64Bytes/*'/>
     public static byte[] TextToBase64Bytes(string text)
     {
@@ -1096,7 +1096,7 @@ namespace LJCNetCommon5
 
     // ** Base64 Bytes and Text Bytes
     // Decodes a Base64 byte array to a Text byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/Base64BytesToTextBytes/*'/>
     public static byte[] Base64BytesToTextBytes(byte[] bytes)
     {
@@ -1113,7 +1113,7 @@ namespace LJCNetCommon5
     }
 
     // Encodes a Text byte array to a Base64 byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TextBytesToBase64Bytes/*'/>
     public static byte[] TextBytesToBase64Bytes(byte[] bytes)
     {
@@ -1141,7 +1141,7 @@ namespace LJCNetCommon5
 
     // ** Base64 and Text
     // Decodes a Base64 value to a Text value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/Base64ToText/*'/>
     public static string Base64ToText(string base64Text)
     {
@@ -1149,7 +1149,7 @@ namespace LJCNetCommon5
     }
 
     // Encodes a Text value to a Base64 value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TextToBase64/*'/>
     public static string TextToBase64(string text)
     {
@@ -1158,7 +1158,7 @@ namespace LJCNetCommon5
 
     // * Text Bytes and Base64
     // Decodes a Base64 value to a Text byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/Base64ToTextBytes/*'/>
     public static byte[] Base64ToTextBytes(string base64)
     {
@@ -1168,7 +1168,7 @@ namespace LJCNetCommon5
     }
 
     // Encodes a Text byte array to a Base64 value.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TextBytesToBase64/*'/>
     public static string? TextBytesToBase64(byte[] bytes)
     {
@@ -1179,7 +1179,7 @@ namespace LJCNetCommon5
 
     // ** Bytes and Text
     // Creates text from a byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/BytesToText/*'/>
     public static string? BytesToText(byte[]? bytes)
     {
@@ -1193,7 +1193,7 @@ namespace LJCNetCommon5
     }
 
     // Creates a byte array from text.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TextToBytes/*'/>
     public static byte[] TextToBytes(string text)
     {
@@ -1209,7 +1209,7 @@ namespace LJCNetCommon5
 
     // ** Stream and Bytes
     // Copies a memory stream to a byte array.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/MemStreamToBytes/*'/>
     public static byte[] MemStreamToBytes(Stream stream)
     {
@@ -1225,7 +1225,7 @@ namespace LJCNetCommon5
     }
 
     // Copies a byte array to a memory stream.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/BytesToMemStream/*'/>
     public static Stream BytesToMemStream(byte[] bytes)
     {
@@ -1240,7 +1240,7 @@ namespace LJCNetCommon5
 
     // ** Stream and String (Text)
     // Creates a string from a memory stream.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/MemStreamToString/*'/>
     public static string MemStreamToString(Stream stream)
     {
@@ -1255,7 +1255,7 @@ namespace LJCNetCommon5
     }
 
     // Creates a memory stream from a string.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/StringToMemStream/*'/>
     public static Stream StringToMemStream(string text)
     {
@@ -1270,7 +1270,7 @@ namespace LJCNetCommon5
 
     // ** XML Entities
     // Decodes an encoded XML string.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlDecode/*'/>
     public static string? XmlDecode(string text)
     {
@@ -1288,7 +1288,7 @@ namespace LJCNetCommon5
     }
 
     // Encodes a string with XML escape values.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/XmlEncode/*'/>
     public static string? XmlEncode(string text)
     {
@@ -1309,62 +1309,62 @@ namespace LJCNetCommon5
     #region DataType Names
 
     // The Boolean type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeBoolean/*'/>
     public const string TypeBoolean = "Boolean";
 
     // The Byte type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeByte/*'/>
     public const string TypeByte = "Byte";
 
     // The Char type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeChar/*'/>
     public const string TypeChar = "Char";
 
     // The DateTime type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeDateTime/*'/>
     public const string TypeDateTime = "DateTime";
 
     // Type Decimal type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeDecimal/*'/>
     public const string TypeDecimal = "Decimal";
 
     // The Double type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeDouble/*'/>
     public const string TypeDouble = "Double";
 
     // The Int16 type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeInt16/*'/>
     public const string TypeInt16 = "Int16";
 
     // The Int32 type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeInt32/*'/>
     public const string TypeInt32 = "Int32";
 
     // The Int64 type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeInt64/*'/>
     public const string TypeInt64 = "Int64";
 
     // The Single type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeSingle/*'/>
     public const string TypeSingle = "Single";
 
     // The String type name.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/TypeString/*'/>
     public const string TypeString = "String";
 
     // The ignore case constant.
-    /// <include file='Doc/LJC.xml'
+    /// <include file='Doc/LJC5.xml'
     ///  path='members/IgnoreCase/*'/>
     public const StringComparison IgnoreCase = StringComparison.OrdinalIgnoreCase;
     #endregion

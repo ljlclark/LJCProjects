@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 // DataAssembly.cs
 using LJCDocXMLObjLib;
+using LJCGenDocDAL;
 using LJCNetCommon;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,43 @@ namespace LJCDocObjLib
   /// <include path='items/DataAssembly/*' file='Doc/DataAssembly.xml'/>
   public class DataAssembly : IComparable<DataAssembly>
   {
+
+    #region Data Properties
+
+    /// <summary>Gets or sets the DataTypes list.</summary>
+    public List<DataType> DataTypes { get; set; }
+
+    /// <summary>Gets or sets the assembly description.</summary>
+    public string Description { get; set; }
+
+    /// <summary>Gets or sets the assembly page image.</summary>
+    public string MainImage { get; set; }
+
+    /// <summary>Gets or sets the Assembly Name value.</summary>
+    public string Name { get; set; }
+    #endregion
+
+    #region Class Properties
+
+    /// <summary>Gets or sets the LJCAssemblyReflect object.</summary>
+    public LJCAssemblyReflect AssemblyReflect { get; private set; }
+
+    /// <summary>Gets or sets the DataRoot value.</summary>
+    public DataRoot DataRoot { get; private set; }
+
+    // Gets or sets the Doc value.
+    /// <include file='Doc/DataAssembly.xml'
+    ///  path='items/Doc/*'/>
+    public Doc Doc { get; private set; }
+
+    // Gets or sets the available classes.
+    /// <include file='Doc/DataAssembly.xml'
+    ///  path='items/ActiveClasses/*'/>
+    public DocClasses ActiveClasses { get; set; }
+
+    /// <summary>Gets or sets the XML file specification.</summary>
+    public string XmlFileSpec { get; private set; }
+    #endregion
     #region Constructors
 
     /// <summary>Initializes an object instance.</summary>
@@ -22,12 +60,15 @@ namespace LJCDocObjLib
 
     // Initializes an object instance.
     /// <include path='items/DataAssemblyC/*' file='Doc/DataAssembly.xml'/>
-    public DataAssembly(DataRoot dataRoot, string xmlFileName, string description
+    public DataAssembly(DataRoot dataRoot, string xmlFileName
+      , string description, DocClasses activeClasses
       , string mainImage = null)
     {
       bool isHtml = false;
       bool success = true;
 
+      // *** Add ***
+      ActiveClasses = activeClasses;
       DataRoot = dataRoot;
       if (!LJC.HasText(xmlFileName))
       {
@@ -119,7 +160,14 @@ namespace LJCDocObjLib
       DataTypes = new List<DataType>();
       foreach (DocMember docTypeMember in docTypeMembers)
       {
-        DataTypes.Add(new DataType(this, docTypeMember, AssemblyReflect));
+        // *** Begin ***
+        var name = Doc.GetMemberName(docTypeMember.Name);
+        var docClass = ActiveClasses.LJCSearchUnique(name);
+        // *** End ***
+        if (docClass != null)
+        {
+          DataTypes.Add(new DataType(this, docTypeMember, AssemblyReflect));
+        }
       }
     }
 
@@ -161,37 +209,6 @@ namespace LJCDocObjLib
       }
       return retValue;
     }
-    #endregion
-
-    #region Data Properties
-
-    /// <summary>Gets or sets the DataTypes list.</summary>
-    public List<DataType> DataTypes { get; set; }
-
-    /// <summary>Gets or sets the assembly description.</summary>
-    public string Description { get; set; }
-
-    /// <summary>Gets or sets the assembly page image.</summary>
-    public string MainImage { get; set; }
-
-    /// <summary>Gets or sets the Assembly Name value.</summary>
-    public string Name { get; set; }
-    #endregion
-
-    #region Class Properties
-
-    /// <summary>Gets or sets the LJCAssemblyReflect object.</summary>
-    public LJCAssemblyReflect AssemblyReflect { get; private set; }
-
-    /// <summary>Gets or sets the DataRoot value.</summary>
-    public DataRoot DataRoot { get; private set; }
-
-    // Gets or sets the Doc value.
-    /// <include path='items/Doc/*' file='Doc/DataAssembly.xml'/>
-    public Doc Doc { get; private set; }
-
-    /// <summary>Gets or sets the XML file specification.</summary>
-    public string XmlFileSpec { get; private set; }
     #endregion
   }
 

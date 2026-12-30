@@ -762,7 +762,7 @@
     </example>
   </KeyOption>
 
-  <!-- Object Data Methods -->
+  <!-- Object Value Methods -->
   <GetBoolean>
     <summary>
       Gets a boolean value from an object.
@@ -1560,7 +1560,7 @@
     </example>
   </XmlSerializeToString>
 
-  <!-- Text Conversion Functions -->
+  <!-- Text Conversion Methods -->
   <Base64BytesToText>
     <summary>
       Decodes a Base64 byte array to a Text value.

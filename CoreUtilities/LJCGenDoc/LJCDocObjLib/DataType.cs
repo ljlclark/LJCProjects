@@ -32,7 +32,7 @@ namespace LJCDocObjLib
       NamespaceValue = Doc.GetNamespace(DocTypeMember.Name);
       Name = Doc.GetMemberName(DocTypeMember.Name);
       SetTypeName(NamespaceValue, Name);
-      Doc.TypeName= TypeName;
+      Doc.TypeName = TypeName;
       AssemblyReflect.SetTypeReference(TypeName);
       // Testing
       //if ("NetCommon" == Name)

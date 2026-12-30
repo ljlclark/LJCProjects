@@ -107,10 +107,24 @@ namespace LJCDocObjLib
 
           if (success)
           {
+            // *** Begin ***
+            var classManager = Managers.DocClassManager;
+            var parentID = groupAssembly.ID;
+            var classes = classManager.LoadWithParentID(parentID);
+            var activeClasses = new DocClasses();
+            foreach (DocClass assemblyClass in classes)
+            {
+              if (assemblyClass.ActiveFlag)
+              {
+                activeClasses.Add(assemblyClass);
+              }
+            }
+            // *** End ***
+
             // Create the DataAssembly data.
             DataAssembly dataAssembly = new DataAssembly(this
               , groupAssembly.FileSpec, groupAssembly.Description
-              , groupAssembly.MainImage);
+              , activeClasses, groupAssembly.MainImage);
             if (dataAssembly.Name != null)
             {
               DataAssemblies.Add(dataAssembly);

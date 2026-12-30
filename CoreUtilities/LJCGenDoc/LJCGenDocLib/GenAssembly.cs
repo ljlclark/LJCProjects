@@ -7,7 +7,6 @@ using LJCGenTextLib;
 using LJCNetCommon;
 using System;
 using System.IO;
-using System.Runtime.Remoting.Contexts;
 
 namespace LJCGenDocLib
 {

@@ -39,7 +39,6 @@ namespace LJCGenDocLib
     {
       string retValue = null;
 
-      // *** Next Statement *** Add - 5/24
       string workText = text.Replace("\t", "  ");
       if (stripLength < workText.Length)
       {
@@ -67,7 +66,6 @@ namespace LJCGenDocLib
     {
       string text;
       string token;
-      // *** Next Statement *** Add - 2/5/24
       string leadingWhiteSpace = SaveLeadingWhiteSpace(line);
       string[] tokens = GetTokens(line);
 
@@ -87,11 +85,8 @@ namespace LJCGenDocLib
               IsSummaryInProcess = false;
               tokens[tokenIndex] = SetParamSpan(text);
             }
-            // *** Begin *** Add - 2/5/24
             text = text.Replace("<", "&lt;");
             text = text.Replace(">", "&gt;");
-            //text = $"{leadingWhiteSpace}{text}";
-            // *** End   *** Add
             ProcessSummary(text, ref tokens, tokenIndex);
             ProcessReturns(text, ref tokens, tokenIndex);
             break;
@@ -162,7 +157,6 @@ namespace LJCGenDocLib
 
       // Rebuild line from tokens.
       line = CombineTokens(tokens, 0);
-      // *** Next Statement *** Add - 2/5/24
       line = $"{leadingWhiteSpace}{line}";
       return line;
     }
@@ -191,7 +185,6 @@ namespace LJCGenDocLib
         string line = lines[lineIndex];
         if (stripLeadingSpaces)
         {
-          // *** Next Statement *** Add - 5/25
           int length = line.Replace("\t", "  ").Length;
           if (length > stripLength)
           {
@@ -559,7 +552,6 @@ namespace LJCGenDocLib
           {
             if (!getTypesOnly)
             {
-              // *** Next Statement *** Add - 11/29/22
               if (tokenIndex < tokens.Length - 1)
               {
                 AddUserTypeSpan(ref tokens[tokenIndex]);

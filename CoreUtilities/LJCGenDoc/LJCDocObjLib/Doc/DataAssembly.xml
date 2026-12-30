@@ -20,6 +20,7 @@
     <param name="dataRoot">The DataRoot object.</param>
     <param name="xmlFileName">The XML file name.</param>
     <param name="description">The description value.</param>
+    <param name="activeClasses">The active classes.</param>
     <param name="mainImage">The main image value.</param>
   </DataAssemblyC>
   <CreateTypesData>

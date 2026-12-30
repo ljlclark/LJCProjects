@@ -20,7 +20,7 @@ namespace LJCDocObjLib
 
       var comparer = new DataAssemblyComparer();
       LJCSortDescription(comparer);
-      DataAssembly dataAssembly = new DataAssembly(null, null, null)
+      DataAssembly dataAssembly = new DataAssembly(null, null, null, null)
       {
         Description = description
       };

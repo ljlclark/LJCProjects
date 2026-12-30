@@ -80,7 +80,7 @@
     <summary>
       Gets the minimum date value.
     </summary>
-    <returns>The minimum SQL date/time string.</returns>
+    <returns>The SQL minimum date/time string.</returns>
     <parentGroup>common</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -528,7 +528,7 @@
       Checks if a text value exists.
     </summary>
     <param name="text">The text value.</param>
-    <returns>true if the text has a value; otherwise, false.</returns>
+    <returns>true if there is text; otherwise, false.</returns>
     <parentGroup>check</parentGroup>
     <example>
       <code xml:space="preserve">
@@ -1487,7 +1487,7 @@
     <parentGroup>serialize</parentGroup>
     <example>
       <code xml:space="preserve">
-        using LJCNetCommon
+        using LJCNetCommon5;
 
         public class Person
         {

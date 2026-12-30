@@ -77,7 +77,6 @@ namespace LJCGenDocLib
       StringBuilder builder = new StringBuilder(128);
 
       var sectionCreated = false;
-      //builder.Append(CreateHTMLSection(HTMLSection.Head));
       var assemblyGroups = DataRoot.AssemblyGroups.OrderBy(g => g.Sequence).ToList();
       foreach (DocAssemblyGroup assemblyGroup in assemblyGroups)
       {
