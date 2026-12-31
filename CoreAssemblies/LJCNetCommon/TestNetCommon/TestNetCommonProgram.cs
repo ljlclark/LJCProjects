@@ -14,6 +14,7 @@ namespace TestNetCommon
       _ = new TestDataValue();
       _ = new TestDataValues();
 
+      _ = new TestLJC();
       _ = new TestNetString();
       _ = new TestCSParser();
 

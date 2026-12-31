@@ -242,8 +242,6 @@
         // Check for missing argument of type: string with no value, null, 
         private void CheckArgument()
         {
-          var methodName = "CheckArgument()";
-
           // Test Method
           var value = LJC.CheckArgument("X", "StringArg");
 
@@ -258,12 +256,12 @@
           result = value.ToString();
           // result = "True";
 
-          List&lt;string&gt; list = [];
+          List&lt;string&gt; list = new List&lt;string&gt;();
           value = LJC.CheckArgument(list, "ListArg");
           result = value.ToString();
           // result = "True";
 
-          DataTable dataTable = new();
+          DataTable dataTable = new DataTable();
           value = LJC.CheckArgument(dataTable, "DataTableArg");
           result = value.ToString();
           // result = "True";
@@ -339,9 +337,7 @@
         // Checks a DataColumnCollection for items.
         private void HasTableColumns1()
         {
-          var methodName = "HasTableColumns1()";
-
-          DataTable dataTable = new();
+          DataTable dataTable = new DataTable();
 
           // Test Method
           var value = LJC.HasTableColumns(dataTable.Columns);
@@ -372,9 +368,7 @@
         // Checks a table for data columns.
         private void HasTableColumns2()
         {
-          var methodName = "HasTableColumns2()";
-
-          DataTable dataTable = new();
+          DataTable dataTable = new DataTable();
 
           // Test Method
           var value = LJC.HasTableColumns(dataTable);
@@ -410,9 +404,7 @@
         // Checks a data table for rows.
         private void HasTableData()
         {
-          var methodName = "HasTableData()";
-
-          DataTable dataTable = new();
+          DataTable dataTable = new DataTable();
           dataTable.Columns.Add("Name", typeof(string));
 
           // Test Method
@@ -421,7 +413,11 @@
           var result = value.ToString();
           // result = "False";
 
-          dataTable.Rows.Add(["NameValue"]);
+          object[] values = new object[]
+          {
+            "NameValue",
+          };
+          dataTable.Rows.Add(values);
           value = LJC.HasTableData(dataTable);
           result = value.ToString();
           // result = "True";
@@ -443,9 +439,7 @@
         // Checks an array for elements.
         private void HasArrayElements()
         {
-          var methodName = "HasArrayElements()";
-
-          string[] array = [];
+          var array = new string[0];
 
           // Test Method
           var value = LJC.HasArrayElements(array);
@@ -453,7 +447,11 @@
           var result = value.ToString();
           // result = "False";
 
-          array = ["Value1", "Value1"];
+          array = new string[]
+          {
+            "Value1",
+            "Value2"
+          };
           value = LJC.HasArrayElements(array);
           result = value.ToString();
           result = "True";
@@ -475,9 +473,7 @@
         // Checks an IList collection for items.
         private void HasListItems()
         {
-          var methodName = "HasListItems()";
-
-          List&lt;string&gt; list = [];
+          var list = new List&lt;string&gt;();
 
           // Test Method
           var value = LJC.HasListItems(list);
@@ -507,9 +503,7 @@
         // Checks a DataSet for tables.
         private void HasTables()
         {
-          var methodName = "HasTables()";
-
-          DataSet dataSet = new();
+          var dataSet = newDataSet();
 
           // Test Method
           var value = LJC.HasTables(dataSet);
@@ -539,8 +533,6 @@
         // Checks if a text value exists.
         private void HasText()
         {
-          var methodName = "HasText()";
-
           var text = "";
 
           // Test Method
@@ -580,8 +572,6 @@
         // Checks if two values are equal.
         private void IsEqual()
         {
-          var methodName = "IsEqual()";
-
           string compareValue = null;
           string compareTo = null;
 
@@ -626,9 +616,7 @@
         // Checks if two values are equal.
         private void IsDbMinDate()
         {
-          var methodName = "IsDbMinDate()";
-
-          DateTime dateTime = new(1752, 1, 1);
+          var dateTime = new DateTime(1752, 1, 1);
 
           // Test Method
           var value = LJC.IsDbMinDate(dateTime);
@@ -783,10 +771,11 @@
           // Simulates an Object value like that received from a DataTable.
           bool setup = true;
           object obj = setup;
-
+  
           // Gets a short value from an object.
-          var result = LJC.GetBoolean(obj);
-          // result = True
+          var value = LJC.GetBoolean(obj);
+          var result = value.ToString();
+          // result = True;
         }
       </code>
     </example>
@@ -815,7 +804,7 @@
           // Gets a byte value from an object.
           byte value = LJC.GetByte(obj);
           var result = value.ToString();
-          // result = "65"
+          // result = "65";
         }
       </code>
     </example>
@@ -834,12 +823,14 @@
         // Gets an array of bytes from an object.
         private void GetBytes()
         {
-          var methodName = "GetBytes()";
-
           // Simulates an Object value.
           byte[] a = LJC.TextToBytes("A");
           byte[] b = LJC.TextToBytes("B");
-          byte[] setup = [a[0], b[0]];
+          var setup = new byte[]
+          {
+            a[0],
+            b[0],
+          };
           object obj = setup;
 
           // Test Method
@@ -898,10 +889,12 @@
         // Gets a character array from an object.
         private void GetChars()
         {
-          var methodName = "GetChars()";
-
           // Simulates an Object value like that received from a DataTable.
-          char[] setup = ['A', 'B'];
+          var setup = new char[]
+          {
+            'A',
+            'B',
+          };
           object obj = setup;
 
           // Test Method
@@ -941,7 +934,7 @@
           {
             DateTime value = (DateTime)returnValue;
             var result = $"{value:yyyy/MM/dd HH:mm:ss tt}";
-            //result = value.ToString("yyyy/MM/dd HH:mm:ss tt");
+            // result = value.ToString("yyyy/MM/dd HH:mm:ss tt");
             // result = "2026/06/15 12:30:00 PM";
           }
         }
@@ -972,7 +965,7 @@
 
           // Gets a decimal value from an object.
           decimal value = LJC.GetDecimal(obj);
-          // value = 3.14
+          // value = 3.14;
         }
       </code>
     </example>
@@ -1000,8 +993,8 @@
           object obj = setup;
 
           // Gets a decimal value from an object.
-          double result = LJC.GetDouble(obj);
-          // result = 3.14;
+          var value = LJC.GetDouble(obj);
+          // value = 3.14;
         }
       </code>
     </example>
@@ -1029,7 +1022,7 @@
           object obj = setup;
 
           // Gets a decimal value from an object.
-          float result = LJC.GetSingle(obj);
+          var result = LJC.GetFloat(obj);
           result = 3.14;
         }
       </code>
@@ -1052,8 +1045,6 @@
         // Gets a GUID value from an object.
         private void GetGuid()
         {
-          var methodName = "GetGuid()";
-
           // Simulates an Object value.
           var guid = Guid.NewGuid();
           object obj = guid;
@@ -1061,6 +1052,8 @@
           // Test Method
           var value = LJC.GetGuid(obj);
           var result = value.ToString();
+          result = result.Length;
+          // result = 36;
         }
       </code>
     </example>
@@ -1088,7 +1081,7 @@
 
           // Gets a short value from an object.
           short value = LJC.GetInt16(obj);
-          // value = 3
+          // value = 3;
         }
       </code>
     </example>
@@ -1116,7 +1109,7 @@
 
           // Gets an int value from an object.
           int value = LJC.GetInt32(obj);
-          // value = 3
+          // value = 3;
         }
       </code>
     </example>
@@ -1145,7 +1138,7 @@
 
           // Gets a long value from an object.
           long value = LJC.GetInt64(obj);
-          // value = 3
+          // value = 3;
         }
       </code>
     </example>
@@ -1172,8 +1165,8 @@
           object obj = setup;
 
           // Gets a string value from an object.
-          string value = LJC.GetString(obj);
-          // value = "3"
+          var result = LJC.GetString(obj);
+          // result = "3";
         }
       </code>
     </example>
@@ -1192,8 +1185,6 @@
         // Gets an instantiated object value.
         private void GetValue()
         {
-          var methodName = "GetValue()";
-
           object setup = "A";
 
           // Test Method
@@ -1221,10 +1212,8 @@
         // Gets a database DateTime string value from an object.
         private void GetDbDateString()
         {
-          var methodName = "GetDbDateString()";
-
           // Simulates an Object value.
-          DateTime dateTime = new(2026, 10, 1);
+          var dateTime = new DateTime(2026, 10, 1);
           object obj = dateTime;
 
           // Test Method
@@ -1249,8 +1238,6 @@
         // Gets a DateTime value from an object.
         private void GetDbDateTime()
         {
-          var methodName = "GetDbDateTime()";
-
           var setup = "10/1/2026 00:00:00";
           object obj = setup;
 
@@ -1303,8 +1290,9 @@
       <code xml:space="preserve">
         using LJCNetCommon;
 
-        // This returns true.
         bool localDbAccess = LJC.ConfigBool("LocalDbDataAccess");
+        var result = localDbAccess.ToString();
+        // result = "True";
       </code>
     </example>
   </ConfigBool>
@@ -1379,8 +1367,8 @@
       <code xml:space="preserve">
         using LJCNetCommon;
 
-        // This returns "MySql".
-        string dbType = LJC.ConfigString("ConnectionType");
+        string result = LJC.ConfigString("ConnectionType");
+        // result = "MySql";
       </code>
     </example>
   </ConfigString>
@@ -1435,6 +1423,8 @@
           // Deserialize an XML message file to an object.
           Person newPerson;
           newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
+          var result = newPerson.Name;
+          // result = "Text";
         }
       </code>
     </example>
@@ -1473,6 +1463,8 @@
           // Deserialize an XML message string to an object.
           Person newPerson;
           newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
+          var result = newPerson.Name;
+          // result = "Text";
         }
       </code>
     </example>
@@ -1516,6 +1508,8 @@
           // Check the object.
           Person newPerson;
           newPerson = LJC.XmlDeserialize(typeof(Person), file) as Person;
+          var result = newPerson.Name;
+          // result = "Text";
         }
       </code>
     </example>
@@ -1555,6 +1549,8 @@
           // Check the object.
           Person newPerson;
           newPerson = LJC.XmlDeserializeMessage(typeof(Person), message) as Person;
+          var result = newPerson.Name;
+          // result = "Text";
         }
       </code>
     </example>
@@ -1580,8 +1576,8 @@
           byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Decodes a Base64 byte array to a Text value.
-          string text = LJC.Base64BytesToText(base64Bytes);
-          // text = "Text"
+          var result = LJC.Base64BytesToText(base64Bytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1604,8 +1600,8 @@
           byte[] base64Bytes = LJC.TextToBase64Bytes("Text");
 
           // Check the text.
-          string text = LJC.Base64BytesToText(base64Bytes);
-          // text = "Text"
+          var result = LJC.Base64BytesToText(base64Bytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1633,8 +1629,8 @@
           byte[] textBytes = LJC.Base64BytesToTextBytes(base64Bytes);
 
           // Check the text.
-          string text = LJC.BytesToText(textBytes);
-          // text = "Text"
+          var result = LJC.BytesToText(textBytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1661,8 +1657,8 @@
           byte[] base64Bytes = LJC.TextBytesToBase64Bytes(textBytes);
 
           // Check the text.
-          string text = LJC.Base64BytesToText(base64Bytes);
-          // text = "Text"
+          var result = LJC.Base64BytesToText(base64Bytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1687,8 +1683,8 @@
           string base64 = LJC.TextToBase64("Text");
 
           // Decodes a Base64 string to Text.
-          string text = LJC.Base64ToText(base64);
-          // text = "Text"
+          var result = LJC.Base64ToText(base64);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1713,8 +1709,8 @@
           string base64 = LJC.TextToBase64(text);
 
           // Check the text.
-          text = LJC.Base64ToText(base64);
-          // text = "Text"
+          var result = LJC.Base64ToText(base64);
+          // result = "Text"'
         }
       </code>
     </example>
@@ -1742,8 +1738,8 @@
           byte[] textBytes = LJC.Base64ToTextBytes(base64);
 
           // Check the text.
-          string text = LJC.BytesToText(textBytes);
-          // text = "Text"
+          var result = LJC.BytesToText(textBytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1770,8 +1766,8 @@
           string base64 = LJC.TextBytesToBase64(TextBytes);
 
           // Check the text.
-          string text = LJC.Base64ToText(base64);
-          // text = "Text"
+          var result = LJC.Base64ToText(base64);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1796,8 +1792,8 @@
           byte[] bytes = LJC.TextToBytes("Text");
 
           // Creates text from a byte array.
-          string text = LJC.BytesToText(bytes);
-          // text = "Text"
+          var result = LJC.BytesToText(bytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1823,8 +1819,8 @@
           byte[] bytes = LJC.TextToBytes(text);
 
           // Check the text.
-          text = LJC.BytesToText(bytes);
-          // text = "Text"
+          var result = LJC.BytesToText(bytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1855,8 +1851,8 @@
           }
 
           // Check the text.
-          string text = LJC.BytesToText(textBytes);
-          // text = "Text"
+          var result = LJC.BytesToText(textBytes);
+          // result = "Text";
         }
       </code>
     </example>
@@ -1884,8 +1880,8 @@
           using (Stream stream = LJC.BytesToMemStream(bytes))
           {
             // Check the text.
-            string text = LJC.MemStreamToString(stream);
-            // text = "Text"
+            var result = LJC.MemStreamToString(stream);
+            // result = "Text";
           }
         }
       </code>
@@ -1912,8 +1908,8 @@
           using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Creates a string from a memory stream.
-            string text = LJC.MemStreamToString(stream);
-            // text = "Text"
+            var result = LJC.MemStreamToString(stream);
+            // result = "Text";
           }
         }
       </code>
@@ -1937,8 +1933,8 @@
           using (Stream stream = LJC.StringToMemStream("Text"))
           {
             // Check the text.
-            string text = LJC.MemStreamToString(stream);
-            // text = "Text"
+            var result = LJC.MemStreamToString(stream);
+            // result = "Text";
           }
         }
       </code>
@@ -1965,8 +1961,8 @@
           string encoded = LJC.XmlEncode(xml);
 
           // Decodes an encoded XML string.
-          string text = LJC.XmlDecode(encoded);
-          // text = "Text"
+          var result = LJC.XmlDecode(encoded);
+          // result = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
         }
       </code>
     </example>
@@ -1992,8 +1988,8 @@
           string encoded = LJC.XmlEncode(xml);
 
           // Check the text.
-          string text = LJC.XmlDecode(encoded);
-          // text = "Text"
+          var result = LJC.XmlDecode(encoded);
+          // result = "&lt;text&gt;Here &amp; There&lt;/text&gt;";
         }
       </code>
     </example>
